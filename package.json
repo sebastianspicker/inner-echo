@@ -44,7 +44,7 @@
     "verify:source": "npm run docs:verify && npm run docs:links && npm run quality:check && npm run architecture:check && npm run conditions:validate && npm run composer:validate && npm run evidence:verify && npm run verify:contracts && npm run audio:verify && npm run debug:inspect"
   },
   "dependencies": {
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "marked": "^18.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
