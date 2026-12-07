@@ -12,10 +12,12 @@ export function renderEvidenceMarkdown(md: string): { fragment: DocumentFragment
     async: false,
   })
 
-  const fragment = DOMPurify.sanitize(raw, {
-    USE_PROFILES: { html: true },
-    RETURN_DOM_FRAGMENT: true,
-  })
+  // DOMPurify 3.5 types the fragment as nullable (unparseable input); render nothing in that case.
+  const fragment =
+    DOMPurify.sanitize(raw, {
+      USE_PROFILES: { html: true },
+      RETURN_DOM_FRAGMENT: true,
+    }) ?? document.createDocumentFragment()
 
   // Secure title extraction: read the first line and check if it starts with #.
   // Avoids ReDoS by not using a complex trailing-whitespace greedy regex.

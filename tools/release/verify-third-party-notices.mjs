@@ -9,10 +9,10 @@ const noticePath = path.join(root, 'public', 'THIRD_PARTY_NOTICES.txt')
 const entries = [
   {
     name: 'dompurify',
-    version: '3.4.17',
+    version: '3.5.1',
     license: '(MPL-2.0 OR Apache-2.0)',
     source: 'node_modules/dompurify/LICENSE',
-    published: 'third-party-licenses/dompurify-3.4.17-Apache-2.0.txt',
+    published: 'third-party-licenses/dompurify-3.5.1-Apache-2.0.txt',
   },
   {
     name: '@types/trusted-types',
@@ -23,10 +23,10 @@ const entries = [
   },
   {
     name: 'marked',
-    version: '18.1.2',
+    version: '18.4.0',
     license: 'MIT',
     source: 'node_modules/marked/LICENSE',
-    published: 'third-party-licenses/marked-18.1.2.txt',
+    published: 'third-party-licenses/marked-18.4.0.txt',
   },
   {
     name: 'react',
@@ -51,10 +51,10 @@ const entries = [
   },
   {
     name: 'three',
-    version: '0.186.1',
+    version: '0.187.0',
     license: 'MIT',
     source: 'node_modules/three/LICENSE',
-    published: 'third-party-licenses/three-0.186.1-MIT.txt',
+    published: 'third-party-licenses/three-0.187.0-MIT.txt',
   },
   {
     name: 'zod',
