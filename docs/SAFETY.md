@@ -42,21 +42,29 @@ resource or parameter behavior is a defect.
 Profile `safe_mode_clamps`, `reduced_motion_policy`, schema ranges, composer policy, user controls,
 and engine limits form one safety contract. A profile cannot opt out of engine limits.
 
-Safe Mode is on by default. It damps the effective intensity proportionally (the slider keeps its
-full travel, but 100% means the profile's `max_intensity` share of the full effect) and restricts
-feedback, contrast, motion, and audio ranges. Profile values describe the full-intensity state. The
-Intensity slider is mapped through a perceptual curve (the square root of the clamped slider value,
-`effectiveIntensity` in `src/domain/experience/safety.ts`) before the Safe Mode share applies, so
-the lower half of the slider produces a visible share of the effect instead of spending most of its
-travel on barely perceptible change; 0 is still nothing and 100% without Safe Mode is still the
-authored value, so every clamp that bounds the authored state keeps holding. The resulting value
-scales video nodes and the audio chain alike: noise levels, effect mixes and modulation depths scale
-with it, and filters open toward neutral as it falls. For the
-temporal nodes, the clamped `feedback` value selects how long a retained image lingers (a
-frame-rate-independent time constant, never above 1.2 s) rather than a raw per-frame mix weight,
-so persistence stays bounded on every display refresh rate. Safe Mode does
-not guarantee that every user will find an effect comfortable; warnings, intensity control, Reduced
-Motion, and Stop Everything remain necessary.
+Safe Mode is on by default.
+
+- It damps the effective intensity proportionally (the slider keeps its full
+  travel, but 100% means the profile's `max_intensity` share of the full effect)
+  and restricts feedback, contrast, motion, and audio ranges. Profile values
+  describe the full-intensity state.
+- The Intensity slider is mapped through a perceptual curve (the square root of
+  the clamped slider value, `effectiveIntensity` in
+  `src/domain/experience/safety.ts`) before the Safe Mode share applies. The
+  lower half of the slider therefore produces a visible share of the effect
+  instead of spending most of its travel on barely perceptible change; 0 is
+  still nothing and 100% without Safe Mode is still the authored value, so every
+  clamp that bounds the authored state keeps holding.
+- The resulting value scales video nodes and the audio chain alike: noise
+  levels, effect mixes and modulation depths scale with it, and filters open
+  toward neutral as it falls.
+- For the temporal nodes, the clamped `feedback` value selects how long a
+  retained image lingers (a frame-rate-independent time constant, never above
+  1.2 s) rather than a raw per-frame mix weight, so persistence stays bounded on
+  every display refresh rate.
+- Safe Mode does not guarantee that every user will find an effect comfortable;
+  warnings, intensity control, Reduced Motion, and Stop Everything remain
+  necessary.
 
 A new motion-sensitive node must define Reduced Motion behavior and include a focused test or
 contract check.
