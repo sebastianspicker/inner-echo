@@ -8,12 +8,7 @@
 import dimensionToSignalMappingFile from './dimension-to-signal-mapping.json'
 import { dimensionToSignalMappingFileSchema } from '../../domain/experience/schema'
 import { logger } from '../../platform/logger'
-import type {
-  MotifDef,
-  DimensionSignalMappingEntry,
-} from '../../domain/experience/composition/types'
-
-export type { MotifDef, DimensionSignalMappingEntry }
+import type { DimensionSignalMappingEntry } from '../../domain/experience/composition/types'
 
 const parsedMapping = dimensionToSignalMappingFileSchema.safeParse(dimensionToSignalMappingFile)
 if (!parsedMapping.success) {

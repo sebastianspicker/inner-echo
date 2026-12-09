@@ -20,7 +20,7 @@ const DEFAULT_SPREAD = 0.35
 const DETUNED_PAIR_GAIN = 0.09
 const SAW_GAIN = 0.14
 
-export interface SynthParams {
+interface SynthParams {
   /** Base frequency (Hz), 55..440. */
   frequency?: number
   /** Detune (cents) of the voice pair (+d / -d), 0..40. */

@@ -11,26 +11,21 @@ export const PRESET_LIBRARY_STORAGE_KEY = 'ie_custom_presets_v2'
 export const LEGACY_PRESET_STORAGE_KEY = 'ie_custom_preset'
 export const UNREADABLE_PRESET_LIBRARY_STORAGE_KEY = 'ie_custom_presets_v2_unreadable'
 
-export type PresetLibraryParseReason =
-  | 'empty'
-  | 'valid'
-  | 'invalid-json'
-  | 'not-array'
-  | 'invalid-items'
+type PresetLibraryParseReason = 'empty' | 'valid' | 'invalid-json' | 'not-array' | 'invalid-items'
 
-export interface PresetLibraryParseDiagnostics {
+interface PresetLibraryParseDiagnostics {
   ok: boolean
   reason: PresetLibraryParseReason
   totalItems: number
   invalidItems: number
 }
 
-export interface PresetLibraryParseResult {
+interface PresetLibraryParseResult {
   snapshots: PresetSnapshotV2[]
   diagnostics: PresetLibraryParseDiagnostics
 }
 
-export function parsePresetLibraryWithDiagnostics(serialized: string): PresetLibraryParseResult {
+function parsePresetLibraryWithDiagnostics(serialized: string): PresetLibraryParseResult {
   try {
     const parsed = JSON.parse(serialized)
     if (!Array.isArray(parsed)) {
@@ -71,7 +66,7 @@ const PRESET_LIBRARY_PARSE_WARNING =
 const LEGACY_PRESET_MIGRATION_WARNING =
   'Legacy preset storage could not be migrated. Existing storage was left unchanged.'
 
-export interface LoadedPresetLibrary {
+interface LoadedPresetLibrary {
   snapshots: PresetSnapshotV2[]
   warning: string | null
 }

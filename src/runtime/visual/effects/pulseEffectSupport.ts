@@ -7,13 +7,13 @@ import {
 } from './paramUtils'
 import { advancePulsePhase, smoothPulseValue } from './pulseOscillator'
 
-export interface PulseParameters {
+interface PulseParameters {
   depth: number
   rate: number
   smoothing: number
 }
 
-export interface PulseSmoothingConfig {
+interface PulseSmoothingConfig {
   tauScale: number
   minTau: number
   maxTau: number

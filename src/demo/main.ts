@@ -128,7 +128,6 @@ function renderControls(profile: Profile, active: boolean) {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-switch]')) {
     const checked =
       state[button.dataset.switch as keyof Pick<DemoState, 'safeMode' | 'reducedMotion'>]
-    button.classList.toggle('is-on', checked)
     button.setAttribute('aria-checked', String(checked))
   }
 
@@ -155,7 +154,6 @@ function renderControls(profile: Profile, active: boolean) {
 function render() {
   const active = state.phase === 'active'
   const profile = selectedProfile()
-  document.body.dataset.demoPhase = state.phase
   renderVisibility(active)
   renderStage(active, profile)
   renderStatuses(active)

@@ -120,12 +120,6 @@ export function appendDimensionEvidence(
     const entry = sources.getDimensionMappingEntry(dimension.dimensionId)
     const definition = dimensionIndex.get(dimension.dimensionId)
     const rationaleDoc = entry?.rationale_doc ?? definition?.rationale_doc
-    const evidenceStrength = entry?.evidence_strength ?? definition?.evidence_strength
-    report.evidence.dimensions.push({
-      dimensionId: dimension.dimensionId,
-      rationaleDoc,
-      evidenceStrength,
-    })
     if (!entry) {
       report.evidence.gaps.push({
         dimensionId: dimension.dimensionId,
@@ -136,11 +130,6 @@ export function appendDimensionEvidence(
         dimensionId: dimension.dimensionId,
         reason: 'No rationale_doc found for dimension',
       })
-    }
-    if (String(evidenceStrength ?? '').toLowerCase() === 'hypothesis') {
-      report.warnings.push(
-        `Dimension ${dimension.dimensionId} is marked as hypothesis (evidence gap); keep conservative defaults.`,
-      )
     }
   }
 }

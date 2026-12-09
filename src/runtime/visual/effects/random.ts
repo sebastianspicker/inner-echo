@@ -7,7 +7,7 @@ function normalizeSeed(seed: number): number {
   return normalized === 0 ? 0x6d2b79f5 : normalized
 }
 
-/** Creates a deterministic Mulberry32 generator for tests and isolated consumers. */
+/** Creates a deterministic Mulberry32 generator for the shared generator below. */
 function createFastRandom(seed: number): FastRandom {
   let state = normalizeSeed(seed)
   return () => {

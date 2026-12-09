@@ -6,7 +6,7 @@ import { EvidenceButton } from './EvidenceButton'
 import { EvidenceGrade } from './EvidenceGrade'
 import { strengthBadge, upsertPreset } from './selection'
 
-export interface ProfileBlendListProps {
+interface ProfileBlendListProps {
   catalog: CatalogEntry[]
   presetIds: Set<string>
   presets: SelectedPreset[]

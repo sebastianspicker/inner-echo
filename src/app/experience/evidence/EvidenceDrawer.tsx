@@ -12,8 +12,7 @@ import { resolveEvidenceHref } from './evidenceHref'
 import { useEvidenceDocument } from './useEvidenceDocument'
 import './EvidencePrecision.css'
 
-export interface EvidenceDrawerProps {
-  open: boolean
+interface EvidenceDrawerProps {
   docPath: EvidenceDocPath
   onNavigate: (docPath: EvidenceDocPath) => void
   onClose: () => void
@@ -51,9 +50,8 @@ function topicLabel(path: EvidenceDocPath): string {
 function syncEvidenceDialog(
   dialog: HTMLDialogElement | null,
   closeButton: HTMLButtonElement | null,
-  open: boolean,
 ): (() => void) | undefined {
-  if (!dialog || !open) return
+  if (!dialog) return
   // The dialog unmounts on close, so the browser cannot restore focus itself; return it to the opener.
   const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
   if (!dialog.open) {
@@ -214,18 +212,11 @@ function EvidenceContent({ state, contentRef, retry, onActivate }: EvidenceConte
 export function EvidenceDrawer(props: EvidenceDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement | null>(null)
-  const {
-    state,
-    contentRef: evidenceContentRef,
-    retry,
-  } = useEvidenceDocument(props.open, props.docPath)
+  const { state, contentRef: evidenceContentRef, retry } = useEvidenceDocument(props.docPath)
 
   const navItems = useEvidenceNavItems()
 
-  useEffect(
-    () => syncEvidenceDialog(dialogRef.current, closeButtonRef.current, props.open),
-    [props.open],
-  )
+  useEffect(() => syncEvidenceDialog(dialogRef.current, closeButtonRef.current), [])
 
   const handleArticleActivation = useEvidenceArticleActivation(props.docPath, props.onNavigate)
 

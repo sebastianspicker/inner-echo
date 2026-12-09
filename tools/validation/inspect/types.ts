@@ -1,4 +1,4 @@
-export type InspectSeverity = 'warning' | 'error'
+type InspectSeverity = 'warning' | 'error'
 
 export interface InspectIssue {
   severity: InspectSeverity

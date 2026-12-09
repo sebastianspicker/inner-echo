@@ -4,7 +4,7 @@
  * In Inner Echo, a "VideoNode" represents a single distinct visual effect
  * (like Vignette, Grain, Blur, or Color Grading).
  *
- * These nodes are intended to be chained together sequentially by the `webglPipeline.ts`.
+ * These nodes are intended to be chained together sequentially by the `webgl/frameLoop.ts`.
  * Each node provides a Three.js `Material` (a shader) which reads an input texture,
  * applies its mathematical effect, and then the pipeline renders it to an output texture.
  */

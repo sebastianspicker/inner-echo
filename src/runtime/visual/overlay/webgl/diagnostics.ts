@@ -1,4 +1,4 @@
-export interface WebGLResourceCounts {
+interface WebGLResourceCounts {
   renderTargets: number
   temporalPairs: number
   estimatedTextures: number

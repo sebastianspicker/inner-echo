@@ -20,7 +20,6 @@ export interface ResolvedControl {
   paramKey: string
   /** "intensity" | "safeMode" | "reducedMotion" | "audioEnabled" | "node" */
   kind: 'intensity' | 'safeMode' | 'reducedMotion' | 'audioEnabled' | 'node'
-  nodeIndex?: number
   defaultValue: number | boolean
 }
 
@@ -88,7 +87,6 @@ function resolveVideoControl(
     control,
     paramKey: `${nodeIndex}.${param}`,
     kind: 'node',
-    nodeIndex,
     defaultValue: numericOrControlDefault(entry?.params, param, control),
   }
 }
@@ -114,13 +112,12 @@ function resolveAudioControl(
     control,
     paramKey: `audio.${nodeIndex}.${param}`,
     kind: 'node',
-    nodeIndex,
     defaultValue: numericOrControlDefault(chain[nodeIndex]?.params, param, control),
   }
 }
 
 /** Resolve a control's target to a param key and default value using the profile. */
-export function resolveControl(
+function resolveControl(
   control: UIControl,
   profile: Profile,
   options: BuildVideoNodesOptions,

@@ -1,4 +1,4 @@
-export interface ClipboardWriter {
+interface ClipboardWriter {
   writeText(text: string): Promise<void>
 }
 
@@ -13,11 +13,8 @@ function getBrowserClipboard(): ClipboardWriter | null {
  * Best-effort clipboard write that never throws.
  * Returns true on success, false when clipboard is unavailable or write failed.
  */
-export async function copyTextToClipboard(
-  text: string,
-  clipboardOverride?: ClipboardWriter | null,
-): Promise<boolean> {
-  const clipboard = clipboardOverride ?? getBrowserClipboard()
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  const clipboard = getBrowserClipboard()
   if (!clipboard) return false
   try {
     await clipboard.writeText(text)

@@ -22,7 +22,7 @@ type ReactiveRuntime = OverlayModules['reactiveRuntime']
 const EMPTY_AUDIO_METRICS: AudioMetrics = { rms: 0, centroid: 0, flux: 0 }
 const EMPTY_VIDEO_METRICS: VideoMetrics = { motion: 0, luminance: 0, edge: 0, instability: 0 }
 
-export interface ReactivePipelineRefs {
+interface ReactivePipelineRefs {
   audioEngineControlRef: Ref<AudioEngineControl | null>
   videoMetricsRef: Ref<VideoMetrics | null>
   couplingStrengthRef: Ref<number>
@@ -32,7 +32,7 @@ export interface ReactivePipelineRefs {
   diagnosticsActiveRef: Ref<boolean>
 }
 
-export interface ReactiveOverlayElements {
+interface ReactiveOverlayElements {
   video: HTMLVideoElement
   canvas: HTMLCanvasElement
   fallbackCanvas: HTMLCanvasElement | null
@@ -69,7 +69,7 @@ function mergeNumberRecord(
   for (const key in source) destination[key] = source[key]
 }
 
-export function createOverridesGetter(
+function createOverridesGetter(
   reactiveRuntime: ReactiveRuntime,
   profile: Profile,
   reducedMotion: boolean,
@@ -147,7 +147,6 @@ export function createReactiveOptions(
   const hasApplicableReactivity =
     profile.reactive?.analyser_to_params?.some(
       (mapping) =>
-        mapping.source === 'rms' &&
         reactiveRuntime.resolveAnalyserTarget(mapping.target, profile, { reducedMotion }) !== null,
     ) ?? false
   const couplingIsActive = () =>
@@ -172,17 +171,17 @@ export function createReactiveOptions(
   }
 }
 
-export function isVideoReady(video: HTMLVideoElement): boolean {
+function isVideoReady(video: HTMLVideoElement): boolean {
   return video.readyState >= 1 && video.videoWidth > 0 && video.videoHeight > 0
 }
 
-export function stopReactiveOverlay(overlayControlRef: Ref<OverlayControl | null>): void {
+function stopReactiveOverlay(overlayControlRef: Ref<OverlayControl | null>): void {
   if (!overlayControlRef.current) return
   overlayControlRef.current.stop()
   overlayControlRef.current = null
 }
 
-export interface ReactiveOverlayStartupParams extends ReactiveOverlayElements {
+interface ReactiveOverlayStartupParams extends ReactiveOverlayElements {
   profile: Profile | null
   reducedMotion: boolean
   overlayControlRef: Ref<OverlayControl | null>
@@ -197,7 +196,7 @@ export interface ReactiveOverlayStartupParams extends ReactiveOverlayElements {
   onOverlayStateChange?: (state: OverlayRuntimeState) => void
 }
 
-export function startReactiveOverlay(
+function startReactiveOverlay(
   modules: OverlayModules,
   {
     video,

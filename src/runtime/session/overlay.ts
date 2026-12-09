@@ -55,13 +55,13 @@ const UNAVAILABLE_STATE: OverlayRuntimeState = {
   error: null,
 }
 
-export interface OverlayManagerDeps {
+interface OverlayManagerDeps {
   loadOverlayModules: OverlayModuleLoader
   getAudioControl(): AudioEngineControl | null
   onStateChange(state: OverlayRuntimeState): void
 }
 
-export interface OverlayManager {
+interface OverlayManager {
   attachStage(stage: StageElements | null): void
   setCameraActive(active: boolean): void
   setLiveSettings(settings: LiveSettings): void

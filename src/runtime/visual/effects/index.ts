@@ -1,4 +1,4 @@
-export type { VideoNode, VideoNodeParams } from './VideoNode'
+export type { VideoNode } from './VideoNode'
 export { GrainNode } from './grainNode'
 export { VignetteNode } from './vignetteNode'
 export { ChromaAberrationNode } from './chromaAberrationNode'

@@ -1,6 +1,6 @@
 import { LabeledSlider } from '../ui/LabeledSlider'
 
-export interface AdvancedComposerPanelProps {
+interface AdvancedComposerPanelProps {
   couplingStrength: number
   maxFeedback: number
   interactionAmount: number

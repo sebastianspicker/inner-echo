@@ -1,7 +1,7 @@
 import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
 
-export interface CompressorValues {
+interface CompressorValues {
   threshold: number
   ratio: number
   attack: number

@@ -5,7 +5,7 @@
 import type { AudioModule } from '../types'
 import { createBiquadFilterModule, type BiquadFilterParams } from './biquadFilter'
 
-export interface HighpassParams extends BiquadFilterParams {}
+interface HighpassParams extends BiquadFilterParams {}
 
 const DEFAULT_CUTOFF = 160
 const DEFAULT_Q = 0.7

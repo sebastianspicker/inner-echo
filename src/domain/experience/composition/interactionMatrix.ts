@@ -37,8 +37,7 @@ export function getInteractionGain(
   a: DimensionId,
   b: DimensionId,
   interactionAmount: number,
-  matrix: InteractionMatrix = DEFAULT_INTERACTION_MATRIX,
 ): number {
-  const base = matrix[key(a, b)] ?? 0
+  const base = DEFAULT_INTERACTION_MATRIX[key(a, b)] ?? 0
   return clamp01(base) * clamp01(interactionAmount)
 }

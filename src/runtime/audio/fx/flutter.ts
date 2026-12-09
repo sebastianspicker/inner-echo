@@ -12,7 +12,7 @@ import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
 import { createRoutedAudioModule } from './routedAudioModule'
 
-export interface FlutterParams {
+interface FlutterParams {
   rate?: number
   depth?: number
 }
@@ -81,7 +81,6 @@ export function createFlutter(context: BaseAudioContext, params: FlutterParams =
       set({ rate: p.rate as number | undefined, depth: p.depth as number | undefined })
     },
     resetParams(): void {
-      current = { ...initial }
       set(initial)
     },
     dispose(): void {

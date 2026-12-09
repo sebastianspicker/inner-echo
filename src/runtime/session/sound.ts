@@ -32,14 +32,14 @@ function selectMasterVolume(
     : 0
 }
 
-export interface SoundManagerDeps {
+interface SoundManagerDeps {
   startAudioContext(): Promise<AudioContextStatus>
   closeAudioContext(): Promise<void>
   loadAudioEngine(): Promise<AudioEngineFactory>
   notify(): void
 }
 
-export interface SoundSnapshotPart {
+interface SoundSnapshotPart {
   sound: AudioContextStatus
   soundError: string | null
   soundEnabled: boolean
@@ -51,7 +51,7 @@ export interface SoundSnapshotPart {
   micGate: number
 }
 
-export interface SoundManager {
+interface SoundManager {
   setProfile(profile: Profile | null): void
   enableSound(): void
   disableSound(): void

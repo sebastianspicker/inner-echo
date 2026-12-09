@@ -16,7 +16,7 @@ import { EvidenceButton } from './EvidenceButton'
 import { EvidenceGrade } from './EvidenceGrade'
 import { filterCatalog, strengthBadge } from './selection'
 
-export interface ExperienceComposerInspectorSelection {
+interface ExperienceComposerInspectorSelection {
   mode: ComposerMode
   conditionId: string
   presets: SelectedPreset[]
@@ -26,7 +26,7 @@ export interface ExperienceComposerInspectorSelection {
   onDimensionsChange: (next: SelectedDimension[]) => void
 }
 
-export interface ExperienceComposerInspectorControls {
+interface ExperienceComposerInspectorControls {
   couplingStrength: number
   maxFeedback: number
   interactionAmount: number
@@ -35,7 +35,7 @@ export interface ExperienceComposerInspectorControls {
   onInteractionAmountChange: (value: number) => void
 }
 
-export interface ExperienceComposerInspectorProps {
+interface ExperienceComposerInspectorProps {
   catalog: CatalogEntry[] | null
   dims: ExperienceDimensionDef[]
   dimById: Map<string, ExperienceDimensionDef>
@@ -81,7 +81,8 @@ function FilterControl(props: FilterControlProps) {
   )
 }
 
-interface InspectorSelectionProps extends ExperienceComposerInspectorProps {
+interface InspectorSelectionProps
+  extends Omit<ExperienceComposerInspectorProps, 'controls' | 'presetLibrary'> {
   filteredCatalog: CatalogEntry[]
   filteredDims: ExperienceDimensionDef[]
   presetIds: Set<string>
@@ -174,8 +175,6 @@ export function ExperienceComposerInspector({
     dimById,
     conditionStrength,
     selection,
-    controls,
-    presetLibrary,
     onOpenEvidence,
     filteredCatalog,
     filteredDims,

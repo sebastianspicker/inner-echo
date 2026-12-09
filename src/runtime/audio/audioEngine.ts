@@ -26,7 +26,7 @@ const safeDisconnect = (node: AudioNode | null) => {
   }
 }
 
-export interface AudioEngineCallbacks {
+interface AudioEngineCallbacks {
   onStatusChange?(status: AudioContextStatus, error?: string): void
   onMicStatusChange?(status: MicStatus, error?: string): void
 }
@@ -44,7 +44,6 @@ export interface AudioEngineControl {
   setMasterVolume(value: number): void
   setIntensity(value: number): void
   setConditionAudio(audioStack: AudioStackConfig | null | undefined): void
-  getRms(): number
   getMetrics(): AudioMetrics
   resetMetricHistory?(): void
   applyReactiveParams(overrides: Record<string, number>): void
@@ -87,9 +86,6 @@ function createAudioEngineControl({
     },
     setConditionAudio(audioStack) {
       graphSession.setConditionAudio(audioStack)
-    },
-    getRms() {
-      return metricSampler.getRms(graphSession.getAnalyser())
     },
     getMetrics() {
       return metricSampler.getMetrics(
@@ -138,7 +134,7 @@ function createAudioEngineControl({
  */
 export function createAudioEngine(
   initialAudioStack: AudioStackConfig | null | undefined,
-  callbacks: AudioEngineCallbacks = {},
+  callbacks: AudioEngineCallbacks,
 ): AudioEngineControl {
   const state: AudioEngineRuntimeState = {
     inputMode: 'synth',

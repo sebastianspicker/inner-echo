@@ -8,12 +8,7 @@
 import experienceDimensionsFile from './experience-dimensions.json'
 import { experienceDimensionsFileSchema } from '../../domain/experience/schema'
 import { logger } from '../../platform/logger'
-import type {
-  EvidenceStrength,
-  ExperienceDimensionDef,
-} from '../../domain/experience/composition/types'
-
-export type { EvidenceStrength, ExperienceDimensionDef }
+import type { ExperienceDimensionDef } from '../../domain/experience/composition/types'
 
 const parsedExperienceDimensions =
   experienceDimensionsFileSchema.safeParse(experienceDimensionsFile)

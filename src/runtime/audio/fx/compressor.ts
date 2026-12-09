@@ -2,7 +2,7 @@
 import type { AudioModule } from '../types'
 import { createCompressorModule } from './compressorModule'
 
-export interface CompressorParams {
+interface CompressorParams {
   threshold?: number
   ratio?: number
   attack?: number

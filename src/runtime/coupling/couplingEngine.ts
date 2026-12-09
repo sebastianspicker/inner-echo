@@ -28,7 +28,7 @@ export interface CouplingSettings {
   intensity?: number
 }
 
-export interface CouplingStepResult {
+interface CouplingStepResult {
   video: Record<string, number>
   audio: Record<string, number>
 }

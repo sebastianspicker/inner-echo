@@ -22,13 +22,13 @@ export interface TemporalPingPongState {
  * Internal targets of the effect chain: the cover-fitted camera frame, one ping-pong pair shared
  * by all non-temporal nodes, and one history pair per temporal node.
  */
-export interface FrameTargets {
+interface FrameTargets {
   sourceRT: WebGLRenderTarget | null
   chainRTs: WebGLRenderTarget[]
   readonly temporalPingPong: TemporalPingPongState[]
 }
 
-export interface ChainSize {
+interface ChainSize {
   width: number
   height: number
 }

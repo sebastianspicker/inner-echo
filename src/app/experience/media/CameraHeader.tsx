@@ -3,7 +3,7 @@ import type { AudioContextStatus, CameraState } from '../../../runtime/session'
 import type { EvidenceDocPath } from '../../../content/evidence'
 import brandMarkUrl from '../../../../assets/brand/inner-echo-mark.svg'
 
-export interface CameraHeaderProps {
+interface CameraHeaderProps {
   cameraState: CameraState
   audioStatus: AudioContextStatus
   audioEnabled: boolean

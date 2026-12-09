@@ -10,7 +10,7 @@ export const pageRecovery = {
   },
 }
 
-export interface ErrorBoundaryProps {
+interface ErrorBoundaryProps {
   children: ReactNode
 }
 

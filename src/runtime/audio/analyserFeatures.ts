@@ -2,7 +2,7 @@ import { clamp01 } from '../../shared/numbers'
 
 export type F32 = Float32Array<ArrayBuffer>
 
-export const ensureSize = (buffer: F32, size: number): F32 =>
+const ensureSize = (buffer: F32, size: number): F32 =>
   buffer.length === size ? buffer : new Float32Array(size)
 
 export const computeRms = (analyser: AnalyserNode, scratchTime: F32) => {

@@ -13,11 +13,10 @@ import {
   composeEffectiveProfileCore,
   type ComposeReport,
   type ComposeResult,
-  type MissingNodesReport,
 } from '../../../domain/experience/composition/composeCore'
 import { IMPLEMENTED_AUDIO_NODES, IMPLEMENTED_VIDEO_NODES } from '../../../runtime/capabilities'
 
-export type { ComposeReport, ComposeResult, MissingNodesReport }
+export type { ComposeReport }
 
 /**
  * Runtime entrypoint (browser/Vite):
@@ -52,13 +51,7 @@ export async function composeEffectiveProfile(
       profile: createComposeFallbackProfile(
         'Internal validation error: composed profile could not be loaded.',
       ),
-      report: {
-        ...res.report,
-        warnings: [
-          ...(res.report.warnings ?? []),
-          'Internal error: composed profile failed schema validation; falling back to clean profile.',
-        ],
-      },
+      report: res.report,
     }
   }
   return { profile: parsed.data, report: res.report }

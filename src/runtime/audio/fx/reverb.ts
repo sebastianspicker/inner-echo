@@ -7,7 +7,7 @@ import { clamp } from '../../../shared/numbers'
 import { createDryWetMix } from './dryWetMix'
 import { createRoutedAudioModule } from './routedAudioModule'
 
-export interface ReverbParams {
+interface ReverbParams {
   /** Wet mix 0..0.5. The convolver normalises the impulse, so wet and dry are level-matched. */
   mix?: number
   /** Decay time in seconds. */
@@ -87,7 +87,6 @@ export function createReverb(context: BaseAudioContext, params: ReverbParams = {
       })
     },
     resetParams(): void {
-      current = { ...initial }
       set(initial)
     },
     dispose(): void {

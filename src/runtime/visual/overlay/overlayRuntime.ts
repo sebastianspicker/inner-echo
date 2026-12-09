@@ -7,7 +7,7 @@ import type {
 } from './contracts'
 import type { WebGLOverlayControl } from './webglPipeline'
 
-export interface OverlayRuntimeDelegate {
+interface OverlayRuntimeDelegate {
   control: OverlayControl
   reportUnavailable(): void
   install2dFallback(error?: Error | null): void

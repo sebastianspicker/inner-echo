@@ -18,7 +18,7 @@ export const DEFAULT_PICKER_OPTIONS: CatalogEntry[] = [
 export const DEBUG_UI_ENABLED =
   import.meta.env.DEV && import.meta.env.VITE_INNER_ECHO_DEBUG_UI === 'true'
 
-export function getActiveVideoNodeIds(profile: Profile | null, reducedMotion: boolean): string[] {
+function getActiveVideoNodeIds(profile: Profile | null, reducedMotion: boolean): string[] {
   if (!profile) return []
   return getBuiltVideoStackEntries(profile, {
     reducedMotion,
@@ -31,7 +31,7 @@ export function seedPresetStack(previous: SelectedPreset[], conditionId: string)
   return conditionId && conditionId !== 'none' ? [{ profileId: conditionId, weight: 1 }] : []
 }
 
-export interface WorkspacePresentationCamera {
+interface WorkspacePresentationCamera {
   cameraState: CameraState
   overlayState: OverlayRuntimeState
 }

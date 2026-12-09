@@ -11,7 +11,7 @@ import type { Profile } from './schema'
 import { GLOBAL_SAFETY_CLAMPS } from './safetyLimits'
 import { clamp } from '../../shared/numbers'
 
-export interface SafetyContext {
+interface SafetyContext {
   global: Record<string, unknown>
   /** Profile-specific clamps used when safeMode is enabled. */
   safeMode: Record<string, unknown>
@@ -35,7 +35,7 @@ export function getReducedMotionDisableNodes(profile: Profile | null | undefined
  * on barely visible change. The square root keeps 0 at nothing and 1 at the authored value while
  * giving the lower half of the slider a visible share of the effect.
  */
-export const INTENSITY_CURVE_EXPONENT = 0.5
+const INTENSITY_CURVE_EXPONENT = 0.5
 
 function resolveIntensityParts(
   profile: Profile,

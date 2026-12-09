@@ -16,7 +16,7 @@ import type { PresetPayload } from '../presets/format'
 import { settingsToPayload, type ExperienceSettings } from '../workspace/settings'
 import './ExperienceComposerPanel.css'
 
-export interface ExperienceComposerPanelProps {
+interface ExperienceComposerPanelProps {
   catalog: CatalogEntry[] | null
   settings: ExperienceSettings
   setComposerMode: (mode: ComposerMode) => void
@@ -33,7 +33,6 @@ export interface ExperienceComposerPanelProps {
   onApplyPreset: (payload: PresetPayload) => void
 
   onOpenEvidence: (docPath: EvidenceDocPath) => void
-  variant?: 'setup' | 'compact'
 }
 
 function toPresetLibraryPanelProps(
@@ -133,10 +132,7 @@ function ComposerModeChooser({
 function ComposerWorkspace(props: ComposerWorkspaceProps) {
   const { settings } = props
   return (
-    <section
-      className={`composer composer--${props.variant ?? 'setup'}`}
-      aria-label="Experience settings"
-    >
+    <section className="composer" aria-label="Experience settings">
       <div className="composer__workspace">
         <ComposerModeChooser mode={settings.composerMode} onModeChange={props.setComposerMode} />
 

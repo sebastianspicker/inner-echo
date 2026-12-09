@@ -8,7 +8,7 @@
  */
 
 import type { VideoNode, VideoNodeParams } from './VideoNode'
-import { fastRandom, type FastRandom } from './random'
+import { fastRandom } from './random'
 import { clamp, resolveNumberParam } from './paramUtils'
 import { BurstShaderNode } from './burstShaderNode'
 
@@ -51,7 +51,7 @@ void main() {
 export class InterferenceNode extends BurstShaderNode implements VideoNode {
   readonly nodeName = 'interference'
 
-  constructor(random: FastRandom = fastRandom) {
+  constructor() {
     super(
       0.18,
       0.6,
@@ -73,7 +73,7 @@ export class InterferenceNode extends BurstShaderNode implements VideoNode {
           minGapMs: { fallback: 600, min: 350, max: 3000 },
         },
       },
-      random,
+      fastRandom,
     )
   }
 

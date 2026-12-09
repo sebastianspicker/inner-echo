@@ -15,7 +15,7 @@ import { clamp01 } from '../../shared/numbers'
 import type { AudioInputMode } from './types'
 import type { MicMetricNodes } from './audioMetricSampler'
 
-export type MicLifecycleDebugState = {
+type MicLifecycleDebugState = {
   micEnabled: boolean
   micSensitivity: number
   micGate: number

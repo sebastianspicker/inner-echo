@@ -38,7 +38,7 @@ void main() {
 }
 `
 
-export interface TemporalBlendParameters {
+interface TemporalBlendParameters {
   feedback: number
   jitter: number
   decay: number

@@ -1,6 +1,6 @@
 import type { StrengthBadge } from './selection'
 
-/** Evidence grade as a tally and one word; the full label stays available to assistive tech. */
+/** Evidence grade as one word; the full label stays available to assistive tech. */
 export function EvidenceGrade({ badge }: { badge: StrengthBadge | null }) {
   if (!badge) return null
   return (

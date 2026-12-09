@@ -12,7 +12,7 @@ const zIdentifier = z
   .max(64)
   .regex(/^[a-z0-9_-]+$/i)
 
-export const presetPayloadSchema = z.object({
+const presetPayloadSchema = z.object({
   mode: z.enum(['preset', 'multimorbid', 'symptom']),
   conditionId: zIdentifier,
   presets: z.array(
@@ -74,11 +74,11 @@ export function createPresetPayload(input: PresetPayload): PresetPayload {
   }
 }
 
-export function encodePresetPayload(payload: PresetPayload): string {
+function encodePresetPayload(payload: PresetPayload): string {
   return JSON.stringify(createPresetPayload(payload))
 }
 
-export function decodePresetPayload(serialized: string): PresetPayload | null {
+function decodePresetPayload(serialized: string): PresetPayload | null {
   try {
     const parsed = JSON.parse(serialized)
     const result = presetPayloadSchema.safeParse(parsed)

@@ -22,7 +22,7 @@ export class SurgeEnvelope {
 
   constructor(
     initialDelaySeconds: number,
-    private readonly random: FastRandom = Math.random,
+    private readonly random: FastRandom,
   ) {
     this.untilNext = Math.max(0, initialDelaySeconds)
   }

@@ -20,7 +20,7 @@ import {
   loadSelectedProfiles,
 } from './composePhases'
 
-export type { ComposeReport, ComposeResult, ComposeSources, MissingNodesReport } from './contracts'
+export type { ComposeReport, ComposeResult } from './contracts'
 
 function stableUniqSorted(list: string[]): string[] {
   return Array.from(new Set(list)).sort((a, b) => a.localeCompare(b))
@@ -36,8 +36,7 @@ export async function composeEffectiveProfileCore(
   const report: ComposeReport = {
     missingNodes: { video: [], audio: [] },
     missingPresets: [],
-    evidence: { dimensions: [], gaps: [] },
-    warnings: [],
+    evidence: { gaps: [] },
   }
 
   const cleanedPresets = cleanSelectedPresets(presets)

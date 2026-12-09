@@ -1,4 +1,4 @@
-export interface RenderScaleDecisionInput {
+interface RenderScaleDecisionInput {
   currentIndex: number
   scaleCount: number
   avgFps: number

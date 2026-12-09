@@ -352,10 +352,6 @@
     padding: var(--s-3) var(--s-4);
   }
 
-  .evidence-title {
-    font-size: var(--t-22);
-  }
-
   .evidence-body {
     grid-template-columns: minmax(0, 1fr);
   }

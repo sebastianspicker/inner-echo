@@ -42,7 +42,7 @@ interface MetricsReadState {
   resetBeforeNextSample: boolean
 }
 
-export type FrameLoopOptions = {
+type FrameLoopOptions = {
   video: HTMLVideoElement
   canvas: HTMLCanvasElement
   container: HTMLElement

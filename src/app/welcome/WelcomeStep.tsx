@@ -24,7 +24,7 @@ export function setWelcomeAcknowledged(): void {
   }
 }
 
-export interface WelcomeStepProps {
+interface WelcomeStepProps {
   onContinue: () => void
   onOpenEvidence: (docPath: EvidenceDocPath) => void
 }

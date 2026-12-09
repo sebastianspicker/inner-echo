@@ -19,8 +19,6 @@ export interface DebugDiagnosticsSources {
   getAppliedClamps?: () => AppliedClampSnapshot | undefined
   couplingStrength?: number
   maxFeedback?: number
-  micSensitivity?: number
-  micGate?: number
 }
 
 export function formatRenderSize(overlay: OverlayDiagnostics | undefined): string {

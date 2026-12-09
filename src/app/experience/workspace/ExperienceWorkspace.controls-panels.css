@@ -127,17 +127,11 @@ fieldset.ie-panelSection {
 }
 
 .ie-control--range > input,
-.ie-control--range > select,
 .composer__slider > input,
 .composer__slider > select {
   grid-column: 1 / -1;
   grid-row: 2;
   width: 100%;
-}
-
-.ie-control--range > small,
-.composer__slider > small {
-  grid-column: 1 / -1;
 }
 
 .ie-control--toggle {

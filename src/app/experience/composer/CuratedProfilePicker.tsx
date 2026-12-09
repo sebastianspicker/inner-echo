@@ -5,21 +5,14 @@
 import type { CatalogEntry } from '../../../domain/experience/schema'
 import './CuratedProfilePicker.css'
 
-export interface CuratedProfilePickerProps {
+interface CuratedProfilePickerProps {
   catalog: CatalogEntry[] | null
   value: string
   onChange: (id: string) => void
-  disabled?: boolean
-  id?: string
 }
 
-export function CuratedProfilePicker({
-  catalog,
-  value,
-  onChange,
-  disabled = false,
-  id = 'condition-picker',
-}: CuratedProfilePickerProps) {
+export function CuratedProfilePicker({ catalog, value, onChange }: CuratedProfilePickerProps) {
+  const id = 'condition-picker'
   const options = catalog ?? []
   const selected = options.find((entry) => entry.id === value)
   const selectedMissing = value.length > 0 && !selected
@@ -33,7 +26,6 @@ export function CuratedProfilePicker({
         className="condition-picker__select"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        disabled={disabled}
         aria-describedby={`${id}-desc`}
       >
         {selectedMissing && <option value={value}>{value} (unavailable)</option>}

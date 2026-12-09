@@ -73,12 +73,11 @@ export interface SessionSnapshot {
   micGate: number
 }
 
-export interface SessionDiagnostics {
+interface SessionDiagnostics {
   overlay?: OverlayDiagnostics
   audio?: AudioEngineDebugState
   audioMetrics?: AudioMetrics
   videoMetrics?: VideoMetrics
-  rms: number
 }
 
 /** Modules loaded lazily only after the overlay actually needs to run. */

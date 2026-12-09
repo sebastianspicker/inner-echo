@@ -16,7 +16,7 @@ import type { AudioContextStatus } from './types'
 import { logger } from '../../platform/logger'
 import { getAudioStartErrorMessage } from './audioContextStartMessages'
 
-export type AudioContextManagerListener = (status: AudioContextStatus, error?: string) => void
+type AudioContextManagerListener = (status: AudioContextStatus, error?: string) => void
 
 // The global (singleton) AudioContext instance for the entire application.
 // Keeping a singleton ensures we don't hit browser limits for maximum concurrent contexts.

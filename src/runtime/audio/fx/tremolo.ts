@@ -6,7 +6,7 @@ import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
 import { GLOBAL_SAFETY_CLAMPS } from '../../../domain/experience/safetyLimits'
 
-export interface TremoloParams {
+interface TremoloParams {
   /** LFO rate in Hz. */
   rate?: number
   /** Depth 0..1 (gain modulation amount). */

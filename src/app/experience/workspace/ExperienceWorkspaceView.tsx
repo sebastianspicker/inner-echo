@@ -110,7 +110,6 @@ function ComposerControls({ model }: ModelProps) {
         audioEnabled={model.audio.audioEnabled}
         onApplyPreset={model.onApplyPreset}
         onOpenEvidence={model.openEvidence}
-        variant={model.cameraController.isActive ? 'compact' : 'setup'}
       />
       {!model.presentation.profileDefinesReducedMotionControl &&
         model.presentation.showReducedMotionHint && (
@@ -201,8 +200,6 @@ function WorkspaceDebugSection({ model }: ModelProps) {
           getAppliedClamps={model.diagnostics.getAppliedClamps}
           couplingStrength={model.settings.couplingStrength}
           maxFeedback={model.settings.maxFeedback}
-          micSensitivity={model.audio.micSensitivity}
-          micGate={model.audio.micGate}
         />
       )}
       {debugOverlay && model.presentation.activeVideoNodeIds.length > 0 && (
@@ -357,7 +354,6 @@ function EvidenceLayer({ model }: ModelProps) {
       }
     >
       <EvidenceDrawer
-        open={model.ui.evidenceOpen}
         docPath={model.ui.evidenceDocPath}
         onNavigate={model.ui.setEvidenceDocPath}
         onClose={() => model.ui.setEvidenceOpen(false)}

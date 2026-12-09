@@ -110,7 +110,7 @@ function ExperienceDimensionRows({
   })
 }
 
-export interface ExperienceDimensionListProps {
+interface ExperienceDimensionListProps {
   dims: ExperienceDimensionDef[]
   dimById: Map<string, ExperienceDimensionDef>
   dimIds: Set<string>

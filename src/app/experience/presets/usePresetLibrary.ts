@@ -12,9 +12,9 @@ import {
 } from './format'
 import { loadPresetLibrary, persistPresetLibrary, PRESET_LIBRARY_STORAGE_KEY } from './storage'
 
-export type CopyStatus = 'idle' | 'copied' | 'failed'
-export type CopyAction = 'configuration' | 'share-link'
-export type SaveStatus = 'idle' | 'saved' | 'deleted' | 'loaded'
+type CopyStatus = 'idle' | 'copied' | 'failed'
+type CopyAction = 'configuration' | 'share-link'
+type SaveStatus = 'idle' | 'saved' | 'deleted' | 'loaded'
 
 interface PresetLibraryState {
   library: PresetSnapshotV2[]
@@ -40,7 +40,7 @@ const initialState: PresetLibraryState = {
 
 type Patch = (partial: Partial<PresetLibraryState>) => void
 
-export interface UsePresetLibraryOptions {
+interface UsePresetLibraryOptions {
   currentPayload: PresetPayload
   /** Applies a loaded/shared payload; the caller composes settings.apply + forcing sound off. */
   onApply: (payload: PresetPayload) => void
@@ -297,7 +297,7 @@ function useSelectionActions({ state, patch, feedback, onApply, selectedSnapshot
   return { onSelectionChange, onLoad }
 }
 
-/** One state object (instead of split state/feedback/action micro-hooks) for the preset library feature. */
+/** One state object for the preset library; the helper hooks above patch it. */
 export function usePresetLibrary({ currentPayload, onApply }: UsePresetLibraryOptions) {
   const [state, setState] = useState<PresetLibraryState>(initialState)
   const patch = useCallback<Patch>((partial) => setState((prev) => ({ ...prev, ...partial })), [])

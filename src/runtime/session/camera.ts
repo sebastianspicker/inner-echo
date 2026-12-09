@@ -4,8 +4,8 @@
  * app maps issues to user-facing copy (see src/app/experience/media/mediaMessages.ts).
  */
 import { logger } from '../../platform/logger'
-import { requestVideoStream as defaultRequestVideoStream, stopVideoStream } from '../camera'
-import type { CameraState } from '../camera'
+import { stopVideoStream } from '../camera'
+import type { CameraState, RequestVideoResult } from '../camera'
 import type { CameraIssue } from './types'
 
 const HEALTH_POLL_MS = 250
@@ -19,13 +19,13 @@ function clearVideoTrackEndHandlers(stream: MediaStream | null): void {
   for (const track of stream.getVideoTracks()) track.onended = null
 }
 
-export interface CameraManagerDeps {
-  requestVideoStream?: () => ReturnType<typeof defaultRequestVideoStream>
+interface CameraManagerDeps {
+  requestVideoStream: () => Promise<RequestVideoResult>
   mediaDevices?: Pick<MediaDevices, 'addEventListener' | 'removeEventListener'>
   onStateChange(state: CameraState, issue: CameraIssue | null): void
 }
 
-export interface CameraManager {
+interface CameraManager {
   attachVideo(video: HTMLVideoElement | null): void
   start(): Promise<void>
   stop(): void
@@ -152,7 +152,7 @@ function attachStream(
 async function start(
   internal: CameraInternalState,
   deps: CameraManagerDeps,
-  requestVideoStream: () => ReturnType<typeof defaultRequestVideoStream>,
+  requestVideoStream: () => Promise<RequestVideoResult>,
 ): Promise<void> {
   const requestSeq = ++internal.seq
   setState(internal, deps, 'requesting', null)
@@ -177,7 +177,7 @@ async function start(
 }
 
 export function createCameraManager(deps: CameraManagerDeps): CameraManager {
-  const requestVideoStream = deps.requestVideoStream ?? defaultRequestVideoStream
+  const requestVideoStream = deps.requestVideoStream
   const internal = createInternalState()
 
   return {

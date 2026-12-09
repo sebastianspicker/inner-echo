@@ -7,8 +7,9 @@
  * How it works:
  * 1. It reads the current experience profile (`profile.reactive.analyser_to_params`).
  * 2. It tracks stateful smoothing envelopes (attack/release) for each mapped parameter.
- * 3. The experience workspace loop calls `getVideoOverrides()` and `getAudioOverrides()` every
- *    frame (60fps), which returns the calculated, smoothed, and clamped parameter overrides.
+ * 3. The WebGL frame loop (wired in runtime/session/overlayReactive.ts) calls
+ *    `getVideoOverrides()` and `getAudioOverrides()` every frame (60fps), which return the
+ *    smoothed and clamped parameter overrides.
  */
 
 import { scaleAudioParam } from '../../domain/experience/audioIntensity'
@@ -62,7 +63,6 @@ function buildMappings(
 ): MappingState[] {
   const mappings: MappingState[] = []
   for (const def of profile.reactive?.analyser_to_params ?? []) {
-    if (def.source !== 'rms') continue
     const resolved = resolveAnalyserTarget(def.target, profile, options)
     if (!resolved) {
       logger.warn(

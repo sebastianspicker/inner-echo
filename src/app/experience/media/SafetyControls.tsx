@@ -1,7 +1,7 @@
 import { LabeledSlider } from '../ui/LabeledSlider'
 import { ToggleField } from '../ui/ToggleField'
 
-export interface SafetyControlsProps {
+interface SafetyControlsProps {
   intensity: number
   safeMode: boolean
   reducedMotion: boolean

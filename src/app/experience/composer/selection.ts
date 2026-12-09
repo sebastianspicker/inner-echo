@@ -46,7 +46,7 @@ function upsertKeyed<T extends { weight: number }, K extends keyof T & string>(
 export interface StrengthBadge {
   /** Full accessible label; states that the grade concerns the experience, not the effect. */
   label: string
-  /** The grade word shown beside the tally. */
+  /** The grade word the badge shows. */
   grade: string
   className: string
 }
@@ -58,13 +58,13 @@ export function strengthBadge(strength?: string): StrengthBadge | null {
     return {
       label: `Experience evidence: ${s}`,
       grade: s,
-      className: `composer__badge composer__badge--${s}`,
+      className: 'composer__badge',
     }
   if (s === 'hypothesis')
     return {
       label: 'Experience hypothesis (evidence gap)',
       grade: 'hypothesis',
-      className: 'composer__badge composer__badge--hyp',
+      className: 'composer__badge',
     }
   return {
     label: `Experience evidence: ${strength}`,

@@ -54,19 +54,13 @@
   background: var(--paper-recessed);
   color: var(--ink);
   cursor: pointer;
-  transition:
-    background var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease),
-    transform var(--d-fast) var(--ease),
-    box-shadow var(--d-fast) var(--ease);
+  transition: border-color var(--d-fast) var(--ease);
 }
 
 .debug-panel__btn:hover:not(:disabled) {
-  background: var(--paper-recessed);
   border-color: var(--rule-strong);
 }
 
 .debug-panel__btn:active:not(:disabled) {
-  background: var(--paper-recessed);
   transition-duration: 80ms;
 }

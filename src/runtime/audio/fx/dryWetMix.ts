@@ -1,4 +1,4 @@
-export interface DryWetMix {
+interface DryWetMix {
   input: GainNode
   out: GainNode
   connectWetSource(wetSource: AudioNode): void

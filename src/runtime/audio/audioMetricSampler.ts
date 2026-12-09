@@ -75,12 +75,6 @@ export function createAudioMetricSampler(fftSize: number) {
   }
 
   return {
-    getRms(analyser: AnalyserNode | null): number {
-      if (!analyser) return 0
-      const sample = computeRms(analyser, mainHistory.scratchTime)
-      mainHistory.scratchTime = sample.scratch
-      return sample.rms
-    },
     sampleMicRms,
     resetMicHistory() {
       micHistory.previous = null

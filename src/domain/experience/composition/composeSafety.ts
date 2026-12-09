@@ -179,10 +179,7 @@ type DimensionSafetyEntry = {
 
 type DerivedSafety = {
   mergedSafeModeClamps: Record<string, unknown>
-  mergedWarnings: string[]
   mergedDisableNodes: string[]
-  intensityDefaultByPresets: number
-  intensityMaxByPresets: number
   composedSafety: Profile['safety']
 }
 
@@ -247,10 +244,7 @@ export function deriveComposedSafety(
 
   return {
     mergedSafeModeClamps,
-    mergedWarnings,
     mergedDisableNodes,
-    intensityDefaultByPresets,
-    intensityMaxByPresets,
     composedSafety,
   }
 }

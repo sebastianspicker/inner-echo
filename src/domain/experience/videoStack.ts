@@ -3,7 +3,6 @@ import { getReducedMotionDisableNodes } from './safety'
 
 /**
  * Temporal/strobe-heavy node types that Reduced Motion always disables.
- * Re-exported (unchanged import path) from `motionPolicy.ts` for existing consumers.
  */
 export const TEMPORAL_NODE_TYPES = new Set<string>([
   'temporal_smear',
@@ -23,7 +22,7 @@ export interface BuildVideoNodesOptions {
   supportedNodeIds: ReadonlySet<string>
 }
 
-export interface BuiltVideoStackEntry {
+interface BuiltVideoStackEntry {
   def: VideoStackNodeDef
   index: number
 }

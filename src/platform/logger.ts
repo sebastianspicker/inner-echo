@@ -5,7 +5,7 @@
  * is ONLY printed when the application is running in Development mode.
  *
  * In Production mode:
- * - `debug`, `info`, and `warn` are silenced.
+ * - `debug` and `warn` are silenced.
  * - `error` is always logged.
  *
  * Critical security note: Never log sensitive user data, media streams, or device IDs.
@@ -31,13 +31,6 @@ export const logger = {
     if (isDev) {
       // eslint-disable-next-line no-console
       console.debug('[inner-echo]', ...args)
-    }
-  },
-
-  info(...args: unknown[]): void {
-    if (isDev) {
-      // eslint-disable-next-line no-console
-      console.info('[inner-echo]', ...args)
     }
   },
 

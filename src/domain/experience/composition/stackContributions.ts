@@ -11,7 +11,7 @@ import type { ComposeReport, ComposeSources } from './contracts'
 
 export type LoadedProfile = { preset: { profileId: string; weight: number }; profile: Profile }
 
-export type StackContribution = {
+type StackContribution = {
   w: number
   params: Record<string, unknown>
   source: SourceId

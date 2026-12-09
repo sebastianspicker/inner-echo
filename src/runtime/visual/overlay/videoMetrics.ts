@@ -12,7 +12,7 @@ export interface VideoMetrics {
   instability: number
 }
 
-export interface VideoMetricsTracker {
+interface VideoMetricsTracker {
   /**
    * Advance smoothing by `deltaSec`. When `sourceChanged` is false the source still shows the
    * previous frame: no readback happens and the sampling cadence does not advance.

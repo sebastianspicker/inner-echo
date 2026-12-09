@@ -13,9 +13,9 @@ import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
 import { createRoutedAudioModule } from './routedAudioModule'
 
-export type PulseToneShape = 'sine' | 'tick'
+type PulseToneShape = 'sine' | 'tick'
 
-export interface PulseToneParams {
+interface PulseToneParams {
   rate?: number
   mix?: number
   base_freq?: number
@@ -185,7 +185,6 @@ export function createPulseTone(
       })
     },
     resetParams(): void {
-      current = { ...initial }
       set(initial)
     },
     dispose(): void {

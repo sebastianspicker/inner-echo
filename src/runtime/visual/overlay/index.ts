@@ -9,19 +9,17 @@ import { createOverlayRuntime } from './overlayRuntime'
 import {
   startWebGLOverlayLoop,
   type WebGLOverlayCallbacks,
-  type VideoPipelineParams,
   type ReactiveLoopOptions,
 } from './webglPipeline'
 import type { OverlayControl, OverlayRuntimeCallbacks } from './contracts'
 
-export type { VideoPipelineParams, ReactiveLoopOptions }
+export type { ReactiveLoopOptions }
 export type { VideoMetrics } from './videoMetrics'
 
 export type {
   OverlayControl,
   OverlayDiagnostics,
   OverlayRendererMode,
-  OverlayRuntimeCallbacks,
   OverlayRuntimeState,
 } from './contracts'
 

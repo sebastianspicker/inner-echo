@@ -14,8 +14,7 @@ import type { VideoPipelineParams } from './webglPipelineTypes'
 import type { WebGLDiagnostics } from './webgl/diagnostics'
 import type { ReactiveLoopOptions } from './webgl/reactive'
 
-export type { VideoPipelineParams }
-export type WebGLOverlayStop = () => void
+type WebGLOverlayStop = () => void
 
 export interface WebGLOverlayControl {
   stop: WebGLOverlayStop
@@ -30,7 +29,7 @@ export interface WebGLOverlayCallbacks {
 /** Optional reactive/coupling callbacks used by the frame loop. */
 export type { ReactiveLoopOptions } from './webgl/reactive'
 
-export interface WebGLOverlayStartOptions {
+interface WebGLOverlayStartOptions {
   video: HTMLVideoElement
   canvas: HTMLCanvasElement
   container: HTMLElement

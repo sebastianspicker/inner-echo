@@ -232,7 +232,7 @@ function pickFromHint(hint: unknown, strength01: number): unknown {
 
 function motifsToDefs(
   motifs: MotifDef[] | undefined,
-  strength = 1,
+  strength: number,
 ): Array<{ node: string; params: Record<string, unknown> }> {
   if (!motifs?.length) return []
   return motifs.map((m) => {
@@ -249,14 +249,14 @@ function motifsToDefs(
 
 export function motifsToVideoDefs(
   motifs: MotifDef[] | undefined,
-  strength = 1,
+  strength: number,
 ): VideoStackNodeDef[] {
   return motifsToDefs(motifs, strength).map(({ node, params }) => ({ id: node, node, params }))
 }
 
 export function motifsToAudioDefs(
   motifs: MotifDef[] | undefined,
-  strength = 1,
+  strength: number,
 ): Array<{ node: string; params: Record<string, unknown> }> {
   return motifsToDefs(motifs, strength)
 }

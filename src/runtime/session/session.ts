@@ -210,7 +210,6 @@ export function createExperienceSession(
         audio: control?.getDebugState?.(),
         audioMetrics: control?.getMetrics?.(),
         videoMetrics: managers.overlay.getVideoMetrics() ?? undefined,
-        rms: control?.getRms?.() ?? 0,
       }
     },
   }

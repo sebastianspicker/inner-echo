@@ -8,7 +8,7 @@ import { clamp } from '../../../shared/numbers'
 import { createDryWetMix } from './dryWetMix'
 import { createRoutedAudioModule } from './routedAudioModule'
 
-export interface DelayParams {
+interface DelayParams {
   /** Delay time in seconds. */
   time?: number
   /** Feedback gain 0..0.6. */
@@ -66,7 +66,6 @@ export function createDelay(context: BaseAudioContext, params: DelayParams = {})
       })
     },
     resetParams(): void {
-      current = { ...initial }
       set(initial)
     },
     dispose(): void {

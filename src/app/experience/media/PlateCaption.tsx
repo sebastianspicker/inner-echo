@@ -14,7 +14,7 @@ interface CaptionEntry {
   weight: number | null
 }
 
-export type PlateCaptionStatus = 'idle' | 'loading' | 'ready' | 'error'
+type PlateCaptionStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 function catalogLabel(catalog: CatalogEntry[], id: string): string {
   return catalog.find((entry) => entry.id === id)?.label ?? id.replace(/_/g, ' ')
@@ -60,18 +60,17 @@ function emptyCaption(mode: CaptionSelection['composerMode']): string {
   return 'No overlay: the camera as it is.'
 }
 
-export interface PlateCaptionProps {
+interface PlateCaptionProps {
   selection: CaptionSelection
   catalog: CatalogEntry[]
   profileStatus: PlateCaptionStatus
-  id?: string
 }
 
 /**
  * The plate's caption: what the preview is composed of, and what it is not. Pending and failed
  * profile loads are named explicitly so the selection is never presented as an applied overlay.
  */
-export function PlateCaption({ selection, catalog, profileStatus, id }: PlateCaptionProps) {
+export function PlateCaption({ selection, catalog, profileStatus }: PlateCaptionProps) {
   const entries = captionEntries(selection, catalog)
   const caption =
     profileStatus === 'loading'
@@ -97,7 +96,7 @@ export function PlateCaption({ selection, catalog, profileStatus, id }: PlateCap
         : 'An interpretation, not a reproduction.'
 
   return (
-    <figcaption className="ie-caption" id={id}>
+    <figcaption className="ie-caption">
       <p className="ie-gloss">{caption}</p>
       <p className="ie-caption__note">{note}</p>
     </figcaption>

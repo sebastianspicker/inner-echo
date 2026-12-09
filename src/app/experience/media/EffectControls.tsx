@@ -4,7 +4,7 @@ import { LabeledSlider } from '../ui/LabeledSlider'
 import { ToggleField } from '../ui/ToggleField'
 import { DEBUG_UI_ENABLED } from '../workspace/presentation'
 
-export interface EffectControlsProps {
+interface EffectControlsProps {
   profile: Profile | null
   stressMode: boolean
   reducedMotion: boolean

@@ -113,10 +113,6 @@
     font-size: var(--t-16);
   }
 
-  .ie-sectionHead {
-    font-size: var(--t-22);
-  }
-
   .ie-stage {
     aspect-ratio: 4 / 3;
   }

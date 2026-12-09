@@ -176,14 +176,8 @@ input[type="checkbox"]:checked::after {
   opacity: 1;
 }
 
-input[type="checkbox"]:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
 /* Switch: a checkbox inside a toggle control, or the demo's role="switch" button, reads as on/off. */
 .ie-control--toggle input[type="checkbox"],
-.composer__toggle input[type="checkbox"],
 .ie-switch {
   position: relative;
   width: 40px;
@@ -196,7 +190,6 @@ input[type="checkbox"]:disabled {
 }
 
 .ie-control--toggle input[type="checkbox"]::after,
-.composer__toggle input[type="checkbox"]::after,
 .ie-switch > span {
   position: absolute;
   top: 3px;
@@ -214,14 +207,12 @@ input[type="checkbox"]:disabled {
 }
 
 .ie-control--toggle input[type="checkbox"]:checked,
-.composer__toggle input[type="checkbox"]:checked,
 .ie-switch[aria-checked="true"] {
   border-color: var(--accent);
   background: var(--accent);
 }
 
 .ie-control--toggle input[type="checkbox"]:checked::after,
-.composer__toggle input[type="checkbox"]:checked::after,
 .ie-switch[aria-checked="true"] > span {
   background: var(--accent-ink);
   transform: translateX(16px);
@@ -285,11 +276,6 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--ink);
   box-shadow: 0 0 0 1px var(--ink);
-}
-
-input[type="range"]:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 /* Disclosure: a ruled line with a typeset plus/minus instead of a chevron. */

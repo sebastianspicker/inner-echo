@@ -1,4 +1,4 @@
-export interface ParsedScopedTarget {
+interface ParsedScopedTarget {
   nodeId: string
   param: string
 }

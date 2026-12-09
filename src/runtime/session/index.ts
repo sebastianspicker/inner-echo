@@ -8,10 +8,7 @@ export type {
   CameraIssue,
   ExperienceSession,
   LiveSettings,
-  SessionDependencies,
-  SessionDiagnostics,
   SessionSnapshot,
-  StageElements,
 } from './types'
 
 export type { CameraState } from '../camera'

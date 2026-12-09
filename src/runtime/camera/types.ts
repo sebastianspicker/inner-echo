@@ -4,8 +4,3 @@
  * not imply anything about audio or overlay lifecycle.
  */
 export type CameraState = 'idle' | 'requesting' | 'active' | 'denied' | 'error'
-
-export interface CameraError {
-  code: string
-  message: string
-}

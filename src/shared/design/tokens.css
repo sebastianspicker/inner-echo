@@ -41,8 +41,6 @@
   --t-28: 1.75rem;
   --t-36: 2.25rem;
   --t-48: 3rem;
-  --t-64: 4rem;
-  --t-88: 5.5rem;
   --lh-tight: 1.02;
   --lh-title: 1.12;
   --lh-ui: 1.45;
@@ -80,8 +78,7 @@
   --stop-hover: #ee8570;
   --stop-ink: #1c0905;
   --stop-wash: #2a1612;
-  /* Cautions are ink, not a second hue: one palette, one accent. */
-  --caution: var(--ink-2);
+  /* Caution washes are paper, not a second hue: one palette, one accent. */
   --caution-wash: var(--paper-recessed);
   --plate: #08090a;
   --plate-ink: #e7e9e8;
@@ -94,7 +91,6 @@
   --radius-check: 3px;
   --radius-sheet: 4px;
   --radius-switch: 999px;
-  --hairline: 1px;
 
   /* Motion: small, slow, and only on opacity/transform. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

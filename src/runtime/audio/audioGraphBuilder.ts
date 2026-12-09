@@ -23,8 +23,6 @@ import {
 } from './fx'
 import { logger } from '../../platform/logger'
 
-const RAMP_DURATION = 0.02
-
 type NodeFactory = (context: BaseAudioContext, params?: Record<string, unknown>) => AudioModule
 
 export const FX_FACTORY: Record<string, NodeFactory> = {
@@ -123,11 +121,7 @@ export function connectAudioChain(
 /**
  * Apply a short ramp on a GainNode to avoid clicks (e.g. when switching condition).
  */
-export function rampGain(
-  gainNode: GainNode,
-  value: number,
-  duration: number = RAMP_DURATION,
-): void {
+export function rampGain(gainNode: GainNode, value: number, duration: number): void {
   const now = gainNode.context.currentTime
   gainNode.gain.cancelScheduledValues(now)
   gainNode.gain.setValueAtTime(gainNode.gain.value, now)

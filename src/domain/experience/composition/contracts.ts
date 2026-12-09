@@ -1,13 +1,12 @@
 import type { Profile } from '../schema'
 import type { DimensionSignalMappingEntry, ExperienceDimensionDef } from './types'
 
-export type MissingNodesReport = {
+type MissingNodesReport = {
   video: string[]
   audio: string[]
 }
 
-export type EvidenceReport = {
-  dimensions: Array<{ dimensionId: string; rationaleDoc?: string; evidenceStrength?: string }>
+type EvidenceReport = {
   gaps: Array<{ dimensionId: string; reason: string }>
 }
 
@@ -15,7 +14,6 @@ export type ComposeReport = {
   missingNodes: MissingNodesReport
   missingPresets: string[]
   evidence: EvidenceReport
-  warnings: string[]
 }
 
 export type ComposeResult = {

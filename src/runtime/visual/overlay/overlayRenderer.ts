@@ -5,7 +5,7 @@
  * or a baseline utility to draw the raw HTML `<video>` element feed directly onto a `<canvas>`
  * with CSS `object-fit: cover` logic applied in JavaScript.
  *
- * In standard operation, the application uses `webglPipeline.ts` instead for complex shader effects.
+ * In standard operation, the application uses `webgl/frameLoop.ts` instead for complex shader effects.
  */
 
 import { syncCanvasToContainer } from './canvasSizing'

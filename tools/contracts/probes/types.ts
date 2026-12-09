@@ -1,6 +1,6 @@
-export type ContractParamType = 'number' | 'boolean' | 'enum'
-export type IssueSeverity = 'error' | 'warning'
-export type CheckStatus = 'ok' | 'warning' | 'error'
+type ContractParamType = 'number' | 'boolean' | 'enum'
+type IssueSeverity = 'error' | 'warning'
+type CheckStatus = 'ok' | 'warning' | 'error'
 
 export interface SafetyContextShape {
   global: Record<string, unknown>

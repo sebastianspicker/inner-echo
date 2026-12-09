@@ -13,7 +13,6 @@ import {
   type SetStateAction,
 } from 'react'
 import { copyTextToClipboard } from '../presets/clipboard'
-import { logger } from '../../../platform/logger'
 import { useDebugDiagnostics } from './useDebugDiagnostics'
 import { DebugMetricsGrid } from './DebugMetricsGrid'
 import {
@@ -23,28 +22,21 @@ import {
 } from './diagnosticsFormatting'
 import './DebugPanel.css'
 
-export type { AppliedClampSnapshot } from '../../../domain/experience/safety'
-
-export interface DebugPanelProps extends DebugDiagnosticsSources {}
+interface DebugPanelProps extends DebugDiagnosticsSources {}
 
 async function copyDiagnostics(
   text: string,
   copiedTimeoutRef: MutableRefObject<ReturnType<typeof setTimeout> | null>,
   setCopied: Dispatch<SetStateAction<boolean>>,
-  failureMessage: string,
 ): Promise<void> {
-  try {
-    const copied = await copyTextToClipboard(text)
-    if (!copied) return
-    setCopied(true)
-    if (copiedTimeoutRef.current) clearTimeout(copiedTimeoutRef.current)
-    copiedTimeoutRef.current = setTimeout(() => {
-      setCopied(false)
-      copiedTimeoutRef.current = null
-    }, 2000)
-  } catch (error) {
-    if (import.meta.env?.DEV) logger.warn(failureMessage, error)
-  }
+  const copied = await copyTextToClipboard(text)
+  if (!copied) return
+  setCopied(true)
+  if (copiedTimeoutRef.current) clearTimeout(copiedTimeoutRef.current)
+  copiedTimeoutRef.current = setTimeout(() => {
+    setCopied(false)
+    copiedTimeoutRef.current = null
+  }, 2000)
 }
 
 export function DebugPanel(props: DebugPanelProps) {
@@ -66,12 +58,12 @@ export function DebugPanel(props: DebugPanelProps) {
 
   const handleCopy = useCallback(() => {
     const text = formatDiagnosticsText(props, overlay)
-    void copyDiagnostics(text, copiedTimeoutRef, setCopied, 'Debug copy failed')
+    void copyDiagnostics(text, copiedTimeoutRef, setCopied)
   }, [props, overlay])
 
   const handleCopyJson = useCallback(() => {
     const text = formatDiagnosticsJson(props, overlay)
-    void copyDiagnostics(text, copiedTimeoutRef, setCopied, 'Debug JSON copy failed')
+    void copyDiagnostics(text, copiedTimeoutRef, setCopied)
   }, [props, overlay])
 
   if (!import.meta.env.DEV) return null

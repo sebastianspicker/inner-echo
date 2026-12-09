@@ -21,8 +21,6 @@ import {
   type ProfileLoadStatus,
 } from './profileLoadResults'
 
-export type { ProfileLoadStatus } from './profileLoadResults'
-
 interface ProfileLoadStateSetters {
   setProfile: Dispatch<SetStateAction<Profile | null>>
   setComposeReport: Dispatch<SetStateAction<ComposeReport | null>>
@@ -196,7 +194,7 @@ function useComposedProfileLoad({
   )
 }
 
-export interface UseProfileLoadParams {
+interface UseProfileLoadParams {
   conditionId: string
   composerMode: ComposerMode
   selectedPresets: SelectedPreset[]
@@ -249,7 +247,6 @@ export function useProfileLoad(params: UseProfileLoadParams): {
   profileLoadStatus: ProfileLoadStatus
   profileLoadError: string | null
   retryProfileLoad(): void
-  retryToken: number
 } {
   const {
     conditionId,
@@ -309,6 +306,5 @@ export function useProfileLoad(params: UseProfileLoadParams): {
     profileLoadStatus: load.profileLoadStatus,
     profileLoadError: load.profileLoadError,
     retryProfileLoad: load.retryProfileLoad,
-    retryToken: load.retryToken,
   }
 }

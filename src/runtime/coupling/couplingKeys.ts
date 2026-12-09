@@ -3,8 +3,6 @@ import { getBuiltVideoStackEntries } from '../../domain/experience/videoStack'
 import { IMPLEMENTED_VIDEO_NODES } from '../capabilities'
 import { resolveVideoKeysFromIndex } from './videoKeyResolver'
 
-export { resolveVideoKeysFromIndex } from './videoKeyResolver'
-
 export function resolveCouplingVideoKeys(profile: Profile, reducedMotion: boolean) {
   const index = buildVideoNodeIndex(profile, reducedMotion)
   const resolve = (target: string) => resolveVideoKeysFromIndex(index, target)
@@ -27,7 +25,7 @@ export function resolveCouplingVideoKeys(profile: Profile, reducedMotion: boolea
   }
 }
 
-export const buildVideoNodeIndex = (profile: Profile, reducedMotion: boolean) => {
+const buildVideoNodeIndex = (profile: Profile, reducedMotion: boolean) => {
   const index = new Map<string, number[]>()
   for (const { def, index: builtIndex } of getBuiltVideoStackEntries(profile, {
     reducedMotion,

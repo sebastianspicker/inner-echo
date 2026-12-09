@@ -315,10 +315,6 @@
     padding: 6px 0 0;
   }
 
-  .ie-layout--setup .composer__section > .composer__row-meta {
-    padding-left: 0;
-  }
-
   .composer__row .composer__slider {
     grid-column: 1 / -1;
   }

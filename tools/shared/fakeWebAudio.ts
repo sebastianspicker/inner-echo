@@ -34,7 +34,7 @@ export class FakeAudioParam {
   cancelScheduledValues(_time?: number): void {}
 }
 
-export class FakeAudioNode {
+class FakeAudioNode {
   readonly connections: unknown[] = []
   disconnected = false
 
@@ -48,32 +48,32 @@ export class FakeAudioNode {
   }
 }
 
-export class FakeGainNode extends FakeAudioNode {
+class FakeGainNode extends FakeAudioNode {
   readonly gain = new FakeAudioParam(1)
 }
 
-export class FakeBiquadFilterNode extends FakeAudioNode {
+class FakeBiquadFilterNode extends FakeAudioNode {
   type: BiquadFilterType = 'lowpass'
   readonly frequency = new FakeAudioParam(350)
   readonly Q = new FakeAudioParam(1)
 }
 
-export class FakeDelayNode extends FakeAudioNode {
+class FakeDelayNode extends FakeAudioNode {
   readonly delayTime = new FakeAudioParam(0)
 }
 
-export class FakeDynamicsCompressorNode extends FakeAudioNode {
+class FakeDynamicsCompressorNode extends FakeAudioNode {
   readonly threshold = new FakeAudioParam(-24)
   readonly ratio = new FakeAudioParam(4)
   readonly attack = new FakeAudioParam(0.003)
   readonly release = new FakeAudioParam(0.1)
 }
 
-export class FakeStereoPannerNode extends FakeAudioNode {
+class FakeStereoPannerNode extends FakeAudioNode {
   readonly pan = new FakeAudioParam(0)
 }
 
-export class FakeConvolverNode extends FakeAudioNode {
+class FakeConvolverNode extends FakeAudioNode {
   buffer: FakeAudioBuffer | null = null
 }
 
@@ -90,13 +90,13 @@ class FakeScheduledSourceNode extends FakeAudioNode {
   }
 }
 
-export class FakeOscillatorNode extends FakeScheduledSourceNode {
+class FakeOscillatorNode extends FakeScheduledSourceNode {
   type: OscillatorType = 'sine'
   readonly frequency = new FakeAudioParam(440)
   readonly detune = new FakeAudioParam(0)
 }
 
-export class FakeConstantSourceNode extends FakeScheduledSourceNode {
+class FakeConstantSourceNode extends FakeScheduledSourceNode {
   readonly offset = new FakeAudioParam(0)
 }
 
@@ -118,12 +118,12 @@ export class FakeAudioBuffer {
   }
 }
 
-export class FakeAudioBufferSourceNode extends FakeScheduledSourceNode {
+class FakeAudioBufferSourceNode extends FakeScheduledSourceNode {
   buffer: FakeAudioBuffer | null = null
   loop = false
 }
 
-export interface FakeContextMark {
+interface FakeContextMark {
   gains: number
   biquads: number
   delays: number
@@ -149,7 +149,7 @@ export interface FakeCreatedNodes {
   bufferSources: FakeAudioBufferSourceNode[]
 }
 
-export interface FakeAudioContextOptions {
+interface FakeAudioContextOptions {
   currentTime?: number
   sampleRate?: number
 }

@@ -7,18 +7,16 @@ import {
 import { logger } from '../../../platform/logger'
 import { useAsyncEffect, type AsyncEffectContext } from '../profile/useAsyncEffect'
 
-export type EvidenceDocumentState =
+type EvidenceDocumentState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'ready'; title: string; fragment: DocumentFragment }
+  | { status: 'ready'; fragment: DocumentFragment }
 
 async function loadEvidenceState(
   ctx: AsyncEffectContext,
-  open: boolean,
   docPath: EvidenceDocPath,
   setState: (state: EvidenceDocumentState) => void,
 ): Promise<void> {
-  if (!open) return
   setState({ status: 'loading' })
   try {
     const markdown = await loadEvidenceDoc(docPath)
@@ -27,8 +25,8 @@ async function loadEvidenceState(
       setState({ status: 'error', message: 'This evidence topic could not be found.' })
       return
     }
-    const { fragment, title } = renderEvidenceMarkdown(markdown)
-    setState({ status: 'ready', fragment, title })
+    const { fragment } = renderEvidenceMarkdown(markdown)
+    setState({ status: 'ready', fragment })
   } catch (error) {
     if (ctx.cancelled) return
     logger.error('Failed to load evidence document', docPath, error)
@@ -36,15 +34,12 @@ async function loadEvidenceState(
   }
 }
 
-export function useEvidenceDocument(open: boolean, docPath: EvidenceDocPath) {
+export function useEvidenceDocument(docPath: EvidenceDocPath) {
   const [state, setState] = useState<EvidenceDocumentState>({ status: 'loading' })
   const [retryToken, setRetryToken] = useState(0)
   const contentRef = useRef<HTMLElement | null>(null)
 
-  useAsyncEffect(
-    (ctx) => loadEvidenceState(ctx, open, docPath, setState),
-    [open, docPath, retryToken],
-  )
+  useAsyncEffect((ctx) => loadEvidenceState(ctx, docPath, setState), [docPath, retryToken])
 
   useEffect(() => {
     if (state.status !== 'ready') return

@@ -12,7 +12,7 @@
 import { z } from 'zod'
 
 /** Single entry in the conditions catalog (catalog.json). */
-export const catalogEntrySchema = z.object({
+const catalogEntrySchema = z.object({
   id: z.string().min(1),
   label: z.string(),
   description: z.string().optional(),
@@ -42,22 +42,22 @@ const stackNodeSchema = z.object({
 })
 
 /** One video stack node definition in a profile. */
-export const videoStackNodeSchema = stackNodeSchema
+const videoStackNodeSchema = stackNodeSchema
 
 /** Profile contract: experience dimension reference + weight. */
-export const experienceDimensionSchema = z.object({
+const experienceDimensionSchema = z.object({
   id: z.string().min(1),
   weight: z.number(),
 })
 
 /** Profile contract: framing block (metaphor/baseline + disclaimer). */
-export const framingSchema = z.object({
+const framingSchema = z.object({
   type: z.string().min(1),
   disclaimer: z.string().optional(),
 })
 
 /** One UI control from profile (slider or toggle). */
-export const uiControlSchema = z.object({
+const uiControlSchema = z.object({
   id: z.string(),
   type: z.enum(['slider', 'toggle']),
   label: z.string().optional(),
@@ -69,11 +69,11 @@ export const uiControlSchema = z.object({
 })
 
 /** One audio stack node in a profile, e.g. lowpass, tremolo, noise_bed. */
-export const audioStackNodeSchema = stackNodeSchema
+const audioStackNodeSchema = stackNodeSchema
 
 /** Audio stack config in profile: input (synth), master volume, chain of FX nodes. */
 /** Profile-specific synth source: base pitch, beating, timbre and sparse swells. */
-export const synthSchema = z.object({
+const synthSchema = z.object({
   frequency: z.number().min(55).max(440).optional(),
   /** Detune in cents of the voice pair (+d / -d). */
   detune: z.number().min(0).max(40).optional(),
@@ -85,7 +85,7 @@ export const synthSchema = z.object({
   swell_interval: z.number().min(0).max(30).optional(),
 })
 
-export const audioStackSchema = z.object({
+const audioStackSchema = z.object({
   enabled: z.boolean().optional(),
   input: z.enum(['synth']).optional(),
   synth: synthSchema.optional(),
@@ -94,7 +94,7 @@ export const audioStackSchema = z.object({
 })
 
 /** One analyser-to-param mapping (source, target, scale, smoothing, clamp). */
-export const analyserToParamSchema = z
+const analyserToParamSchema = z
   .object({
     source: z.enum(['rms']),
     target: z.string(), // e.g. "video.grain.amount", "video.temporal_smear.feedback"
@@ -114,12 +114,12 @@ export const analyserToParamSchema = z
   })
 
 /** Reactive config: analyser RMS to video/audio parameter mappings. */
-export const reactiveSchema = z.object({
+const reactiveSchema = z.object({
   analyser_to_params: z.array(analyserToParamSchema).optional(),
 })
 
 /** Profile contract: Safe Mode clamps (values used when safeMode is on). */
-export const safeModeClampsSchema = z
+const safeModeClampsSchema = z
   .object({
     max_intensity: z.number().optional(),
     max_temporal_feedback: z.number().optional(),
@@ -139,7 +139,7 @@ export const safeModeClampsSchema = z
   .passthrough()
 
 /** Profile contract: Reduced Motion policy. */
-export const reducedMotionPolicySchema = z
+const reducedMotionPolicySchema = z
   .object({
     disable_nodes: z.array(z.string()).optional(),
     note: z.string().optional(),
@@ -147,7 +147,7 @@ export const reducedMotionPolicySchema = z
   .passthrough()
 
 /** Safety block whose warnings, clamps, and reduced-motion policy are enforced at runtime. */
-export const profileSafetySchema = z
+const profileSafetySchema = z
   .object({
     intensity_default: z.number(),
     intensity_max: z.number(),
@@ -165,13 +165,13 @@ export const profileSafetySchema = z
 // ---------------------------------------------------------------------------
 
 /** Motif summary within an experience dimension definition. */
-export const motifSummarySchema = z.object({
+const motifSummarySchema = z.object({
   video_nodes: z.array(z.string()).optional(),
   audio_nodes: z.array(z.string()).optional(),
 })
 
 /** Single entry in the experience-dimensions.json `dimensions` array. */
-export const experienceDimensionDefSchema = z.object({
+const experienceDimensionDefSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
   description: z.string().min(1),
@@ -193,13 +193,13 @@ export const experienceDimensionsFileSchema = z.object({
 // ---------------------------------------------------------------------------
 
 /** A single motif definition used in dimension-to-signal mapping. */
-export const motifDefSchema = z.object({
+const motifDefSchema = z.object({
   node: z.string().min(1),
   params_hint: z.record(z.string(), z.unknown()).optional(),
 })
 
 /** Safety block within a dimension-to-signal mapping entry. */
-export const dimensionMappingSafetySchema = z
+const dimensionMappingSafetySchema = z
   .object({
     warnings: z.array(z.string()).optional(),
     clamps: z.record(z.string(), z.unknown()).optional(),
@@ -208,7 +208,7 @@ export const dimensionMappingSafetySchema = z
   .passthrough()
 
 /** Single mapping entry for one experience dimension. */
-export const dimensionSignalMappingEntrySchema = z.object({
+const dimensionSignalMappingEntrySchema = z.object({
   evidence_strength: z.string().optional(),
   rationale_doc: z.string().optional(),
   citations: z.array(z.string()).optional(),
@@ -254,7 +254,6 @@ export const profileSchema = z
   .passthrough()
 
 export type UIControl = z.infer<typeof uiControlSchema>
-export type SynthConfig = z.infer<typeof synthSchema>
 export type AudioStackConfig = z.infer<typeof audioStackSchema>
 
 export type CatalogEntry = z.infer<typeof catalogEntrySchema>

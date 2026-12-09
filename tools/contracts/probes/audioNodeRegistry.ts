@@ -298,7 +298,7 @@ const AUDIO_NODE_DEFINITIONS: ContractNodeDefinition[] = [
   },
 ]
 
-export const audioNodeDefinitions: ContractNodeDefinition[] = AUDIO_NODE_DEFINITIONS
+const audioNodeDefinitions: ContractNodeDefinition[] = AUDIO_NODE_DEFINITIONS
 
 export function buildAudioNodeLookup(): Map<string, ContractNodeDefinition> {
   return buildNodeLookup(audioNodeDefinitions)

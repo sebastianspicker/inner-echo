@@ -9,7 +9,7 @@ const EvidenceDrawer = lazy(() =>
   })),
 )
 
-export interface WelcomeEntryProps {
+interface WelcomeEntryProps {
   onContinue: () => void
 }
 
@@ -37,7 +37,6 @@ export function WelcomeEntry({ onContinue }: WelcomeEntryProps) {
       {evidenceOpen && (
         <Suspense fallback={<EvidenceLoading />}>
           <EvidenceDrawer
-            open
             docPath={evidenceDocPath}
             onNavigate={setEvidenceDocPath}
             onClose={() => setEvidenceOpen(false)}

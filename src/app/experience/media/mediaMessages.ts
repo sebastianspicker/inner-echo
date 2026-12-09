@@ -6,9 +6,9 @@
 
 import type { AudioContextStatus, CameraIssue, CameraState } from '../../../runtime/session'
 
-export const CAMERA_STREAM_INTERRUPTED_MESSAGE =
+const CAMERA_STREAM_INTERRUPTED_MESSAGE =
   'The camera connection was briefly interrupted. You can restart it whenever you are ready.'
-export const CAMERA_DEVICE_DISCONNECTED_MESSAGE =
+const CAMERA_DEVICE_DISCONNECTED_MESSAGE =
   'It seems your camera was disconnected. Please reconnect it and start again when you are ready.'
 const CAMERA_PLAYBACK_FAILED_MESSAGE =
   'The camera could not start playback. Please try clicking anywhere on the page and then restarting the camera.'
@@ -44,7 +44,7 @@ export function getCameraStateLabel(state: CameraState): string {
 /**
  * Map a getUserMedia error name/message to a short, empathetic user-facing message.
  */
-export function getCameraErrorMessage(error: Pick<DOMException, 'name' | 'message'>): string {
+function getCameraErrorMessage(error: Pick<DOMException, 'name' | 'message'>): string {
   const knownMessage = CAMERA_ERROR_MESSAGES[error.name]
   if (knownMessage) return knownMessage
   return error.message

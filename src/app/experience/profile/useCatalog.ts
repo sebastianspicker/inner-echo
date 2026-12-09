@@ -4,9 +4,9 @@ import type { CatalogEntry } from '../../../domain/experience/schema'
 import { useAsyncEffect } from './useAsyncEffect'
 import { logger } from '../../../platform/logger'
 
-export type CatalogLoadStatus = 'loading' | 'ready' | 'error'
+type CatalogLoadStatus = 'loading' | 'ready' | 'error'
 
-export interface CatalogLoadResult {
+interface CatalogLoadResult {
   catalog: CatalogEntry[] | null
   status: CatalogLoadStatus
   error: string | null

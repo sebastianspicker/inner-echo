@@ -7,7 +7,7 @@ import type { EvidenceStrength, ExperienceDimensionDef } from './types'
 
 const RANK_BY_STRENGTH: Record<string, number> = { high: 1, medium: 2, low: 3, hypothesis: 4 }
 
-export function evidenceStrengthRank(value: unknown): number {
+function evidenceStrengthRank(value: unknown): number {
   return RANK_BY_STRENGTH[String(value).toLowerCase()] ?? 0
 }
 

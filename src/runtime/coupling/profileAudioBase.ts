@@ -10,7 +10,7 @@ export function getProfileAudioParam(profile: Profile, key: string): number | un
   return typeof value === 'number' && Number.isFinite(value) ? value : undefined
 }
 
-export function getProfileAudioBase(profile: Profile, key: string): number {
+function getProfileAudioBase(profile: Profile, key: string): number {
   return getProfileAudioParam(profile, key) ?? 0
 }
 
