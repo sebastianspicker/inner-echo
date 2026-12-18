@@ -52,17 +52,17 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.3",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jscpd": "5.4.3",
-    "jsdom": "^31.0.1",
-    "tsx": "^4.23.15",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
     "typescript": "~7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
 }
