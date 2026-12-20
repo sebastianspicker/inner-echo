@@ -71,15 +71,14 @@ interface LoadedPresetLibrary {
   warning: string | null
 }
 
-function nowIso(): string {
-  return new Date().toISOString()
-}
-
 function migrateLegacyPreset(raw: string): PresetSnapshotV2 | null {
   try {
     const payload = migrateLegacyPresetPayload(JSON.parse(raw))
     if (!payload) return null
-    const snapshot = createPresetSnapshot(payload, { name: 'Migrated Preset', createdAt: nowIso() })
+    const snapshot = createPresetSnapshot(payload, {
+      name: 'Migrated Preset',
+      createdAt: new Date().toISOString(),
+    })
     localStorage.setItem(PRESET_LIBRARY_STORAGE_KEY, JSON.stringify([snapshot]))
     localStorage.removeItem(LEGACY_PRESET_STORAGE_KEY)
     return snapshot

@@ -29,7 +29,6 @@ const isDev = (() => {
 export const logger = {
   debug(...args: unknown[]): void {
     if (isDev) {
-      // eslint-disable-next-line no-console
       console.debug('[inner-echo]', ...args)
     }
   },
@@ -39,14 +38,12 @@ export const logger = {
   // ErrorBoundary UI; warnings are only useful during development.
   warn(...args: unknown[]): void {
     if (isDev) {
-      // eslint-disable-next-line no-console
       console.warn('[inner-echo]', ...args)
     }
   },
 
   error(...args: unknown[]): void {
     // Always log errors (dev and prod) but never include sensitive data
-    // eslint-disable-next-line no-console
     console.error('[inner-echo]', ...args)
   },
 }

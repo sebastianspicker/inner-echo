@@ -6,7 +6,3 @@ export function getAudioStackTargetVolume(stack: AudioStackConfig | null | undef
   if (stack?.enabled !== true) return 0
   return stack.master?.volume ?? DEFAULT_MASTER_VOLUME
 }
-
-export function getAudioContextTime(context: AudioContext | null): number {
-  return context ? context.currentTime : 0
-}

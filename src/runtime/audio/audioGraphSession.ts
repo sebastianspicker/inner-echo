@@ -5,11 +5,7 @@ import { canonicalJson } from '../../shared/canonicalJson'
 import { createOutputGuard } from './outputGuard'
 import { isKnownAudioNodeType, rampGain } from './audioGraphBuilder'
 import { configureOutputRouting } from './outputRouting'
-import {
-  DEFAULT_MASTER_VOLUME,
-  getAudioContextTime,
-  getAudioStackTargetVolume,
-} from './audioStackValues'
+import { DEFAULT_MASTER_VOLUME, getAudioStackTargetVolume } from './audioStackValues'
 import { createSynth } from './synth'
 import type { AudioModule } from './types'
 
@@ -259,7 +255,7 @@ class AudioGraphSession {
     this.switchTimeoutId = null
     this.buildAndConnect(nextStack)
     if (!this.masterGain) return
-    const now = getAudioContextTime(this.options.getContext())
+    const now = this.options.getContext()?.currentTime ?? 0
     this.masterGain.gain.setValueAtTime(0, now)
     this.masterGain.gain.linearRampToValueAtTime(this.resolveMasterVolume(nextStack), now + rampSec)
   }

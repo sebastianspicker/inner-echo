@@ -6,8 +6,7 @@ export function useWorkspaceRefs() {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const fallbackCanvasRef = useRef<HTMLCanvasElement | null>(null)
-  const rmsDebugRef = useRef<HTMLSpanElement | null>(null)
-  return { videoRef, containerRef, canvasRef, fallbackCanvasRef, rmsDebugRef }
+  return { videoRef, containerRef, canvasRef, fallbackCanvasRef }
 }
 
 export type WorkspaceRefs = ReturnType<typeof useWorkspaceRefs>

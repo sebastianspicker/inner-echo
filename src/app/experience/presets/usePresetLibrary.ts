@@ -185,10 +185,6 @@ function evictionNotice(
   return `${action}. ${names} ${verb} removed because only the ${PRESET_LIBRARY_LIMIT} most recent setups are kept.`
 }
 
-function nowIso(): string {
-  return new Date().toISOString()
-}
-
 interface ActionDeps {
   state: PresetLibraryState
   patch: Patch
@@ -202,7 +198,7 @@ function useSaveActions({ state, patch, feedback, currentPayload, selectedSnapsh
   const onSave = useCallback(() => {
     const snapshot = createPresetSnapshot(currentPayload, {
       name: state.presetName,
-      createdAt: nowIso(),
+      createdAt: new Date().toISOString(),
     })
     const kept = [snapshot, ...state.library.filter((item) => item.id !== snapshot.id)]
     const next = kept.slice(0, PRESET_LIBRARY_LIMIT)
@@ -221,7 +217,7 @@ function useSaveActions({ state, patch, feedback, currentPayload, selectedSnapsh
     const updated = {
       ...selectedSnapshot,
       name: state.presetName.trim() || selectedSnapshot.name,
-      createdAt: nowIso(),
+      createdAt: new Date().toISOString(),
       payload: createPresetPayload(currentPayload),
     }
     const next = state.library.map((item) => (item.id === selectedSnapshot.id ? updated : item))

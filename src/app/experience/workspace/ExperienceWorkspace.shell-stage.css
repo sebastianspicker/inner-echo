@@ -232,13 +232,6 @@
   font-size: var(--t-13);
 }
 
-.ie-debugChip {
-  position: absolute;
-  bottom: 40px;
-  left: var(--s-3);
-  font: var(--t-12) var(--font-mono);
-}
-
 .ie-previewStart {
   display: grid;
   gap: var(--s-2);

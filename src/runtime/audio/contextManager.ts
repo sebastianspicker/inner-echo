@@ -22,25 +22,19 @@ type AudioContextManagerListener = (status: AudioContextStatus, error?: string) 
 // Keeping a singleton ensures we don't hit browser limits for maximum concurrent contexts.
 let sharedContext: AudioContext | null = null
 
-// Tracks if an asynchronous close operation is currently in progress.
 let closingPromise: Promise<void> | null = null
 
-// Tracks if an asynchronous start operation is currently in progress.
 let startingPromise: Promise<AudioContextStatus> | null = null
 let startingGeneration: number | null = null
 
 // Invalidates a pending start when a teardown wins the lifecycle race.
 let lifecycleGeneration = 0
 
-// A set of callback functions (listeners) that want to be updated when the audio status changes.
 const listeners = new Set<AudioContextManagerListener>()
 
 // Tracks the last notified status to avoid duplicate notifications (e.g. double 'off').
 let lastNotifiedStatus: AudioContextStatus | null = null
 
-/**
- * Helper function to broadcast the current status to all registered UI components.
- */
 function notify(status: AudioContextStatus, error?: string): void {
   if (status === lastNotifiedStatus && status === 'off') return
   lastNotifiedStatus = status

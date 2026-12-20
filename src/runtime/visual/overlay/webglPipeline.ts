@@ -38,7 +38,6 @@ interface WebGLOverlayStartOptions {
   callbacks?: WebGLOverlayCallbacks
 }
 
-/** Starts the visual graph without changing its public control or fallback behavior. */
 export function startWebGLOverlayLoop({
   video,
   canvas,

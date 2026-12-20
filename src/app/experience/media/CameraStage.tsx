@@ -1,18 +1,14 @@
-import type { AudioContextStatus, CameraState, OverlayRendererMode } from '../../../runtime/session'
-import { DEBUG_UI_ENABLED } from '../workspace/presentation'
+import type { CameraState, OverlayRendererMode } from '../../../runtime/session'
 
 export interface CameraStageProps {
   containerRef: React.RefObject<HTMLDivElement | null>
   videoRef: React.RefObject<HTMLVideoElement | null>
   webglCanvasRef: React.RefObject<HTMLCanvasElement | null>
   fallbackCanvasRef: React.RefObject<HTMLCanvasElement | null>
-  rmsDebugRef: React.RefObject<HTMLSpanElement | null>
   isActive: boolean
   cameraState: CameraState
-  audioStatus: AudioContextStatus
   rendererMode: OverlayRendererMode
   effectsActive: boolean
-  debugOverlay: boolean
 }
 
 function getStageReadout(
@@ -33,13 +29,10 @@ export function CameraStage({
   videoRef,
   webglCanvasRef,
   fallbackCanvasRef,
-  rmsDebugRef,
   isActive,
   cameraState,
-  audioStatus,
   rendererMode,
   effectsActive,
-  debugOverlay,
 }: CameraStageProps) {
   const stageReadout = getStageReadout(cameraState, rendererMode, effectsActive)
 
@@ -53,14 +46,6 @@ export function CameraStage({
         <video ref={videoRef} className="ie-video" playsInline muted aria-label="Camera feed" />
         <canvas ref={webglCanvasRef} className="ie-canvas" />
         <canvas ref={fallbackCanvasRef} className="ie-canvas" hidden />
-        {DEBUG_UI_ENABLED && debugOverlay && audioStatus === 'on' && (
-          <span
-            ref={rmsDebugRef}
-            className="ie-debugChip"
-            data-phase="reactive"
-            aria-hidden="true"
-          />
-        )}
         {!isActive && (
           <div className="ie-placeholder">
             <p className="ie-gloss">

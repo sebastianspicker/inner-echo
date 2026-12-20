@@ -224,13 +224,10 @@ function WorkspacePreview({ model }: ModelProps) {
           videoRef={model.refs.videoRef}
           webglCanvasRef={model.refs.canvasRef}
           fallbackCanvasRef={model.refs.fallbackCanvasRef}
-          rmsDebugRef={model.refs.rmsDebugRef}
           isActive={cameraController.isActive}
           cameraState={model.camera.cameraState}
-          audioStatus={model.audio.audioStatus}
           rendererMode={model.camera.overlayState.rendererMode}
           effectsActive={model.camera.overlayState.effectsActive}
-          debugOverlay={model.ui.debugOverlay}
         />
         <PlateCaption
           selection={model.settings}
