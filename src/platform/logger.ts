@@ -26,6 +26,11 @@ const isDev = (() => {
   return false
 })()
 
+/** The only part of an error a production log may contain; messages can name devices. */
+export function errorName(error: unknown): string {
+  return error instanceof Error ? error.name : 'unknown'
+}
+
 export const logger = {
   debug(...args: unknown[]): void {
     if (isDev) {

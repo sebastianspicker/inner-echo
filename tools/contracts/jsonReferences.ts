@@ -23,10 +23,10 @@ type MotifReferenceType = Extract<
   | 'mapping_audio_motif_node'
   | 'mapping_audio_motif_param'
 >
-type DimensionReferenceType = Extract<
-  ContractReference['referenceType'],
-  'dimensions_video_node' | 'dimensions_audio_node'
->
+type NodeListOptions = Pick<
+  ContractReference,
+  'kind' | 'sourceFile' | 'profileId' | 'referenceType'
+> & { locationPrefix: string }
 
 interface NodeWithParams {
   node?: unknown
@@ -39,6 +39,10 @@ interface MappingMotif {
 }
 
 interface MappingEntry {
+  safety?: {
+    clamps?: Record<string, unknown>
+    reduced_motion?: { disable_nodes?: string[] }
+  }
   video_motifs?: MappingMotif[]
   audio_motifs?: MappingMotif[]
 }
@@ -105,6 +109,19 @@ function addNodeAndParamReferences(
       location: `${locationPrefix}.params.${param}`,
       referenceType: paramReferenceType,
     })
+  }
+}
+
+function collectNodeList(
+  references: ContractReference[],
+  nodes: string[] | undefined,
+  options: NodeListOptions,
+) {
+  const { locationPrefix, ...shared } = options
+  for (let i = 0; i < (nodes ?? []).length; i++) {
+    const node = String(nodes?.[i] ?? '').toLowerCase()
+    if (!node) continue
+    references.push({ ...shared, node, location: `${locationPrefix}[${i}]` })
   }
 }
 
@@ -180,6 +197,13 @@ function collectProfileReferences(
       'profile_audio_stack_param',
     )
     collectReactiveReferences(references, profile)
+    collectNodeList(references, data.safety.reduced_motion_policy?.disable_nodes, {
+      kind: 'video',
+      sourceFile,
+      profileId,
+      locationPrefix: 'safety.reduced_motion_policy.disable_nodes',
+      referenceType: 'profile_disabled_node',
+    })
   }
 }
 
@@ -217,6 +241,12 @@ function collectMappingReferences(
 ) {
   for (const [dimensionId, entry] of Object.entries(mapping.mapping ?? {})) {
     const prefix = `mapping.${dimensionId}`
+    collectNodeList(references, entry.safety?.reduced_motion?.disable_nodes, {
+      kind: 'video',
+      sourceFile,
+      locationPrefix: `${prefix}.safety.reduced_motion.disable_nodes`,
+      referenceType: 'mapping_disabled_node',
+    })
     collectMappingMotifs(
       references,
       entry.video_motifs,
@@ -252,38 +282,30 @@ function addParseError(
   })
 }
 
+function mappingClampBlocks(
+  mapping: MappingDocument,
+  sourceFile: string,
+): LoadedContracts['mappingClamps'] {
+  return Object.entries(mapping.mapping ?? {}).map(([dimensionId, entry]) => ({
+    clamps: entry.safety?.clamps ?? {},
+    location: `mapping.${dimensionId}.safety.clamps`,
+    sourceFile,
+  }))
+}
+
 function collectMappingJsonReferences(
   rootDir: string,
   references: ContractReference[],
   parseErrors: ContractIssue[],
-) {
+): LoadedContracts['mappingClamps'] {
   const sourceFile = 'src/content/experience/dimension-to-signal-mapping.json'
   try {
     const mapping = loadRepoJson<MappingDocument>(rootDir, sourceFile)
     collectMappingReferences(references, mapping, sourceFile)
+    return mappingClampBlocks(mapping, sourceFile)
   } catch (error) {
     addParseError(parseErrors, 'MAPPING_PARSE_ERROR', error, sourceFile)
-  }
-}
-
-function collectDimensionNodes(
-  references: ContractReference[],
-  nodes: string[] | undefined,
-  kind: ReferenceKind,
-  sourceFile: string,
-  locationPrefix: string,
-  referenceType: DimensionReferenceType,
-) {
-  for (let i = 0; i < (nodes ?? []).length; i++) {
-    const node = String(nodes?.[i] ?? '').toLowerCase()
-    if (!node) continue
-    references.push({
-      kind,
-      node,
-      sourceFile,
-      location: `${locationPrefix}[${i}]`,
-      referenceType,
-    })
+    return []
   }
 }
 
@@ -296,22 +318,18 @@ function collectDimensionsReferences(
     const dim = dimensions.dimensions?.[i]
     const id = String(dim?.id ?? `dim_${i}`)
     const prefix = `dimensions[${i}].motif_summary`
-    collectDimensionNodes(
-      references,
-      dim?.motif_summary?.video_nodes,
-      'video',
+    collectNodeList(references, dim?.motif_summary?.video_nodes, {
+      kind: 'video',
       sourceFile,
-      `${prefix}.video_nodes (${id})`,
-      'dimensions_video_node',
-    )
-    collectDimensionNodes(
-      references,
-      dim?.motif_summary?.audio_nodes,
-      'audio',
+      locationPrefix: `${prefix}.video_nodes (${id})`,
+      referenceType: 'dimensions_video_node',
+    })
+    collectNodeList(references, dim?.motif_summary?.audio_nodes, {
+      kind: 'audio',
       sourceFile,
-      `${prefix}.audio_nodes (${id})`,
-      'dimensions_audio_node',
-    )
+      locationPrefix: `${prefix}.audio_nodes (${id})`,
+      referenceType: 'dimensions_audio_node',
+    })
   }
 }
 
@@ -333,7 +351,7 @@ export function loadContractJsonReferences(rootDir: string): LoadedContracts {
   const { profiles, issues: parseErrors } = loadProfileContracts(rootDir)
   const references: ContractReference[] = []
   collectProfileReferences(profiles, references)
-  collectMappingJsonReferences(rootDir, references, parseErrors)
+  const mappingClamps = collectMappingJsonReferences(rootDir, references, parseErrors)
   collectDimensionsJsonReferences(rootDir, references, parseErrors)
-  return { profiles, references, parseErrors }
+  return { profiles, references, parseErrors, mappingClamps }
 }

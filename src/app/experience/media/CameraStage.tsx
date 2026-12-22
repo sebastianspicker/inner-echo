@@ -11,17 +11,11 @@ export interface CameraStageProps {
   effectsActive: boolean
 }
 
-function getStageReadout(
-  cameraState: CameraState,
-  rendererMode: OverlayRendererMode,
-  effectsActive: boolean,
-): string {
-  if (cameraState === 'requesting') return 'Requesting camera'
-  if (cameraState !== 'active') return 'Preview idle'
+function getStageReadout(rendererMode: OverlayRendererMode, effectsActive: boolean): string {
   if (effectsActive) return 'Effects active'
   if (rendererMode === 'webgl') return 'Clean preview'
   if (rendererMode === '2d' || rendererMode === 'raw') return 'Raw preview'
-  return 'Renderer unavailable'
+  return rendererMode === 'pending' ? 'Preparing effects' : 'Renderer unavailable'
 }
 
 export function CameraStage({
@@ -34,7 +28,7 @@ export function CameraStage({
   rendererMode,
   effectsActive,
 }: CameraStageProps) {
-  const stageReadout = getStageReadout(cameraState, rendererMode, effectsActive)
+  const stageReadout = getStageReadout(rendererMode, effectsActive)
 
   return (
     <>

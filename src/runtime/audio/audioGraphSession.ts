@@ -5,6 +5,7 @@ import { canonicalJson } from '../../shared/canonicalJson'
 import { createOutputGuard } from './outputGuard'
 import { isKnownAudioNodeType, rampGain } from './audioGraphBuilder'
 import { configureOutputRouting } from './outputRouting'
+import { glideTo } from './glide'
 import { DEFAULT_MASTER_VOLUME, getAudioStackTargetVolume } from './audioStackValues'
 import { createSynth } from './synth'
 import type { AudioModule } from './types'
@@ -88,10 +89,8 @@ class AudioGraphSession {
     this.masterVolume = Number.isFinite(value) ? clamp01(value) : 0
     // During a switch the gain is ramped down; finishConditionSwitch applies the stored volume.
     if (this.switchTimeoutId !== null) return
-    this.masterGain?.gain.setValueAtTime(
-      this.masterVolume,
-      this.options.getContext()?.currentTime ?? 0,
-    )
+    if (!this.masterGain) return
+    glideTo(this.masterGain.gain, this.masterVolume, this.options.getContext()?.currentTime ?? 0)
   }
 
   setIntensity(value: number) {
@@ -102,8 +101,7 @@ class AudioGraphSession {
   }
 
   applySynthInputGain(value: number, now: number) {
-    this.synthGain?.gain.cancelScheduledValues(now)
-    this.synthGain?.gain.setValueAtTime(value, now)
+    if (this.synthGain) glideTo(this.synthGain.gain, value, now)
   }
 
   applyReactiveParams(overrides: Record<string, number>) {
@@ -225,7 +223,6 @@ class AudioGraphSession {
     }
     this.synthModule = createSynth(context, audioStack.synth ?? {})
     this.synthModule.connect(this.synthGain)
-    this.synthGain.gain.value = 1
     this.synthGain.connect(this.mixer)
   }
 
@@ -256,6 +253,7 @@ class AudioGraphSession {
     this.buildAndConnect(nextStack)
     if (!this.masterGain) return
     const now = this.options.getContext()?.currentTime ?? 0
+    this.masterGain.gain.cancelScheduledValues(now)
     this.masterGain.gain.setValueAtTime(0, now)
     this.masterGain.gain.linearRampToValueAtTime(this.resolveMasterVolume(nextStack), now + rampSec)
   }

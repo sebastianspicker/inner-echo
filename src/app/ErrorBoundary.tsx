@@ -12,6 +12,8 @@ export const pageRecovery = {
 
 interface ErrorBoundaryProps {
   children: ReactNode
+  /** Shown instead of the full error page when only a part of the page has failed. */
+  fallback?: ReactNode
 }
 
 interface ErrorBoundaryState {
@@ -45,6 +47,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render(): ReactNode {
     if (this.state.hasError && this.state.error) {
+      if (this.props.fallback !== undefined) return this.props.fallback
       return (
         <div role="alert" className="ie-errorBoundary">
           <h2 className="ie-errorBoundaryTitle">Something unexpected happened</h2>

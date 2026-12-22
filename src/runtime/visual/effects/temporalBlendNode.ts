@@ -87,12 +87,18 @@ export abstract class TemporalBlendNode implements VideoNode {
     this.writeJitter()
   }
 
-  /** The retained frame drifts slowly (well under 1 Hz) by up to half the jitter clamp. */
+  /**
+   * The retained frame drifts slowly (well under 1 Hz) by up to half the jitter clamp. Each frame
+   * shifts what earlier frames already shifted, which adds up to blend / (1 - blend) single shifts;
+   * dividing by that keeps the visible drift at the clamp for every persistence and frame rate.
+   */
   private writeJitter(): void {
     if (!this.material) return
+    const blend = this.material.uniforms.u_blend.value as number
+    const reach = blend > 0 ? this.jitter * 0.5 * Math.min(1, (1 - blend) / blend) : 0
     this.material.uniforms.u_jitter.value.set(
-      Math.sin(this.time * 0.9) * this.jitter * 0.5,
-      Math.sin(this.time * 0.7 + 1.3) * this.jitter * 0.5,
+      Math.sin(this.time * 0.9) * reach,
+      Math.sin(this.time * 0.7 + 1.3) * reach,
     )
   }
 

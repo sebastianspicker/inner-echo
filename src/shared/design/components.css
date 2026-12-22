@@ -275,7 +275,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-5);
-  padding: var(--s-2) clamp(var(--s-4), 4vw, var(--s-7));
+  padding: calc(var(--s-2) + env(safe-area-inset-top)) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-2);
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }

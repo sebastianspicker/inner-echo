@@ -75,7 +75,7 @@
         <span class="status-item" data-status="effects"><span class="status-label">Effects</span><span class="status-value">Standby</span></span>
       </div>
       <div class="topbar-actions">
-        <button class="ie-btn ie-btn--small" type="button" data-action="evidence" data-evidence-toggle>Evidence</button>
+        <button class="ie-btn ie-btn--small" type="button" data-action="evidence">Evidence</button>
         <button class="ie-btn ie-btn--small" type="button" data-action="share">Share setup</button>
         <button class="ie-btn ie-btn--small" type="button" data-action="reset">Reset demo</button>
         <button class="ie-btn ie-btn--danger" type="button" data-action="stop"><span class="ie-stopIcon" aria-hidden="true"></span>Stop demo</button>
@@ -106,7 +106,7 @@
           <div class="profile-list">
             <button class="profile-row" type="button" data-profile="None (Clean)" data-profile-id="none" aria-pressed="false"><span class="profile-name">None (Clean)</span><small>No overlay. Baseline camera view.</small></button>
             <button class="profile-row" type="button" data-profile="Anxiety-related tension and worry" data-profile-id="anxiety" aria-pressed="true"><span class="profile-name">Anxiety-related tension and worry</span><small>Gentle focus narrowing, restrained detail and quiet sound texture.</small></button>
-            <button class="profile-row" type="button" data-profile="Depersonalization / derealization experiences" data-profile-id="dpdr" aria-pressed="false"><span class="profile-name">Depersonalization / derealization experiences</span><small>A light veil and filtered sound, without delayed or distorted self-images.</small></button>
+            <button class="profile-row" type="button" data-profile="Depersonalization / derealization experiences" data-profile-id="dpdr" aria-pressed="false"><span class="profile-name">Depersonalization / derealization experiences</span><small>A light veil with a soft ripple and a slight lag, and filtered, echoing sound.</small></button>
             <button class="profile-row" type="button" data-profile="Depression-related energy and concentration" data-profile-id="depression" aria-pressed="false"><span class="profile-name">Depression-related energy and concentration</span><small>Mild tonal softening and a quiet, filtered sound bed.</small></button>
           </div>
           <p class="rail-note">Mock collection · 4 profiles · one selected at a time.</p>
@@ -119,13 +119,13 @@
         </section>
         <section>
           <div class="section-heading"><span>Comfort</span></div>
-          <div class="switch-control"><div><strong>Safe Mode</strong><small>Keeps simulated effects in gentle ranges</small></div><button class="ie-switch" type="button" role="switch" aria-checked="true" aria-label="Safe Mode" data-switch="safeMode"><span></span></button></div>
-          <div class="switch-control"><div><strong>Reduced Motion</strong><small>Removes time-based motion from the mock feed</small></div><button class="ie-switch" type="button" role="switch" aria-checked="false" aria-label="Reduced Motion" data-switch="reducedMotion"><span></span></button></div>
+          <div class="switch-control"><div><strong>Safe Mode</strong><small>Limits effects in the live app; no effect here</small></div><button class="ie-switch" type="button" role="switch" aria-checked="true" aria-label="Safe Mode" data-switch="safeMode"><span></span></button></div>
+          <div class="switch-control"><div><strong>Reduced Motion</strong><small>Removes moving effects in the live app; no effect here</small></div><button class="ie-switch" type="button" role="switch" aria-checked="false" aria-label="Reduced Motion" data-switch="reducedMotion"><span></span></button></div>
         </section>
         <section>
           <div class="section-heading"><span>Sound</span></div>
-          <div class="switch-control"><div><strong id="sim-audio-label">Synthesized audio</strong><small>A state-only simulation; no audio is produced</small></div><button class="ie-btn ie-btn--small" type="button" id="sim-audio" aria-labelledby="sim-audio sim-audio-label" aria-pressed="false" data-simulation="audioEnabled">Simulate</button></div>
-          <div class="switch-control"><div><strong id="sim-mic-label">Microphone coupling</strong><small>A state-only simulation; no microphone is requested</small></div><button class="ie-btn ie-btn--small" type="button" id="sim-mic" aria-labelledby="sim-mic sim-mic-label" aria-pressed="false" data-simulation="micEnabled">Simulate</button></div>
+          <div class="switch-control"><div><strong id="sim-audio-label">Synthesized audio</strong><small>A state-only simulation; no audio is produced</small></div><button class="ie-btn ie-btn--small" type="button" id="sim-audio" aria-labelledby="sim-audio sim-audio-label" data-simulation="audioEnabled">Simulate</button></div>
+          <div class="switch-control"><div><strong id="sim-mic-label">Microphone coupling</strong><small>A state-only simulation; no microphone is requested</small></div><button class="ie-btn ie-btn--small" type="button" id="sim-mic" aria-labelledby="sim-mic sim-mic-label" disabled data-simulation="micEnabled">Simulate</button></div>
         </section>
         <section class="evidence-note" data-evidence-note aria-labelledby="evidence-title" hidden>
           <div class="section-heading"><span id="evidence-title">Evidence note</span></div>

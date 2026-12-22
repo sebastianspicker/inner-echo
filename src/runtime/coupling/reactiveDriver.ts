@@ -142,25 +142,17 @@ export function createReactiveDriver(
     video: {},
     audio: {},
   }
-  let frameSeq = 0
-  let lastStepSeq = -1
   let audioConsumed = true
 
   return {
     getVideoOverrides(delta: number, rms: number) {
-      frameSeq++
-      lastStepSeq = frameSeq
       audioConsumed = false
       lastStep = stepAll(delta, rms)
       return { ...lastStep.video }
     },
     getAudioOverrides(delta: number, rms: number, intensity = 1) {
-      if (!audioConsumed && lastStepSeq === frameSeq) {
-        audioConsumed = true
-      } else {
-        lastStep = stepAll(delta, rms)
-        lastStepSeq = frameSeq
-      }
+      if (audioConsumed) lastStep = stepAll(delta, rms)
+      audioConsumed = true
       const scaled: Record<string, number> = {}
       for (const [key, value] of Object.entries(lastStep.audio)) {
         const parts = key.split('.')

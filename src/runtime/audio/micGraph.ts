@@ -1,6 +1,7 @@
 import { createCompressor } from './fx'
 import type { AudioInputMode } from './types'
 import { clamp01 } from '../../shared/numbers'
+import { glideTo } from './glide'
 import type { MicrophoneGraph } from './micTypes'
 
 const MIC_LIMITER = { threshold: -24, ratio: 8, attack: 0.003, release: 0.1 }
@@ -37,7 +38,7 @@ export function setMicrophoneSensitivity(
   sensitivity: number,
   now: number,
 ): void {
-  graph.preGain?.gain.setValueAtTime(microphonePreGain(sensitivity), now)
+  if (graph.preGain) glideTo(graph.preGain.gain, microphonePreGain(sensitivity), now)
 }
 
 export function applyMicrophoneRoutingGain(
@@ -46,8 +47,7 @@ export function applyMicrophoneRoutingGain(
   now: number,
 ): void {
   const value = mode === 'synth' ? 0 : mode === 'mix' ? 0.6 : 1
-  graph.routingGain?.gain.cancelScheduledValues(now)
-  graph.routingGain?.gain.setValueAtTime(value, now)
+  if (graph.routingGain) glideTo(graph.routingGain.gain, value, now)
 }
 
 function microphonePreGain(sensitivity: number): number {

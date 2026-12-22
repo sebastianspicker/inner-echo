@@ -46,9 +46,9 @@ These sources come from evidence-corpus sections for the dimensions that current
 
 - Blevins, C. A., Weathers, F. W., Davis, M. T., Witte, T. K., & Domino, J. L. (2015). The Posttraumatic Stress Disorder Checklist for DSM-5 (PCL-5): Development and initial psychometric evaluation. *Journal of Traumatic Stress, 28*(6), 489-498. https://doi.org/10.1002/jts.22059 (PMID: 26606250) https://pubmed.ncbi.nlm.nih.gov/26606250/
   DOI: https://doi.org/10.1002/jts.22059 (`10.1002/jts.22059`): from `docs/references/research/initial-dimensions.md`
-- Kuijpers, K. F., et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A convergent validity study. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
+- Singh et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A translational data synthesis study exploring convergent validity. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
   DOI: https://doi.org/10.1002/mpr.1936 (`10.1002/mpr.1936`): from `docs/references/research/remaining-dimensions.md`
-- Zhao, X., et al. (2020). Impact of chronic stress on attention control: Evidence from attention network task and ERPs. *Neuroscience Bulletin.* https://doi.org/10.1007/s12264-020-00549-9
+- Liu et al. (2020). Impact of chronic stress on attention control: Evidence from behavioral and event-related potential analyses. *Neuroscience Bulletin, 36*(11), 1395-1410. https://doi.org/10.1007/s12264-020-00549-9
   DOI: https://doi.org/10.1007/s12264-020-00549-9 (`10.1007/s12264-020-00549-9`): from `docs/references/research/remaining-dimensions.md`
 - Guan, X., & Cao, P. (2023/2024). Brain mechanisms underlying panic attack and panic disorder. *Neuroscience Bulletin*. https://doi.org/10.1007/s12264-023-01088-9 (PMID: 37477800) https://pubmed.ncbi.nlm.nih.gov/37477800/
   DOI: https://doi.org/10.1007/s12264-023-01088-9 (`10.1007/s12264-023-01088-9`): from `docs/references/research/initial-dimensions.md`
@@ -56,7 +56,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/0005-7967(86)90011-2 (`10.1016/0005-7967(86)90011-2`): from `docs/references/research/initial-dimensions.md`
 - Holmes, E. A., & Bourne, C. (2008). Inducing and modulating intrusive emotional memories: A review of the trauma film paradigm. *Acta Psychologica, 127*(3), 553-566. https://doi.org/10.1016/j.actpsy.2007.11.002
   DOI: https://doi.org/10.1016/j.actpsy.2007.11.002 (`10.1016/j.actpsy.2007.11.002`): from `docs/references/research/remaining-dimensions.md`
-- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adults with ADHD: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 106*, 47-56. https://doi.org/10.1016/j.biopsycho.2015.03.002
+- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adult with attention-deficit/hyperactivity disorder: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 107*, 16-23. https://doi.org/10.1016/j.biopsycho.2015.03.002
   DOI: https://doi.org/10.1016/j.biopsycho.2015.03.002 (`10.1016/j.biopsycho.2015.03.002`): from `docs/references/research/remaining-dimensions.md`
 - Creamer, M., Bell, R., & Failla, S. (2003). Psychometric properties of the Impact of Event Scale-Revised. *Behaviour Research and Therapy, 41*(12), 1489-1496. https://doi.org/10.1016/j.brat.2003.07.010
   DOI: https://doi.org/10.1016/j.brat.2003.07.010 (`10.1016/j.brat.2003.07.010`): from `docs/references/research/remaining-dimensions.md`
@@ -92,8 +92,6 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.neubiorev.2024.105923 (`10.1016/j.neubiorev.2024.105923`): from `docs/references/research/initial-dimensions.md`
 - Zhou, H.-X., Zheng, Q., Zhang, H., & Zang, Y.-F. (2020). Rumination and the default mode network: Meta-analysis of brain imaging studies and implications for depression. *NeuroImage, 206*, 116287. https://doi.org/10.1016/j.neuroimage.2019.116287
   DOI: https://doi.org/10.1016/j.neuroimage.2019.116287 (`10.1016/j.neuroimage.2019.116287`): from `docs/references/research/remaining-dimensions.md`
-- Antal, A., et al. (2025). Physiological stress and time perception: A systematic review. Psychoneuroendocrinology. https://doi.org/10.1016/j.psyneuen.2025.106664
-  DOI: https://doi.org/10.1016/j.psyneuen.2025.106664 (`10.1016/j.psyneuen.2025.106664`): from `docs/references/research/remaining-dimensions.md`
 - Riemann, D., Spiegelhalder, K., Feige, B., et al. (2010). The hyperarousal model of insomnia: A review of the concept and its evidence. *Sleep Medicine Reviews, 14*(1), 19-31. https://doi.org/10.1016/j.smrv.2009.04.002 (PMID: 19481481) https://pubmed.ncbi.nlm.nih.gov/19481481/
   DOI: https://doi.org/10.1016/j.smrv.2009.04.002 (`10.1016/j.smrv.2009.04.002`): from `docs/references/research/initial-dimensions.md`
 - Treynor, W., Gonzalez, R., & Nolen-Hoeksema, S. (2003). Rumination reconsidered: A psychometric analysis. *Cognitive Therapy and Research, 27*, 247-259. https://doi.org/10.1023/A:1023910315561
@@ -112,13 +110,13 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1037/a0034957 (`10.1037/a0034957`): from `docs/references/research/remaining-dimensions.md`
 - Bernstein, R. E., Delker, B. C., Knight, J. A., & Freyd, J. J. (2015). Hypervigilance in college students: Associations with betrayal and dissociation and psychometric properties in a Brief Hypervigilance Scale. *Psychological Trauma: Theory, Research, Practice, and Policy, 7*, 448-455. https://doi.org/10.1037/tra0000070 (PMID: 26121174)
   DOI: https://doi.org/10.1037/tra0000070 (`10.1037/tra0000070`): from `docs/references/research/initial-dimensions.md`
-- Ehring, T., et al. (2024). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology.* https://doi.org/10.1038/s44159-024-00399-6
+- Moulds & McEvoy (2025). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology, 4*(2), 127-141. https://doi.org/10.1038/s44159-024-00399-6
   DOI: https://doi.org/10.1038/s44159-024-00399-6 (`10.1038/s44159-024-00399-6`): from `docs/references/research/remaining-dimensions.md`
 - Bar-Haim, Y., Kerem, A., Lamy, D., & Zakay, D. (2010). When time slows down: The influence of threat on time perception in anxiety. *Cognition & Emotion, 24*(2), 255-263. https://doi.org/10.1080/02699930903387603
   DOI: https://doi.org/10.1080/02699930903387603 (`10.1080/02699930903387603`): from `docs/references/research/remaining-dimensions.md`
 - Bandelow, B., et al. (2023). WFSBP guidelines for the pharmacological treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders (Part II: OCD/PTSD). *World Journal of Biological Psychiatry, 24*(2), 118-134. https://doi.org/10.1080/15622975.2022.2086296
   DOI: https://doi.org/10.1080/15622975.2022.2086296 (`10.1080/15622975.2022.2086296`): from `docs/references/research/remaining-dimensions.md`
-- Kotz, S., et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties. *Psychology & Neuroscience / (Taylor & Francis).* https://doi.org/10.1080/23279095.2023.2235453
+- Brinkmann et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties and a confirmatory factor analysis. *Applied Neuropsychology: Adult, 32*(4), 1064-1073. https://doi.org/10.1080/23279095.2023.2235453
   DOI: https://doi.org/10.1080/23279095.2023.2235453 (`10.1080/23279095.2023.2235453`): from `docs/references/research/remaining-dimensions.md`
 - Gillan, C. M., & Robbins, T. W. (2014). Goal-directed learning and obsessive-compulsive disorder. *Philosophical Transactions of the Royal Society B, 369*(1655), 20130475. https://doi.org/10.1098/rstb.2013.0475
   DOI: https://doi.org/10.1098/rstb.2013.0475 (`10.1098/rstb.2013.0475`): from `docs/references/research/remaining-dimensions.md`
@@ -134,13 +132,13 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1371/journal.pone.0001295 (`10.1371/journal.pone.0001295`): from `docs/references/research/remaining-dimensions.md`
 - Amaral, J. M. X., Spadaro, P. T. M., Pereira, V. M., Silva, A. C. O., & Nardi, A. E. (2013). The carbon dioxide challenge test in panic disorder: A systematic review of preclinical and clinical research. *Brazilian Journal of Psychiatry, 35*(3), 318-331. https://doi.org/10.1590/1516-4446-2012-1045 (PMID: 24142095)
   DOI: https://doi.org/10.1590/1516-4446-2012-1045 (`10.1590/1516-4446-2012-1045`): from `docs/references/research/initial-dimensions.md`
-- Van Bockstaele, E. J., et al. (2020). The locus coeruleus-norepinephrine system in stress and arousal: New insights from optogenetics and chemogenetics. *Frontiers in Psychiatry*. https://doi.org/10.3389/fpsyt.2020.601519
+- Ross & Van Bockstaele (2021). The locus coeruleus-norepinephrine system in stress and arousal: Unraveling historical, current, and future perspectives. *Frontiers in Psychiatry, 11*, 601519. https://doi.org/10.3389/fpsyt.2020.601519
   DOI: https://doi.org/10.3389/fpsyt.2020.601519 (`10.3389/fpsyt.2020.601519`): from `docs/references/research/initial-dimensions.md`
 - Brewin, C. R. (2015). Re-experiencing traumatic events in PTSD: New avenues in research on intrusive memories and flashbacks. *European Journal of Psychotraumatology, 6*, 27180. https://doi.org/10.3402/ejpt.v6.27180
   DOI: https://doi.org/10.3402/ejpt.v6.27180 (`10.3402/ejpt.v6.27180`): from `docs/references/research/remaining-dimensions.md`
-- Cui, S., et al. (2023). The effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review.* https://doi.org/10.3758/s13423-022-02148-3
+- Cui, S., et al. (2023). The role of valence, arousal, stimulus type, and temporal paradigm in the effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review, 30*(1), 1-21. https://doi.org/10.3758/s13423-022-02148-3
   DOI: https://doi.org/10.3758/s13423-022-02148-3 (`10.3758/s13423-022-02148-3`): from `docs/references/research/remaining-dimensions.md`
-- Vaghi, M. M., et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. eLife. https://doi.org/10.7554/eLife.87346
+- Banca et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. *eLife, 12*, RP87346. https://doi.org/10.7554/eLife.87346
   DOI: https://doi.org/10.7554/eLife.87346 (`10.7554/eLife.87346`): from `docs/references/research/remaining-dimensions.md`
 
 ## Safety notes (implementation constraints)

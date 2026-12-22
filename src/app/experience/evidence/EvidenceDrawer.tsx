@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from 'react'
 import { listEvidenceDocPaths, type EvidenceDocPath } from '../../../content/evidence'
+import { useFocusFallback } from '../ui/useFocusFallback'
 import { resolveEvidenceHref } from './evidenceHref'
 import { useEvidenceDocument } from './useEvidenceDocument'
 import './EvidencePrecision.css'
@@ -16,6 +17,8 @@ interface EvidenceDrawerProps {
   docPath: EvidenceDocPath
   onNavigate: (docPath: EvidenceDocPath) => void
   onClose: () => void
+  /** Stops all media; the modal drawer covers the page's own button. */
+  onStop?: () => void
   safeMode?: boolean
   reducedMotion?: boolean
   mediaActive?: boolean
@@ -28,6 +31,7 @@ const TOPIC_LABELS: Partial<Record<EvidenceDocPath, string>> = {
   'docs/references/motifs/INDEX.md': 'Audiovisual motifs',
   'docs/references/CONTRIBUTIONS_AND_LIMITS.md': 'Limits and contributions',
   'docs/references/MAPPING_SUMMARY.md': 'Mapping summary',
+  'docs/SAFETY.md': 'Safety',
 }
 
 function isIndexLike(path: EvidenceDocPath): boolean {
@@ -155,7 +159,13 @@ function EvidenceSafety(
         </div>
         <div>
           <dt>Reduced Motion</dt>
-          <dd>{props.reducedMotion ? 'On' : 'System'}</dd>
+          <dd>
+            {props.reducedMotion === undefined
+              ? 'System setting'
+              : props.reducedMotion
+                ? 'On'
+                : 'Off'}
+          </dd>
         </div>
         <div>
           <dt>Media processing</dt>
@@ -215,8 +225,12 @@ export function EvidenceDrawer(props: EvidenceDrawerProps) {
   const { state, contentRef: evidenceContentRef, retry } = useEvidenceDocument(props.docPath)
 
   const navItems = useEvidenceNavItems()
+  const isStoppable = Boolean(props.mediaActive && props.onStop)
 
   useEffect(() => syncEvidenceDialog(dialogRef.current, closeButtonRef.current), [])
+
+  // Stop Everything and Retry disappear once pressed; keep the focus inside the dialog.
+  useFocusFallback(closeButtonRef, `${isStoppable}:${state.status}`)
 
   const handleArticleActivation = useEvidenceArticleActivation(props.docPath, props.onNavigate)
 
@@ -235,9 +249,17 @@ export function EvidenceDrawer(props: EvidenceDrawerProps) {
           <h2 id="evidence-title" className="evidence-title">
             Method &amp; Evidence
           </h2>
-          <button ref={closeButtonRef} type="button" className="ie-btn" onClick={props.onClose}>
-            Close
-          </button>
+          <div className="evidence-actions">
+            {isStoppable && (
+              <button type="button" className="ie-btn ie-btn--danger" onClick={props.onStop}>
+                <span className="ie-stopIcon" aria-hidden="true" />
+                Stop Everything
+              </button>
+            )}
+            <button ref={closeButtonRef} type="button" className="ie-btn" onClick={props.onClose}>
+              Close
+            </button>
+          </div>
         </header>
 
         <label className="evidence-mobileNav">
@@ -246,11 +268,13 @@ export function EvidenceDrawer(props: EvidenceDrawerProps) {
             value={props.docPath}
             onChange={(event) => props.onNavigate(event.target.value as EvidenceDocPath)}
           >
-            {navItems.map((path) => (
-              <option key={path} value={path}>
-                {topicLabel(path)}
-              </option>
-            ))}
+            {(navItems.includes(props.docPath) ? navItems : [props.docPath, ...navItems]).map(
+              (path) => (
+                <option key={path} value={path}>
+                  {topicLabel(path)}
+                </option>
+              ),
+            )}
           </select>
         </label>
 

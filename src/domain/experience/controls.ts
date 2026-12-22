@@ -190,15 +190,18 @@ export function getDefaultControlValues(
   return out
 }
 
-/** Recompute profile defaults, keeping the user's persisted global control overrides. */
-export function mergePersistedControlValues(
+/**
+ * Profile defaults with the user's values on top. User values are keyed by control id: built node
+ * indices shift, and nodes disappear, when Reduced Motion changes.
+ */
+export function resolveControlValues(
   profile: Profile,
   options: BuildVideoNodesOptions,
-  previous: Record<string, number | boolean>,
+  userValues: Record<string, number | boolean>,
 ): Record<string, number | boolean> {
-  const defaults = getDefaultControlValues(profile, options)
-  for (const key of ['intensity', 'safeMode', 'audioEnabled'] as const) {
-    if (typeof previous[key] === typeof defaults[key]) defaults[key] = previous[key]
+  const values = getDefaultControlValues(profile, options)
+  for (const { control, paramKey } of resolveProfileControls(profile, options)) {
+    values[paramKey] = userValues[control.id] ?? values[paramKey]
   }
-  return defaults
+  return values
 }

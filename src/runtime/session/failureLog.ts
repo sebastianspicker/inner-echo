@@ -17,7 +17,7 @@ function failureLines(snapshot: SessionSnapshot): string[] {
   return [
     cameraLine(snapshot),
     overlay.error ? `visual renderer ${overlay.rendererMode} after ${overlay.error.name}` : null,
-    snapshot.soundError ? `sound ${snapshot.sound} after a start failure` : null,
+    snapshot.soundError ? `sound ${snapshot.sound}` : null,
     snapshot.micError ? `microphone ${snapshot.mic}` : null,
   ].filter((line): line is string => line !== null)
 }

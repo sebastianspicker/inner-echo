@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 import type { EvidenceDocPath } from '../../../content/evidence'
 import { getExperienceDimensions } from '../../../content/experience/experienceDimensions'
@@ -9,7 +9,7 @@ import { getCameraIssueMessage } from '../media/mediaMessages'
 import type { PresetPayload } from '../presets/format'
 import { useCatalog } from '../profile/useCatalog'
 import { useProfileLoad } from '../profile/useProfileLoad'
-import { deriveWorkspacePresentation, seedPresetStack } from './presentation'
+import { deriveWorkspacePresentation } from './presentation'
 import { useExperienceSession, useSessionLiveSettings } from './useExperienceSession'
 import { useExperienceSettings, type ExperienceSettingsModel } from './settings'
 import { useWorkspaceRefs } from './workspaceRefs'
@@ -102,18 +102,6 @@ function useCameraModel(snapshot: SessionSnapshot) {
   )
 }
 
-function useMultimorbidPresetSeeding(settingsModel: ExperienceSettingsModel): void {
-  const { composerMode, conditionId } = settingsModel.settings
-  // The model object is new on every render; depending on it re-ran this effect forever.
-  const { updateSettings } = settingsModel
-  useEffect(() => {
-    if (composerMode !== 'multimorbid') return
-    updateSettings((previous) => ({
-      presets: seedPresetStack(previous.presets, conditionId),
-    }))
-  }, [composerMode, conditionId, updateSettings])
-}
-
 /** An explicit retry reloads the profile and restarts the overlay even for an equivalent profile. */
 function useProfileRetry(
   session: ExperienceSession,
@@ -175,6 +163,10 @@ function useApplyPreset(settingsModel: ExperienceSettingsModel, session: Experie
   )
 }
 
+// Constant, so an unused selection does not look like a new one on every render.
+const NOTHING_SELECTED: never[] = []
+
+/** Each composed mode uses only the selection it shows; the other one stays stored for its mode. */
 function buildProfileLoadParams(
   settingsModel: ExperienceSettingsModel,
   audioEnabled: boolean,
@@ -183,15 +175,14 @@ function buildProfileLoadParams(
   return {
     conditionId: settings.conditionId,
     composerMode: settings.composerMode,
-    selectedPresets: settings.presets,
-    selectedDimensions: settings.dimensions,
-    setIntensity: settingsModel.setIntensity,
+    selectedPresets: settings.composerMode === 'multimorbid' ? settings.presets : NOTHING_SELECTED,
+    selectedDimensions:
+      settings.composerMode === 'symptom' ? settings.dimensions : NOTHING_SELECTED,
     reducedMotion: settings.reducedMotion,
     audioEnabled,
     maxFeedback: settings.maxFeedback,
     interactionAmount: settings.interactionAmount,
-    intensityOverride: settingsModel.pinnedIntensity,
-    consumeIntensityOverride: settingsModel.consumePinnedIntensity,
+    applyProfileIntensity: settingsModel.applyProfileIntensity,
   }
 }
 
@@ -235,7 +226,6 @@ export function useExperienceWorkspace() {
   const diagnostics = useDiagnosticsModel(session, profileLoad.profile, settings)
   const camera = useCameraModel(snapshot)
   const retryProfileLoad = useProfileRetry(session, profileLoad.retryProfileLoad)
-  useMultimorbidPresetSeeding(settingsModel)
   const openEvidence = useOpenEvidence(ui)
   const onApplyPreset = useApplyPreset(settingsModel, session)
 
@@ -251,7 +241,12 @@ export function useExperienceWorkspace() {
     refs,
     cameraController,
     diagnostics,
-    presentation: deriveWorkspacePresentation(settings, profileLoad.profile, camera),
+    presentation: deriveWorkspacePresentation(
+      settings,
+      profileLoad.profile,
+      profileLoad.composeReport,
+      camera,
+    ),
     openEvidence,
   }
 }

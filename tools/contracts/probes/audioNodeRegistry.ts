@@ -13,7 +13,7 @@ import type { AudioModule } from '../../../src/runtime/audio'
 import { FLUTTER_SECONDS_PER_DEPTH } from '../../../src/runtime/audio/fx/flutter'
 import { FakeAudioContext, type FakeAudioBuffer, hashBuffer } from '../../shared/fakeWebAudio'
 import type { ContractNodeDefinition, ContractParamMetadata, ProbeHarness } from './types'
-import { buildNodeLookup, numberParam, summarizeNodeDefinitions } from './nodeRegistry'
+import { buildNodeLookup, numberParam } from './nodeRegistry'
 import { getByPath, withSeededRandom } from './utils'
 
 class AudioProbeHarness implements ProbeHarness {
@@ -24,7 +24,8 @@ class AudioProbeHarness implements ProbeHarness {
   constructor(factory: (ctx: BaseAudioContext) => AudioModule) {
     this.context = new FakeAudioContext()
     const mark = this.context.mark()
-    this.module = factory(this.context as unknown as BaseAudioContext)
+    // Seeded so that equal probe values produce equal noise.
+    this.module = withSeededRandom(17, () => factory(this.context as unknown as BaseAudioContext))
     this.created = this.context.collectSince(mark)
   }
 
@@ -159,10 +160,9 @@ const AUDIO_NODE_DEFINITIONS: ContractNodeDefinition[] = [
         probeLow: 'white',
         probeHigh: 'brown',
         readEffective(harness: ProbeHarness): unknown {
-          const buffer = (harness as AudioProbeHarness).readPath(
-            'created.bufferSources.0.buffer',
-          ) as FakeAudioBuffer | null | undefined
-          return hashBuffer(buffer)
+          // A colour change replaces the source, so only the latest one carries it.
+          const source = (harness as AudioProbeHarness).context.bufferSources.at(-1)
+          return hashBuffer(source?.buffer)
         },
       },
     },
@@ -302,8 +302,4 @@ const audioNodeDefinitions: ContractNodeDefinition[] = AUDIO_NODE_DEFINITIONS
 
 export function buildAudioNodeLookup(): Map<string, ContractNodeDefinition> {
   return buildNodeLookup(audioNodeDefinitions)
-}
-
-export function getAudioRegistrySummaries() {
-  return summarizeNodeDefinitions(audioNodeDefinitions)
 }

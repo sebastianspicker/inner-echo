@@ -11,6 +11,10 @@ function liveInputProps(value: number, onChange: (value: number) => void) {
   }
 }
 
+function stepDecimals(step: number): number {
+  return String(step).split('.')[1]?.length ?? 0
+}
+
 interface LabeledSliderProps {
   id?: string
   label: string
@@ -20,6 +24,8 @@ interface LabeledSliderProps {
   max: number
   step?: number
   className?: string
+  /** Defaults to a percentage for ranges up to 1 and to the plain number otherwise. */
+  valueFormat?: 'percent' | 'number'
   /** Calls onChange on release instead of on every drag step. */
   commitOnRelease?: boolean
   onChange: (value: number) => void
@@ -34,6 +40,7 @@ export function LabeledSlider({
   max,
   step = 0.01,
   className = 'composer__slider',
+  valueFormat = max <= 1 ? 'percent' : 'number',
   commitOnRelease = false,
   onChange,
 }: LabeledSliderProps) {
@@ -42,7 +49,8 @@ export function LabeledSlider({
   const controlProps = commitOnRelease ? release.inputProps : liveInputProps(value, onChange)
   const controlId = id ?? `slider-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   const descriptionId = description ? `${controlId}-description` : undefined
-  const valueText = max <= 1 ? `${Math.round(shown * 100)}%` : `${Math.round(shown)}`
+  const valueText =
+    valueFormat === 'percent' ? `${Math.round(shown * 100)}%` : shown.toFixed(stepDecimals(step))
   return (
     <label className={className} htmlFor={controlId}>
       <span>

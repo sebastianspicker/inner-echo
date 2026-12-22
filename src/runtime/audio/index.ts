@@ -16,4 +16,4 @@ export type {
 } from './audioEngine'
 export { loadAudioEngine, type AudioEngineFactory } from './loadAudioEngine'
 export { buildAudioChain, connectAudioChain } from './audioGraphBuilder'
-export { DEFAULT_MASTER_VOLUME } from './audioStackValues'
+export { DEFAULT_MASTER_VOLUME, MAX_WET_MIX } from './audioStackValues'

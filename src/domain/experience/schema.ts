@@ -138,6 +138,11 @@ const safeModeClampsSchema = z
   })
   .passthrough()
 
+/** The declared clamp names; the contract check reports any other as a typo. */
+export const SAFE_MODE_CLAMP_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(safeModeClampsSchema.shape),
+)
+
 /** Profile contract: Reduced Motion policy. */
 const reducedMotionPolicySchema = z
   .object({
@@ -216,7 +221,6 @@ const dimensionSignalMappingEntrySchema = z.object({
   safety: dimensionMappingSafetySchema.optional(),
   video_motifs: z.array(motifDefSchema).optional(),
   audio_motifs: z.array(motifDefSchema).optional(),
-  avoid: z.record(z.string(), z.unknown()).optional(),
 })
 
 /** Top-level shape of dimension-to-signal-mapping.json. */

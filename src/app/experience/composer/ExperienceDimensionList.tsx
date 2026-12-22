@@ -7,7 +7,7 @@ import type { ChangeEvent } from 'react'
 import { useCommitOnRelease } from '../ui/useCommitOnRelease'
 import { EvidenceButton } from './EvidenceButton'
 import { EvidenceGrade } from './EvidenceGrade'
-import { strengthBadge, upsertDimension } from './selection'
+import { MIN_WEIGHT, strengthBadge, upsertDimension } from './selection'
 
 function DimensionRow({
   dim,
@@ -59,7 +59,7 @@ function DimensionWeightSlider({
       <span>Weight</span>
       <input
         type="range"
-        min={0}
+        min={MIN_WEIGHT}
         max={1}
         step={0.01}
         aria-label={`Weight for ${dimension.label ?? dimension.id}`}

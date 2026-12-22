@@ -74,9 +74,10 @@ function setReadout(selector: string, value: string) {
 }
 
 function renderVisibility(active: boolean) {
+  const anySimulation = active || state.audioEnabled || state.micEnabled
   setVisible('[data-demo-welcome]', state.phase === 'welcome')
   setVisible('[data-demo-shell]', state.phase !== 'welcome')
-  setVisible('[data-action="stop"]', active)
+  setVisible('[data-action="stop"]', anySimulation)
   setVisible('[data-action="reset"]', state.phase !== 'welcome')
   setVisible('[data-evidence-note]', state.evidenceOpen)
   setVisible('[data-action="start"]', !active)
@@ -107,6 +108,19 @@ function renderStatuses(active: boolean) {
   updateStatus('[data-status="effects"]', active ? 'Demo active' : 'Standby', active)
 }
 
+function renderSimulationButtons() {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-simulation]')) {
+    const enabled =
+      state[button.dataset.simulation as keyof Pick<DemoState, 'audioEnabled' | 'micEnabled'>]
+    // The label names the action, so a pressed state on top would contradict it.
+    button.textContent = enabled ? 'Disable' : 'Simulate'
+  }
+
+  // As in the app, the microphone needs sound first.
+  getRequiredElement<HTMLButtonElement>('[data-simulation="micEnabled"]').disabled =
+    !state.audioEnabled
+}
+
 function renderControls(profile: Profile, active: boolean) {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-profile]')) {
     button.setAttribute('aria-pressed', String(button.dataset.profile === profile.name))
@@ -131,16 +145,9 @@ function renderControls(profile: Profile, active: boolean) {
     button.setAttribute('aria-checked', String(checked))
   }
 
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-simulation]')) {
-    const enabled =
-      state[button.dataset.simulation as keyof Pick<DemoState, 'audioEnabled' | 'micEnabled'>]
-    button.setAttribute('aria-pressed', String(enabled))
-    button.textContent = enabled ? 'Disable' : 'Simulate'
-  }
-
-  getRequiredElement<HTMLElement>('[data-evidence-toggle]').textContent = state.evidenceOpen
-    ? 'Hide evidence'
-    : 'Evidence'
+  renderSimulationButtons()
+  for (const button of document.querySelectorAll('[data-action="evidence"]'))
+    button.textContent = state.evidenceOpen ? 'Hide evidence' : 'Evidence'
   getRequiredElement<HTMLElement>('[data-footer-note]').textContent = active
     ? 'Everything shown remains simulated. No device access occurs.'
     : 'Starting the demo changes local interface state only.'
@@ -174,6 +181,7 @@ const FOCUS_AFTER_ACTION: Record<string, string> = {
   continue: 'start',
   start: 'stop',
   stop: 'start',
+  'close-evidence': 'evidence',
 }
 
 document.addEventListener('click', (event) => {
@@ -199,8 +207,8 @@ document.addEventListener('click', (event) => {
   }
 
   if (target.dataset.simulation) {
-    const key = target.dataset.simulation as keyof Pick<DemoState, 'audioEnabled' | 'micEnabled'>
-    updateState({ [key]: !state[key] })
+    if (target.dataset.simulation === 'micEnabled') updateState({ micEnabled: !state.micEnabled })
+    else updateState({ audioEnabled: !state.audioEnabled, micEnabled: false })
     return
   }
 
@@ -233,14 +241,14 @@ document.addEventListener('click', (event) => {
       break
     case 'share':
       updateState({
-        feedback: 'Share link prepared for this mock setup. Nothing was copied or sent.',
+        feedback: 'The live app copies a link to your setup here. Nothing was copied or sent.',
       })
       break
     case 'save':
       updateState({ feedback: `Mock setup saved: ${selectedProfile().name}. No data was stored.` })
       break
   }
-  // Continue, Start and Stop hide themselves; hand keyboard focus to the button that replaces them.
+  // These buttons hide themselves; hand keyboard focus to the one that replaces or reopens them.
   const replacement = FOCUS_AFTER_ACTION[target.dataset.action ?? '']
   if (replacement) getRequiredElement<HTMLElement>(`[data-action="${replacement}"]`).focus()
 })

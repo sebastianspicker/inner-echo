@@ -212,7 +212,7 @@ export function ExperienceComposerInspector({
         <InspectorSelection {...selectionProps} />
       )}
 
-      <AdvancedComposerPanel {...controls} />
+      <AdvancedComposerPanel mode={selection.mode} {...controls} />
       <PresetLibraryPanel {...presetLibrary} />
     </div>
   )

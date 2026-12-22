@@ -41,7 +41,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.neuroimage.2019.116287 (`10.1016/j.neuroimage.2019.116287`): from `docs/references/research/remaining-dimensions.md`
 - Treynor, W., Gonzalez, R., & Nolen-Hoeksema, S. (2003). Rumination reconsidered: A psychometric analysis. *Cognitive Therapy and Research, 27*, 247-259. https://doi.org/10.1023/A:1023910315561
   DOI: https://doi.org/10.1023/A:1023910315561 (`10.1023/A:1023910315561`): from `docs/references/research/remaining-dimensions.md`
-- Ehring, T., et al. (2024). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology.* https://doi.org/10.1038/s44159-024-00399-6
+- Moulds & McEvoy (2025). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology, 4*(2), 127-141. https://doi.org/10.1038/s44159-024-00399-6
   DOI: https://doi.org/10.1038/s44159-024-00399-6 (`10.1038/s44159-024-00399-6`): from `docs/references/research/remaining-dimensions.md`
 - Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. *Perspectives on Psychological Science, 3*(5), 400-424. https://doi.org/10.1111/j.1745-6924.2008.00088.x
   DOI: https://doi.org/10.1111/j.1745-6924.2008.00088.x (`10.1111/j.1745-6924.2008.00088.x`): from `docs/references/research/remaining-dimensions.md`

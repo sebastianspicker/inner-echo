@@ -168,7 +168,7 @@ fieldset.ie-panelSection {
 .composer__slider-val {
   min-width: 4ch;
   color: var(--ink-2);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--t-18);
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
@@ -203,7 +203,7 @@ fieldset.ie-panelSection {
   gap: var(--s-2);
   padding: 0 var(--s-4) 0 var(--s-3);
   border: 1px solid var(--rule-control);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: var(--t-14);
 }
 
@@ -249,6 +249,17 @@ fieldset.ie-panelSection {
 .ie-callout--error {
   border-color: var(--stop);
   background: var(--stop-wash);
+}
+
+/* For notices whose place in the page may be scrolled away. Not modal: Stop stays reachable. */
+.ie-callout--floating {
+  position: fixed;
+  z-index: 30;
+  right: calc(var(--s-4) + env(safe-area-inset-right));
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+  left: calc(var(--s-4) + env(safe-area-inset-left));
+  max-width: var(--measure);
+  margin: 0 auto;
 }
 
 .ie-callout--warn {

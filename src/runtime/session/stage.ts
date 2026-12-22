@@ -19,7 +19,7 @@ function clearFallbackCanvas(canvas: HTMLCanvasElement | null): void {
   canvas.hidden = true
 }
 
-export function clearStageCanvases(stage: StageElements | null): void {
-  clearPrimaryCanvas(stage?.canvas ?? null)
+export function clearStageCanvases(stage: StageElements | null, webglUsed: boolean): void {
+  if (webglUsed) clearPrimaryCanvas(stage?.canvas ?? null)
   clearFallbackCanvas(stage?.fallbackCanvas ?? null)
 }

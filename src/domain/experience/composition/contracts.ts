@@ -13,6 +13,8 @@ type EvidenceReport = {
 export type ComposeReport = {
   missingNodes: MissingNodesReport
   missingPresets: string[]
+  /** Effects left out of the composition because Reduced Motion is on. */
+  reducedMotionNodes: string[]
   evidence: EvidenceReport
 }
 

@@ -70,8 +70,11 @@ interface PlateCaptionProps {
  * The plate's caption: what the preview is composed of, and what it is not. Pending and failed
  * profile loads are named explicitly so the selection is never presented as an applied overlay.
  */
-export function PlateCaption({ selection, catalog, profileStatus }: PlateCaptionProps) {
+export function PlateCaption({ selection, catalog, ...props }: PlateCaptionProps) {
   const entries = captionEntries(selection, catalog)
+  // With nothing selected, nothing failed to apply.
+  const profileStatus =
+    props.profileStatus === 'error' && entries.length === 0 ? 'ready' : props.profileStatus
   const caption =
     profileStatus === 'loading'
       ? 'Preparing the selected interpretation…'

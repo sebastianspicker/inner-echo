@@ -37,7 +37,7 @@ serves the static application files.
 | ![Live camera session](assets/screenshots/live.png) | ![Evidence drawer](assets/screenshots/evidence.png) |
 | **Live session.** Effects run over your camera feed, captioned with what they show and what they are not. Safe Mode, Reduced Motion, and Stop Everything stay within reach. | **Evidence drawer.** The sources, confidence labels, and stated limits behind each experience and motif. |
 | ![Device-free demo](assets/screenshots/demo-workspace.png) | ![Mobile setup](assets/screenshots/mobile-setup.png) |
-| **Device-free demo.** The full interface with deterministic mock data — no camera, microphone, audio, storage, or network. | **Mobile.** One scrolling column with the same controls as the desktop layout. |
+| **Device-free demo.** A simplified mock of the interface with deterministic mock data — no camera, microphone, audio, storage, or network. It has no composer modes or volume control, and “Save mock setup” only shows a message. | **Mobile.** One scrolling column with the same controls as the desktop layout. |
 
 ## Try it
 

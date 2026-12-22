@@ -1,6 +1,6 @@
 import type { VideoPipelineParams } from './webglPipelineTypes'
 
-export type OverlayRendererMode = 'webgl' | '2d' | 'raw' | 'unavailable'
+export type OverlayRendererMode = 'webgl' | '2d' | 'raw' | 'unavailable' | 'pending'
 
 export interface OverlayRuntimeState {
   rendererMode: OverlayRendererMode

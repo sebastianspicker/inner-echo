@@ -4,7 +4,7 @@
 .welcome-step__note {
   margin: 0;
   color: var(--ink-3);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--t-18);
   font-style: italic;
 }

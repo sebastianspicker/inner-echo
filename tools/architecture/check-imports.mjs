@@ -1,37 +1,91 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, extname, relative, resolve, sep } from 'node:path'
+import { parseSync, Visitor } from 'vite'
 import { demoAllowedLayers } from './layers.mjs'
 
 const root = process.cwd()
 const sourceRoot = resolve(root, 'src')
 const sourceExtensions = ['.ts', '.tsx']
-// Static, re-export, dynamic and side-effect (`import './x'`) imports.
-const importPattern =
-  /(?:import\s+(?:type\s+)?[^'"`]*?from\s*|export\s+[^'"`]*?from\s*|import\s*\(\s*|\bimport\s*)['"`]([^'"`]+)['"`]/g
 
-function collectSourceFiles(directory) {
+function collectFiles(directory, extensions) {
   const files = []
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = resolve(directory, entry.name)
-    if (entry.isDirectory()) files.push(...collectSourceFiles(path))
-    else if (sourceExtensions.includes(extname(entry.name))) files.push(path)
+    if (entry.isDirectory()) files.push(...collectFiles(path, extensions))
+    else if (extensions.includes(extname(entry.name))) files.push(path)
   }
   return files
 }
 
+function literalText(node) {
+  if (node?.type === 'TemplateLiteral' && node.expressions.length === 0) {
+    return node.quasis[0].value.cooked
+  }
+  return typeof node?.value === 'string' ? node.value : null
+}
+
+function isGlobCall({ callee }) {
+  return callee.object?.type === 'MetaProperty' && callee.property.name === 'glob'
+}
+
+// The directory above the first wildcard stands for everything the glob can reach.
+function globDirectory(pattern) {
+  const segments = pattern.split('/')
+  const wildcard = segments.findIndex((segment) => /[*?{[(]/.test(segment))
+  return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/') || '.'
+}
+
+function globDirectories({ arguments: [first] }) {
+  const patterns = first?.type === 'ArrayExpression' ? first.elements : [first]
+  return patterns
+    .map(literalText)
+    .filter((pattern) => pattern && !pattern.startsWith('!'))
+    .map(globDirectory)
+}
+
+function moduleSpecifiers(file, source) {
+  const { program, errors } = parseSync(file, source)
+  if (errors.length > 0) throw new Error(`cannot parse ${file}: ${errors[0].message}`)
+  const specifiers = []
+  const addSource = (node) => specifiers.push(literalText(node.source))
+  const addGlob = (node) => {
+    if (isGlobCall(node)) specifiers.push(...globDirectories(node))
+  }
+  new Visitor({
+    ImportDeclaration: addSource,
+    ExportNamedDeclaration: addSource,
+    ExportAllDeclaration: addSource,
+    ImportExpression: addSource,
+    TSImportType: addSource,
+    CallExpression: addGlob,
+  }).visit(program)
+  return specifiers.filter(Boolean)
+}
+
+function styleSpecifiers(source) {
+  const rules = source.replace(/\/\*[\s\S]*?\*\//g, '')
+  return Array.from(rules.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/g), ([, target]) =>
+    target.startsWith('.') ? target : `./${target}`,
+  )
+}
+
 function resolveSourceImport(importer, specifier) {
-  if (!specifier.startsWith('.')) return null
-  const candidate = resolve(dirname(importer), specifier)
+  if (!/^[./]/.test(specifier)) return null
+  const path = specifier.replace(/\?.*$/, '')
+  // Vite reads a leading slash as the project root.
+  const candidate = path.startsWith('/')
+    ? resolve(root, `.${path}`)
+    : resolve(dirname(importer), path)
+  // TypeScript source may be imported under the name of its compiled output.
+  const stem = candidate.replace(/\.js$/, '')
   const attempts = [
     candidate,
-    ...sourceExtensions.map((extension) => `${candidate}${extension}`),
+    ...sourceExtensions.map((extension) => `${stem}${extension}`),
     ...sourceExtensions.map((extension) => resolve(candidate, `index${extension}`)),
   ]
-  return (
-    attempts.find(
-      (attempt) => existsSync(attempt) && sourceExtensions.includes(extname(attempt)),
-    ) ?? null
-  )
+  const isFile = (path) => existsSync(path) && statSync(path).isFile()
+  // A glob points at a directory, which counts when it holds no index module.
+  return attempts.find(isFile) ?? (existsSync(candidate) ? candidate : null)
 }
 
 function sourcePath(path) {
@@ -66,25 +120,31 @@ function violatesRuntimeFacade(fromLayer, toLayer, imported) {
   )
 }
 
-const files = collectSourceFiles(sourceRoot)
+const files = collectFiles(sourceRoot, sourceExtensions)
+const styles = collectFiles(sourceRoot, ['.css'])
 const graph = new Map(files.map((file) => [file, []]))
 const violations = []
 
-for (const file of files) {
+function checkEdge(file, imported) {
+  const fromLayer = layer(file)
+  const toLayer = layer(imported)
+  if (!allowedDependencies[fromLayer].has(toLayer)) {
+    violations.push(`${sourcePath(file)} (${fromLayer}) -> ${sourcePath(imported)} (${toLayer})`)
+  } else if (violatesRuntimeFacade(fromLayer, toLayer, imported)) {
+    violations.push(`${sourcePath(file)} (app) -> ${sourcePath(imported)} (runtime facade bypass)`)
+  }
+}
+
+for (const file of [...files, ...styles]) {
   const source = readFileSync(file, 'utf8')
-  for (const match of source.matchAll(importPattern)) {
-    const imported = resolveSourceImport(file, match[1])
+  const isStyle = extname(file) === '.css'
+  const specifiers = isStyle ? styleSpecifiers(source) : moduleSpecifiers(file, source)
+  for (const specifier of specifiers) {
+    const imported = resolveSourceImport(file, specifier)
     if (!imported?.startsWith(`${sourceRoot}${sep}`)) continue
-    graph.get(file).push(imported)
-    const fromLayer = layer(file)
-    const toLayer = layer(imported)
-    if (!allowedDependencies[fromLayer].has(toLayer)) {
-      violations.push(`${sourcePath(file)} (${fromLayer}) -> ${sourcePath(imported)} (${toLayer})`)
-    } else if (violatesRuntimeFacade(fromLayer, toLayer, imported)) {
-      violations.push(
-        `${sourcePath(file)} (app) -> ${sourcePath(imported)} (runtime facade bypass)`,
-      )
-    }
+    // Only modules take part in the cycle check.
+    if (graph.has(imported)) graph.get(file)?.push(imported)
+    checkEdge(file, imported)
   }
 }
 

@@ -7,7 +7,10 @@ Use this index to navigate the evidence documents bundled with the application.
 - Motif (node) index: [`motifs/INDEX.md`](./motifs/INDEX.md)
 - Contributions and limits: [`CONTRIBUTIONS_AND_LIMITS.md`](./CONTRIBUTIONS_AND_LIMITS.md)
 - Mapping summary: [`MAPPING_SUMMARY.md`](./MAPPING_SUMMARY.md)
-- Research notes and bibliographies: [`research/`](./research/)
+- Research notes and bibliographies:
+  - [`research/experience-interpretation.md`](./research/experience-interpretation.md)
+  - [`research/initial-dimensions.md`](./research/initial-dimensions.md)
+  - [`research/remaining-dimensions.md`](./research/remaining-dimensions.md)
 
 ## Dimensions (one page per experience dimension)
 

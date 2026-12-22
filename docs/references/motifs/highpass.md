@@ -39,7 +39,7 @@ These sources come from evidence-corpus sections for the dimensions that current
 
 - Blevins, C. A., Weathers, F. W., Davis, M. T., Witte, T. K., & Domino, J. L. (2015). The Posttraumatic Stress Disorder Checklist for DSM-5 (PCL-5): Development and initial psychometric evaluation. *Journal of Traumatic Stress, 28*(6), 489-498. https://doi.org/10.1002/jts.22059 (PMID: 26606250) https://pubmed.ncbi.nlm.nih.gov/26606250/
   DOI: https://doi.org/10.1002/jts.22059 (`10.1002/jts.22059`): from `docs/references/research/initial-dimensions.md`
-- Zhao, X., et al. (2020). Impact of chronic stress on attention control: Evidence from attention network task and ERPs. *Neuroscience Bulletin.* https://doi.org/10.1007/s12264-020-00549-9
+- Liu et al. (2020). Impact of chronic stress on attention control: Evidence from behavioral and event-related potential analyses. *Neuroscience Bulletin, 36*(11), 1395-1410. https://doi.org/10.1007/s12264-020-00549-9
   DOI: https://doi.org/10.1007/s12264-020-00549-9 (`10.1007/s12264-020-00549-9`): from `docs/references/research/remaining-dimensions.md`
 - McNally, R. J. (2019). Attentional bias for threat: Crisis or opportunity? *Clinical Psychology Review*. https://doi.org/10.1016/j.cpr.2018.05.005
   DOI: https://doi.org/10.1016/j.cpr.2018.05.005 (`10.1016/j.cpr.2018.05.005`): from `docs/references/research/initial-dimensions.md`
@@ -65,7 +65,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1037/tra0000070 (`10.1037/tra0000070`): from `docs/references/research/initial-dimensions.md`
 - Mather, M., & Sutherland, M. R. (2011). Arousal-biased competition in perception and memory. *Perspectives on Psychological Science, 6*(2), 114-133. https://doi.org/10.1177/1745691611400234 (PMCID: PMC3110019) https://pmc.ncbi.nlm.nih.gov/articles/PMC3110019/
   DOI: https://doi.org/10.1177/1745691611400234 (`10.1177/1745691611400234`): from `docs/references/research/initial-dimensions.md`
-- Van Bockstaele, E. J., et al. (2020). The locus coeruleus-norepinephrine system in stress and arousal: New insights from optogenetics and chemogenetics. *Frontiers in Psychiatry*. https://doi.org/10.3389/fpsyt.2020.601519
+- Ross & Van Bockstaele (2021). The locus coeruleus-norepinephrine system in stress and arousal: Unraveling historical, current, and future perspectives. *Frontiers in Psychiatry, 11*, 601519. https://doi.org/10.3389/fpsyt.2020.601519
   DOI: https://doi.org/10.3389/fpsyt.2020.601519 (`10.3389/fpsyt.2020.601519`): from `docs/references/research/initial-dimensions.md`
 
 ## Safety notes (implementation constraints)

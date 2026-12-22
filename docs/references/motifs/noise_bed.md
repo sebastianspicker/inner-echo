@@ -44,15 +44,15 @@ These sources come from evidence-corpus sections for the dimensions that current
 
 - Blevins, C. A., Weathers, F. W., Davis, M. T., Witte, T. K., & Domino, J. L. (2015). The Posttraumatic Stress Disorder Checklist for DSM-5 (PCL-5): Development and initial psychometric evaluation. *Journal of Traumatic Stress, 28*(6), 489-498. https://doi.org/10.1002/jts.22059 (PMID: 26606250) https://pubmed.ncbi.nlm.nih.gov/26606250/
   DOI: https://doi.org/10.1002/jts.22059 (`10.1002/jts.22059`): from `docs/references/research/initial-dimensions.md`
-- Kuijpers, K. F., et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A convergent validity study. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
+- Singh et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A translational data synthesis study exploring convergent validity. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
   DOI: https://doi.org/10.1002/mpr.1936 (`10.1002/mpr.1936`): from `docs/references/research/remaining-dimensions.md`
-- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*, 106. https://doi.org/10.1007/s11920-018-0964-1
+- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*(11), 99. https://doi.org/10.1007/s11920-018-0964-1
   DOI: https://doi.org/10.1007/s11920-018-0964-1 (`10.1007/s11920-018-0964-1`): from `docs/references/research/remaining-dimensions.md`
 - Litz, B. T. (1992). Emotional numbing in combat-related post-traumatic stress disorder: A critical review and reformulation. *Clinical Psychology Review, 12*(4), 417-432. https://doi.org/10.1016/0272-7358(92)90125-R
   DOI: https://doi.org/10.1016/0272-7358(92)90125-R (`10.1016/0272-7358(92)90125-R`): from `docs/references/research/remaining-dimensions.md`
 - Holmes, E. A., & Bourne, C. (2008). Inducing and modulating intrusive emotional memories: A review of the trauma film paradigm. *Acta Psychologica, 127*(3), 553-566. https://doi.org/10.1016/j.actpsy.2007.11.002
   DOI: https://doi.org/10.1016/j.actpsy.2007.11.002 (`10.1016/j.actpsy.2007.11.002`): from `docs/references/research/remaining-dimensions.md`
-- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adults with ADHD: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 106*, 47-56. https://doi.org/10.1016/j.biopsycho.2015.03.002
+- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adult with attention-deficit/hyperactivity disorder: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 107*, 16-23. https://doi.org/10.1016/j.biopsycho.2015.03.002
   DOI: https://doi.org/10.1016/j.biopsycho.2015.03.002 (`10.1016/j.biopsycho.2015.03.002`): from `docs/references/research/remaining-dimensions.md`
 - Creamer, M., Bell, R., & Failla, S. (2003). Psychometric properties of the Impact of Event Scale-Revised. *Behaviour Research and Therapy, 41*(12), 1489-1496. https://doi.org/10.1016/j.brat.2003.07.010
   DOI: https://doi.org/10.1016/j.brat.2003.07.010 (`10.1016/j.brat.2003.07.010`): from `docs/references/research/remaining-dimensions.md`
@@ -72,7 +72,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.janxdis.2023.102715 (`10.1016/j.janxdis.2023.102715`): from `docs/references/research/initial-dimensions.md`
 - van den Boogert, F., Klein, K., Spaan, P., Sizoo, B., Bouman, Y. H. A., Hoogendijk, W. J. G., & Roza, S. J. (2022). Sensory processing difficulties in psychiatric disorders: A meta-analysis. *Journal of Psychiatric Research, 151*, 173-180. https://doi.org/10.1016/j.jpsychires.2022.04.020
   DOI: https://doi.org/10.1016/j.jpsychires.2022.04.020 (`10.1016/j.jpsychires.2022.04.020`): from `docs/references/research/remaining-dimensions.md`
-- Chung, C., et al. (2024). Cognitive Failures Questionnaire 2.0: Validation and improved measurement invariance. *Personality and Individual Differences, 224*, 112472. https://doi.org/10.1016/j.paid.2023.112472
+- Goodhew & Edwards (2024). The Cognitive Failures Questionnaire 2.0. *Personality and Individual Differences, 218*, 112472. https://doi.org/10.1016/j.paid.2023.112472
   DOI: https://doi.org/10.1016/j.paid.2023.112472 (`10.1016/j.paid.2023.112472`): from `docs/references/research/remaining-dimensions.md`
 - Riemann, D., Spiegelhalder, K., Feige, B., et al. (2010). The hyperarousal model of insomnia: A review of the concept and its evidence. *Sleep Medicine Reviews, 14*(1), 19-31. https://doi.org/10.1016/j.smrv.2009.04.002 (PMID: 19481481) https://pubmed.ncbi.nlm.nih.gov/19481481/
   DOI: https://doi.org/10.1016/j.smrv.2009.04.002 (`10.1016/j.smrv.2009.04.002`): from `docs/references/research/initial-dimensions.md`
@@ -92,25 +92,25 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1037/a0034957 (`10.1037/a0034957`): from `docs/references/research/remaining-dimensions.md`
 - Bernstein, R. E., Delker, B. C., Knight, J. A., & Freyd, J. J. (2015). Hypervigilance in college students: Associations with betrayal and dissociation and psychometric properties in a Brief Hypervigilance Scale. *Psychological Trauma: Theory, Research, Practice, and Policy, 7*, 448-455. https://doi.org/10.1037/tra0000070 (PMID: 26121174)
   DOI: https://doi.org/10.1037/tra0000070 (`10.1037/tra0000070`): from `docs/references/research/initial-dimensions.md`
-- Abdallah, C. G., et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder. *Translational Psychiatry.* https://doi.org/10.1038/s41398-023-02388-4
+- Jia et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder: A computational approach. *Translational Psychiatry, 13*(1), 101. https://doi.org/10.1038/s41398-023-02388-4
   DOI: https://doi.org/10.1038/s41398-023-02388-4 (`10.1038/s41398-023-02388-4`): from `docs/references/research/remaining-dimensions.md`
-- (Meta-analysis) Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology.* https://doi.org/10.1080/20008066.2025.2469978
+- Aspelund et al. (2025). Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology, 16*(1), 2469978. https://doi.org/10.1080/20008066.2025.2469978
   DOI: https://doi.org/10.1080/20008066.2025.2469978 (`10.1080/20008066.2025.2469978`): from `docs/references/research/remaining-dimensions.md`
-- Kotz, S., et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties. *Psychology & Neuroscience / (Taylor & Francis).* https://doi.org/10.1080/23279095.2023.2235453
+- Brinkmann et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties and a confirmatory factor analysis. *Applied Neuropsychology: Adult, 32*(4), 1064-1073. https://doi.org/10.1080/23279095.2023.2235453
   DOI: https://doi.org/10.1080/23279095.2023.2235453 (`10.1080/23279095.2023.2235453`): from `docs/references/research/remaining-dimensions.md`
 - Mather, M., & Sutherland, M. R. (2011). Arousal-biased competition in perception and memory. *Perspectives on Psychological Science, 6*(2), 114-133. https://doi.org/10.1177/1745691611400234 (PMCID: PMC3110019) https://pmc.ncbi.nlm.nih.gov/articles/PMC3110019/
   DOI: https://doi.org/10.1177/1745691611400234 (`10.1177/1745691611400234`): from `docs/references/research/initial-dimensions.md`
-- Nawijn, L., et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect reward functioning? *Biological Psychiatry: Cognitive Neuroscience and Neuroimaging.* https://doi.org/10.1177/2470547021996006
+- Seidemann et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect the way we interact with positive stimuli? *Chronic Stress, 5*, 2470547021996006. https://doi.org/10.1177/2470547021996006
   DOI: https://doi.org/10.1177/2470547021996006 (`10.1177/2470547021996006`): from `docs/references/research/remaining-dimensions.md`
 - Denno, P., & Hampshire, A. (2025). Defining Brain Fog - A Transdiagnostic Narrative Review. *European Psychiatry (Abstracts).* https://doi.org/10.1192/j.eurpsy.2025.1226
   DOI: https://doi.org/10.1192/j.eurpsy.2025.1226 (`10.1192/j.eurpsy.2025.1226`): from `docs/references/research/remaining-dimensions.md`
-- Stevens, J. S., et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD: Associations with emotional numbing. *PLOS ONE, 9*(7), e103653. https://doi.org/10.1371/journal.pone.0103653
+- Felmingham et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD is associated with emotional numbing. *PLOS ONE, 9*(9), e103653. https://doi.org/10.1371/journal.pone.0103653
   DOI: https://doi.org/10.1371/journal.pone.0103653 (`10.1371/journal.pone.0103653`): from `docs/references/research/remaining-dimensions.md`
 - Dossi, G., Delvecchio, G., Prunas, C., Soares, J. C., & Brambilla, P. (2020). Neural bases of cognitive impairments in post-traumatic stress disorders: A mini-review of fMRI findings. *Frontiers in Psychiatry, 11*, 176. https://doi.org/10.3389/fpsyt.2020.00176
   DOI: https://doi.org/10.3389/fpsyt.2020.00176 (`10.3389/fpsyt.2020.00176`): from `docs/references/research/remaining-dimensions.md`
-- Van Bockstaele, E. J., et al. (2020). The locus coeruleus-norepinephrine system in stress and arousal: New insights from optogenetics and chemogenetics. *Frontiers in Psychiatry*. https://doi.org/10.3389/fpsyt.2020.601519
+- Ross & Van Bockstaele (2021). The locus coeruleus-norepinephrine system in stress and arousal: Unraveling historical, current, and future perspectives. *Frontiers in Psychiatry, 11*, 601519. https://doi.org/10.3389/fpsyt.2020.601519
   DOI: https://doi.org/10.3389/fpsyt.2020.601519 (`10.3389/fpsyt.2020.601519`): from `docs/references/research/initial-dimensions.md`
-- Nawijn, L., & others. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry.* https://doi.org/10.3389/fpsyt.2021.559401
+- Lokshina et al. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry, 12*, 559401. https://doi.org/10.3389/fpsyt.2021.559401
   DOI: https://doi.org/10.3389/fpsyt.2021.559401 (`10.3389/fpsyt.2021.559401`): from `docs/references/research/remaining-dimensions.md`
 - Brewin, C. R. (2015). Re-experiencing traumatic events in PTSD: New avenues in research on intrusive memories and flashbacks. *European Journal of Psychotraumatology, 6*, 27180. https://doi.org/10.3402/ejpt.v6.27180
   DOI: https://doi.org/10.3402/ejpt.v6.27180 (`10.3402/ejpt.v6.27180`): from `docs/references/research/remaining-dimensions.md`

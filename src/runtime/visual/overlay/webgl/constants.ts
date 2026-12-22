@@ -9,6 +9,11 @@ export const SCALE_FLAP_WINDOW_MS = 10_000
 export const SCALE_UP_BLOCK_MS = 30_000
 /** Largest time step handed to node ticks, coupling and reactive callbacks (tab stalls, resumes). */
 export const MAX_STEP_SECONDS = 0.1
+/**
+ * After a longer gap (a hidden tab) the retained frames are dropped. Equals the effects'
+ * MAX_PERSISTENCE_SECONDS, which stays in the lazy effects chunk.
+ */
+export const MAX_HISTORY_GAP_SECONDS = 1.2
 /** Upper bound on effect-chain pixels per target (about 1080p) before DPR scaling is reduced. */
 export const MAX_CHAIN_PIXELS = 2_000_000
 /** Container size must hold still this long before internal targets are reallocated. */

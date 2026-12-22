@@ -10,7 +10,6 @@ const SWELL_END_S = 3.2
 interface SwellScheduler {
   /** (Re)start swells at the given interval; creates the partial on first use. */
   start(intervalSeconds: number, baseFrequency: number): void
-  setBaseFrequency(baseFrequency: number, now: number): void
   dispose(): void
 }
 
@@ -59,9 +58,6 @@ export function createSwellScheduler(context: BaseAudioContext, output: GainNode
         osc.start(0)
       }
       schedule(intervalSeconds, 0.5)
-    },
-    setBaseFrequency(baseFrequency, now) {
-      osc?.frequency.setValueAtTime(baseFrequency * 3, now)
     },
     dispose() {
       stop()

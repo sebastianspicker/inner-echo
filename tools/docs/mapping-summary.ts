@@ -114,7 +114,7 @@ function buildMappingSummaryMarkdown(root: string) {
   return { contents: rows.join('\n'), dimensionCount: dims.length }
 }
 
-function mappingSummaryPath(root: string) {
+export function mappingSummaryPath(root: string) {
   return join(root, 'docs', 'references', 'MAPPING_SUMMARY.md')
 }
 

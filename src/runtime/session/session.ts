@@ -55,11 +55,12 @@ interface SessionState {
   stage: StageElements | null
   liveSettings: LiveSettings
   cachedSnapshot: SessionSnapshot | null
-  cameraRequested: boolean
+  webglUsed: boolean
 }
 
 function createManagers(
   dependencies: SessionDependencies,
+  session: SessionState,
   notifyListeners: () => void,
 ): SessionManagers {
   const sound = createSoundManager({
@@ -71,7 +72,10 @@ function createManagers(
   const overlay = createOverlayManager({
     loadOverlayModules: dependencies.loadOverlayModules,
     getAudioControl: () => sound.getControl(),
-    onStateChange: notifyListeners,
+    onStateChange: ({ rendererMode }) => {
+      if (rendererMode === 'webgl') session.webglUsed = true
+      notifyListeners()
+    },
   })
   const camera = createCameraManager({
     requestVideoStream: dependencies.requestVideoStream,
@@ -124,21 +128,18 @@ function createLifecycleActions(
       managers.overlay.setLiveSettings(session.liveSettings)
     },
     retryOverlay: () => managers.overlay.retry(),
-    startCamera() {
-      session.cameraRequested = true
-      void managers.camera.start()
-    },
+    startCamera: () => void managers.camera.start(),
     stopEverything() {
       managers.camera.stop()
       managers.sound.stopForStopEverything()
       // Clearing asks the canvas for a context. On a canvas the renderer never used, that would
       // create one with default options, and the renderer would later inherit them.
-      if (session.cameraRequested) clearStageCanvases(session.stage)
+      clearStageCanvases(session.stage, session.webglUsed)
       notifyListeners()
     },
     release() {
       managers.overlay.stop()
-      managers.sound.releaseEngine()
+      managers.sound.stopForStopEverything()
       managers.camera.release()
       notifyListeners()
     },
@@ -179,12 +180,12 @@ export function createExperienceSession(
     stage: null,
     liveSettings: DEFAULT_LIVE_SETTINGS,
     cachedSnapshot: null,
-    cameraRequested: false,
+    webglUsed: false,
   }
   const notifyListeners = () => {
     for (const listener of listeners) listener()
   }
-  const managers = createManagers(dependencies, notifyListeners)
+  const managers = createManagers(dependencies, session, notifyListeners)
   const reportFailures = createFailureLog()
 
   return {

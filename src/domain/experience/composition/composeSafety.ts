@@ -50,13 +50,7 @@ export function clampAudioParams(
 
 function clampAudioNode(
   definition: NonNullable<AudioStackConfig['chain']>[number],
-  limits: {
-    maxNoise: number
-    maxTremoloRate: number
-    maxTremoloDepth: number
-    maxFeedback: number
-    hardMaxFeedback: number
-  },
+  limits: SafetyLimits,
 ) {
   const node = normalizeNodeType(definition.node)
   const params = { ...(definition.params ?? {}) }
@@ -67,19 +61,15 @@ function clampAudioNode(
 function clampAudioNodeValues(
   node: string,
   params: Record<string, unknown>,
-  limits: {
-    maxNoise: number
-    maxTremoloRate: number
-    maxTremoloDepth: number
-    maxFeedback: number
-    hardMaxFeedback: number
-  },
+  limits: SafetyLimits,
 ): void {
   if (node === 'noise_bed' && typeof params.level === 'number')
     params.level = clamp(params.level, 0, limits.maxNoise)
   if (node === 'tremolo') clampTremoloParams(params, limits)
   if (node === 'delay' && typeof params.feedback === 'number')
     params.feedback = clamp(params.feedback, 0, limits.maxFeedback * limits.hardMaxFeedback)
+  if (node === 'compressor_limiter' && typeof params.ceiling === 'number')
+    params.ceiling = Math.min(params.ceiling, limits.audioCeiling)
 }
 
 function clampTremoloParams(
@@ -129,6 +119,7 @@ type SafetyLimits = {
   maxJitter: number
   maxPulseDepth: number
   maxChroma: number
+  audioCeiling: number
 }
 
 function createSafetyLimits(
@@ -160,6 +151,11 @@ function createSafetyLimits(
       GLOBAL_SAFETY_CLAMPS.max_pulse_depth,
     ),
     maxChroma: readSafetyLimit(safeModeClamps, 'max_chroma', GLOBAL_SAFETY_CLAMPS.max_chroma),
+    audioCeiling: readSafetyLimit(
+      safeModeClamps,
+      'audio_ceiling_dbfs',
+      GLOBAL_SAFETY_CLAMPS.audio_ceiling_dbfs,
+    ),
   }
 }
 

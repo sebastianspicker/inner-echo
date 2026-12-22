@@ -10,9 +10,12 @@ interface EffectControlsProps {
   reducedMotion: boolean
   controlValues: Record<string, number | boolean>
   onStressModeChange: (v: boolean) => void
-  onControlValuesChange: (
-    updater: (prev: Record<string, number | boolean>) => Record<string, number | boolean>,
-  ) => void
+  onControlValueChange: (controlId: string, value: number | boolean) => void
+}
+
+/** Rates are in hertz: a percentage would be wrong even where the range happens to end below 1. */
+function usesNaturalUnit(target: string | undefined): boolean {
+  return /(?:speed|rate|_hz)$/.test(target ?? '')
 }
 
 const ResolvedEffectControl = ({
@@ -23,8 +26,7 @@ const ResolvedEffectControl = ({
   props: EffectControlsProps
 }) => {
   const value = props.controlValues[control.paramKey] ?? control.defaultValue
-  const onChange = (next: number | boolean) =>
-    props.onControlValuesChange((previous) => ({ ...previous, [control.paramKey]: next }))
+  const onChange = (next: number | boolean) => props.onControlValueChange(control.control.id, next)
 
   if (control.control.type === 'slider') {
     return (
@@ -35,7 +37,8 @@ const ResolvedEffectControl = ({
         max={control.control.max ?? 1}
         step={control.control.step ?? 0.01}
         value={typeof value === 'number' ? value : 0}
-        onChange={onChange as (next: number) => void}
+        valueFormat={usesNaturalUnit(control.control.target) ? 'number' : undefined}
+        onChange={onChange}
       />
     )
   }
@@ -45,7 +48,7 @@ const ResolvedEffectControl = ({
       className="ie-control ie-control--toggle"
       label={control.control.label ?? control.control.id}
       checked={value === true}
-      onChange={onChange as (next: boolean) => void}
+      onChange={onChange}
     />
   )
 }

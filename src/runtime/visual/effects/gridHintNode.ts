@@ -17,7 +17,7 @@ varying vec2 vUv;
 
 float gridLine(float x, float width) {
   float f = abs(fract(x) - 0.5);
-  return smoothstep(width, 0.0, f);
+  return 1.0 - smoothstep(0.0, width, f);
 }
 
 void main() {

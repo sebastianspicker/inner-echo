@@ -84,7 +84,8 @@ export function startWebGLOverlayLoop({
     return createOverlayControl(stop, state)
   } catch (error) {
     const runtimeError = error instanceof Error ? error : new Error(String(error))
-    logger.error('WebGL pipeline startup failed', runtimeError)
+    // The session reports the fallback in production, by error name only.
+    logger.warn('WebGL pipeline startup failed', runtimeError)
     callbacks?.onFatalRuntimeError?.(runtimeError)
     cleanupResources()
     return null

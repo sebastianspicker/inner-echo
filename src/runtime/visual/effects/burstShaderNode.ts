@@ -94,7 +94,12 @@ export abstract class BurstShaderNode extends BurstEnvelopeState {
     amount = clamp(amount, 0, Math.min(burstPolicy.amountCap, globalMax))
     if (params.safeMode) {
       const maxIntensity = getSafeModeClampNumber(params, 'max_intensity', 1)
-      amount = Math.min(amount, burstPolicy.safeModeAmountFactor * clamp(maxIntensity, 0, 1))
+      const safeMax = getSafeModeClampNumber(params, 'max_luminance_delta_per_frame', globalMax)
+      amount = Math.min(
+        amount,
+        burstPolicy.safeModeAmountFactor * clamp(maxIntensity, 0, 1),
+        clamp(safeMax, 0, 1),
+      )
     }
 
     this.material.uniforms.u_amount.value = amount

@@ -13,8 +13,8 @@ Every profile must define these keys:
 - `summary`
 - `framing`
 - `experience_dimensions`
-- `safety`
 - `video_stack`
+- `safety`
 
 | Key | Meaning |
 |-----|--------|

@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { loadCatalog } from '../../../content/experience/loader'
 import type { CatalogEntry } from '../../../domain/experience/schema'
 import { useAsyncEffect } from './useAsyncEffect'
-import { logger } from '../../../platform/logger'
+import { errorName, logger } from '../../../platform/logger'
 
 type CatalogLoadStatus = 'loading' | 'ready' | 'error'
 
@@ -41,11 +41,11 @@ export function useCatalog(): CatalogLoadResult {
         setCatalog(null)
         setStatus('error')
         setError('The experience catalog could not be loaded.')
-        logger.error('loadCatalog failed', err)
+        logger.error('loadCatalog failed', errorName(err))
       }
     },
     [retryToken],
-    { onError: (err) => logger.error('loadCatalog failed', err) },
+    { onError: (err) => logger.error('loadCatalog failed', errorName(err)) },
   )
   return { catalog, status, error, retry }
 }

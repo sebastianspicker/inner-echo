@@ -85,7 +85,9 @@ function interrupt(
   interruptedStream: MediaStream,
   kind: 'interrupted' | 'disconnected',
 ): void {
-  if (internal.cameraState !== 'active' || internal.stream !== interruptedStream) return
+  if (internal.stream !== interruptedStream) return
+  // The track can end while playback is still starting; its result no longer counts.
+  internal.seq += 1
   releaseStreamResources(internal)
   setState(internal, deps, 'error', { kind })
 }
@@ -155,6 +157,7 @@ async function start(
   requestVideoStream: () => Promise<RequestVideoResult>,
 ): Promise<void> {
   const requestSeq = ++internal.seq
+  releaseStreamResources(internal)
   setState(internal, deps, 'requesting', null)
   const result = await requestVideoStream()
 

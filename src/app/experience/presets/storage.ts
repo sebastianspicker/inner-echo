@@ -63,6 +63,8 @@ function parsePresetLibraryWithDiagnostics(serialized: string): PresetLibraryPar
 
 const PRESET_LIBRARY_PARSE_WARNING =
   'Some saved setups could not be read. A copy of the stored data is kept in this browser.'
+const PRESET_LIBRARY_BACKUP_WARNING =
+  'Some saved setups could not be read or copied. To keep them, setups cannot be changed until browser storage has room again.'
 const LEGACY_PRESET_MIGRATION_WARNING =
   'Legacy preset storage could not be migrated. Existing storage was left unchanged.'
 
@@ -87,20 +89,31 @@ function migrateLegacyPreset(raw: string): PresetSnapshotV2 | null {
   }
 }
 
+/**
+ * A write puts back only the readable setups, so the full text is copied first; a later version can
+ * still migrate the rest. shortcut: holds the latest unreadable copy only, keep a history if two
+ * format changes ever overlap.
+ */
+function backUpUnreadable(raw: string): boolean {
+  try {
+    if (localStorage.getItem(UNREADABLE_PRESET_LIBRARY_STORAGE_KEY) !== raw)
+      localStorage.setItem(UNREADABLE_PRESET_LIBRARY_STORAGE_KEY, raw)
+    return true
+  } catch (error) {
+    logger.warn('Unreadable preset library could not be backed up', error)
+    return false
+  }
+}
+
 function parseCurrentLibrary(): LoadedPresetLibrary {
   const raw = localStorage.getItem(PRESET_LIBRARY_STORAGE_KEY)
   if (!raw) return { snapshots: [], warning: null }
   const result = parsePresetLibraryWithDiagnostics(raw)
   if (result.diagnostics.ok) return { snapshots: result.snapshots, warning: null }
-  // The next save writes only the readable setups back; keep the full text so a later version
-  // can still migrate the rest. shortcut: holds the latest unreadable copy only, keep a history
-  // if two format changes ever overlap.
-  try {
-    localStorage.setItem(UNREADABLE_PRESET_LIBRARY_STORAGE_KEY, raw)
-  } catch (error) {
-    logger.warn('Unreadable preset library could not be backed up', error)
+  return {
+    snapshots: result.snapshots,
+    warning: backUpUnreadable(raw) ? PRESET_LIBRARY_PARSE_WARNING : PRESET_LIBRARY_BACKUP_WARNING,
   }
-  return { snapshots: result.snapshots, warning: PRESET_LIBRARY_PARSE_WARNING }
 }
 
 /** Loads the saved library, migrating the legacy single-preset key when v2 is empty and clean. */
@@ -115,9 +128,15 @@ export function loadPresetLibrary(): LoadedPresetLibrary {
     : { snapshots: [], warning: LEGACY_PRESET_MIGRATION_WARNING }
 }
 
-/** Best-effort persist; returns false (with a logged warning) when storage is unavailable or full. */
+/**
+ * Best-effort persist; returns false (with a logged warning) when storage is unavailable or full, or
+ * when the write would destroy setups that could be neither read nor copied.
+ */
 export function persistPresetLibrary(snapshots: PresetSnapshotV2[]): boolean {
   try {
+    const stored = localStorage.getItem(PRESET_LIBRARY_STORAGE_KEY)
+    const isReadable = !stored || parsePresetLibraryWithDiagnostics(stored).diagnostics.ok
+    if (!isReadable && !backUpUnreadable(stored)) return false
     localStorage.setItem(PRESET_LIBRARY_STORAGE_KEY, JSON.stringify(snapshots))
     return true
   } catch (error) {

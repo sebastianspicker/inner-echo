@@ -47,7 +47,7 @@ export const SECONDARY_VIDEO_NODE_DEFINITIONS: ContractNodeDefinition[] = [
         min: 0.85,
         max: 0.99,
       }),
-      jitter: numberParam('node.material.uniforms.u_jitter.value.x', {
+      jitter: numberParam('node.jitter', {
         defaultValue: 0,
         min: 0,
         max: 0.25,

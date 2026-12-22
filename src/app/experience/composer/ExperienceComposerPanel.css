@@ -69,7 +69,7 @@
   min-height: var(--target);
   align-items: center;
   margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid var(--unmarked);
   color: var(--ink-3);
   cursor: pointer;
   font-size: var(--t-16);
@@ -130,7 +130,7 @@
   gap: var(--s-2);
   padding: var(--s-4) 0 var(--s-4) var(--s-4);
   border-bottom: 1px solid var(--rule);
-  border-left: 2px solid transparent;
+  border-left: 2px solid var(--unmarked);
   transition:
     background-color var(--d-fast) var(--ease),
     border-color var(--d-fast) var(--ease);
@@ -159,9 +159,8 @@
 
 .composer__row-title {
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--t-22);
-  font-variation-settings: "opsz" 24;
   line-height: 1.25;
 }
 

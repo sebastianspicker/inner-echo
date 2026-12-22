@@ -16,6 +16,71 @@ type Dependencies = {
   getExperienceDimensions(): ExperienceDimensionDef[]
 }
 
+export type ComposerCase = {
+  name: string
+  presets: Selection[]
+  dimensions: DimensionSelection[]
+  reducedMotion: boolean
+}
+
+const MIXED_CASES: Array<Omit<ComposerCase, 'reducedMotion'>> = [
+  {
+    name: 'preset:anxiety+panic',
+    presets: [
+      { profileId: 'anxiety', weight: 0.7 },
+      { profileId: 'panic', weight: 0.5 },
+    ],
+    dimensions: [],
+  },
+  {
+    name: 'symptom:hyperarousal+rumination_loop',
+    presets: [],
+    dimensions: [
+      { dimensionId: 'hyperarousal', weight: 0.8 },
+      { dimensionId: 'rumination_loop', weight: 0.6 },
+    ],
+  },
+  {
+    name: 'hybrid:adhd+preset + sensory_overload dimension',
+    presets: [{ profileId: 'adhd', weight: 0.8 }],
+    dimensions: [{ dimensionId: 'sensory_overload', weight: 0.5 }],
+  },
+]
+
+/** Every dimension and collection on its own plus the mixed cases, with and without motion. */
+export function composerCases(dimensionIds: string[], collectionIds: string[]): ComposerCase[] {
+  const cases = [
+    ...dimensionIds.map((dimensionId) => ({
+      name: `symptom:${dimensionId}`,
+      presets: [],
+      dimensions: [{ dimensionId, weight: 1 }],
+    })),
+    ...collectionIds.map((profileId) => ({
+      name: `preset:${profileId}`,
+      presets: [{ profileId, weight: 1 }],
+      dimensions: [],
+    })),
+    ...MIXED_CASES,
+  ]
+  return [true, false].flatMap((reducedMotion) =>
+    cases.map((entry) => ({
+      ...entry,
+      name: `${entry.name} (Reduced Motion ${reducedMotion ? 'on' : 'off'})`,
+      reducedMotion,
+    })),
+  )
+}
+
+/** The mapping needs exactly one entry per dimension; anything else composes to nothing. */
+export function dimensionKeyMismatches(mappingKeys: string[], dimensionIds: string[]): string[] {
+  const mapped = new Set(mappingKeys)
+  const defined = new Set(dimensionIds)
+  return [
+    ...dimensionIds.filter((id) => !mapped.has(id)).map((id) => `dimension without mapping: ${id}`),
+    ...mappingKeys.filter((id) => !defined.has(id)).map((id) => `mapping without dimension: ${id}`),
+  ]
+}
+
 export async function validateComposerCase(
   name: string,
   presets: Selection[],

@@ -47,7 +47,10 @@ function normalizeKeyed<T extends { weight: number }, K extends keyof T & string
   key: K,
 ): T[] {
   return values
-    .filter((item) => Boolean(item[key]))
+    .filter((item, index) => {
+      const isFirst = values.findIndex((other) => other[key] === item[key]) === index
+      return Boolean(item[key]) && isFirst
+    })
     .map(
       (item) =>
         ({

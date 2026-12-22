@@ -1,5 +1,5 @@
 import type { Profile } from '../../domain/experience/schema'
-import type { AudioMetrics } from '../audio'
+import { MAX_WET_MIX, type AudioMetrics } from '../audio'
 import type { VideoMetrics } from '../visual/overlay'
 import { resolveAudioKeys, resolveCouplingVideoKeys } from './couplingKeys'
 import { GLOBAL_SAFETY_CLAMPS } from '../../domain/experience/safetyLimits'
@@ -221,7 +221,7 @@ const audioSpecs: Array<{ node: string; param: string; spec: MappingSpec }> = [
       attack: 0.18,
       release: 0.55,
       clampMin: 0,
-      clampMax: 0.12,
+      clampMax: MAX_WET_MIX,
       compute: (audio, _video, strength, base) =>
         base + micRmsOr(audio) * (0.015 * strength) + micFluxOr(audio) * (0.025 * strength),
     },
@@ -234,7 +234,7 @@ const audioSpecs: Array<{ node: string; param: string; spec: MappingSpec }> = [
       attack: 0.35,
       release: 0.9,
       clampMin: 0,
-      clampMax: 0.12,
+      clampMax: MAX_WET_MIX,
       compute: (audio, _video, strength, base) => base + micRmsOr(audio) * (0.02 * strength),
     },
   },

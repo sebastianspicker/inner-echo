@@ -21,7 +21,7 @@ Every condition with its label, tags, safety intensity maximum, and nodes.
 
 ### ADHD-related attention experiences (`adhd`)
 
-Gently shifting areas of detail with a steady optional sound bed.
+Gently shifting areas of detail with an optional sound bed whose focus wanders.
 
 Warnings:
 
@@ -54,7 +54,7 @@ Nodes: color_grade, compressor_limiter, flutter, grain, haze, lowpass, noise_bed
 
 ### Depersonalization / derealization experiences (`dpdr`)
 
-A light veil and filtered sound, without delayed or distorted self-images.
+A light veil with a soft ripple and a slight lag, and filtered, echoing sound.
 
 Warnings:
 
@@ -71,7 +71,7 @@ Nodes: none
 
 ### OCD-related intrusive thoughts and repetition (`ocd`)
 
-Subtle image persistence and a quiet echo, both adjustable.
+Subtle, adjustable image persistence and a quiet echo.
 
 Warnings:
 
@@ -82,7 +82,7 @@ Nodes: color_grade, compressor_limiter, delay, feedback_loop, interference, lowp
 
 ### Panic-related alarm (`panic`)
 
-A shallow, slow visual wave with a steady optional sound bed.
+Slow visual waves that rise and release, with an optional sound bed that dulls and reopens.
 
 Warnings:
 
@@ -93,7 +93,7 @@ Nodes: color_grade, compressor_limiter, lowpass, noise_bed, reverb, somatic_puls
 
 ### PTSD-related experiences (`trauma_ptsd`)
 
-Fine static texture and restrained detail, without automatic intrusion bursts.
+Fine static texture, crisp detail and sparse abstract intrusions.
 
 Warnings:
 

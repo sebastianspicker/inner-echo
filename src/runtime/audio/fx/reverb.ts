@@ -4,6 +4,7 @@
 
 import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
+import { MAX_WET_MIX } from '../audioStackValues'
 import { createDryWetMix } from './dryWetMix'
 import { createRoutedAudioModule } from './routedAudioModule'
 
@@ -16,7 +17,6 @@ interface ReverbParams {
 
 const DEFAULT_MIX = 0.05
 const DEFAULT_DECAY = 1.3
-const MAX_MIX = 0.5
 
 const PRE_DELAY_SECONDS = 0.012
 // One-pole lowpass coefficient: open at the start of the tail, dark at the end.
@@ -43,7 +43,7 @@ function makeImpulse(context: BaseAudioContext, decaySeconds: number): AudioBuff
 
 export function createReverb(context: BaseAudioContext, params: ReverbParams = {}): AudioModule {
   const initial: Required<ReverbParams> = {
-    mix: clamp(params.mix ?? DEFAULT_MIX, 0, MAX_MIX),
+    mix: clamp(params.mix ?? DEFAULT_MIX, 0, MAX_WET_MIX),
     decay: clamp(params.decay ?? DEFAULT_DECAY, 0.6, 2.8),
   }
   let current = { ...initial }
@@ -58,7 +58,7 @@ export function createReverb(context: BaseAudioContext, params: ReverbParams = {
       mix: p.mix ?? current.mix,
       decay: p.decay ?? current.decay,
     }
-    const mix = clamp(current.mix, 0, MAX_MIX)
+    const mix = clamp(current.mix, 0, MAX_WET_MIX)
     const decay = clamp(current.decay, 0.6, 2.8)
 
     mixNodes.setMix(mix)

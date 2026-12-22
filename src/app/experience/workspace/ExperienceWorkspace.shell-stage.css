@@ -51,9 +51,8 @@
 }
 
 .ie-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--t-22);
-  font-variation-settings: "opsz" 24;
   line-height: 1;
   white-space: nowrap;
 }
@@ -99,10 +98,9 @@
 
 .ie-workspaceIntro h1 {
   margin: 0 0 var(--s-4);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(var(--t-36), 3.6vw, 3.5rem);
   font-weight: 300;
-  font-variation-settings: "opsz" 60;
   line-height: var(--lh-tight);
   letter-spacing: -0.02em;
 }

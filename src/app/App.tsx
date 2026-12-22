@@ -21,15 +21,21 @@ function WorkspaceLoading() {
 
 function App() {
   const [welcomeAcknowledged, setWelcomeAcknowledged] = useState(getWelcomeAcknowledged)
+  const [continued, setContinued] = useState(false)
 
   return (
     <div className="ie-app">
       {welcomeAcknowledged ? (
         <Suspense fallback={<WorkspaceLoading />}>
-          <ExperienceWorkspace />
+          <ExperienceWorkspace takeFocus={continued} />
         </Suspense>
       ) : (
-        <WelcomeEntry onContinue={() => setWelcomeAcknowledged(true)} />
+        <WelcomeEntry
+          onContinue={() => {
+            setWelcomeAcknowledged(true)
+            setContinued(true)
+          }}
+        />
       )}
     </div>
   )

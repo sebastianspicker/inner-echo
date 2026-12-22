@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { AudioContextStatus, AudioInputMode, MicStatus } from '../../../runtime/session'
 import { MicrophoneActiveControls } from './MicrophoneActiveControls'
 import { MicrophoneActivationButton } from './MicrophoneActivationButton'
@@ -5,6 +6,7 @@ import { MicrophonePrivacyHint } from './MicrophonePrivacyHint'
 import { MicrophoneStatus } from './MicrophoneStatus'
 import { getAudioStateLabel } from './mediaMessages'
 import { LabeledSlider } from '../ui/LabeledSlider'
+import { useFocusFallback } from '../ui/useFocusFallback'
 import { pageRecovery } from '../../ErrorBoundary'
 
 export interface AudioMicControlsProps {
@@ -92,6 +94,9 @@ function MicrophoneSection(props: AudioMicControlsProps) {
 }
 
 export function AudioMicControls(props: AudioMicControlsProps) {
+  const groupRef = useRef<HTMLFieldSetElement>(null)
+  // Enable and Disable replace each other as soon as they are pressed.
+  useFocusFallback(groupRef, `${props.audioStatus}:${props.micStatus}`)
   return (
     <details
       className="ie-panelSection ie-panelSection--audio"
@@ -99,7 +104,7 @@ export function AudioMicControls(props: AudioMicControlsProps) {
     >
       <summary className="ie-summary">Sound & microphone</summary>
       <div className="ie-panelBody">
-        <fieldset className="ie-controlGroup">
+        <fieldset ref={groupRef} className="ie-controlGroup" tabIndex={-1}>
           <legend className="sr-only">Audio</legend>
           <AudioSection {...props} />
           <MicrophoneSection {...props} />

@@ -1,4 +1,4 @@
-import type { Profile } from '../schema'
+import type { AudioStackConfig, Profile } from '../schema'
 import {
   makeIdForNode,
   motifsToAudioDefs,
@@ -31,6 +31,10 @@ type ContributionOptions = {
   sources: ComposeSources
   report: ComposeReport
   supportedNodeIds: ReadonlySet<string>
+}
+
+export function isPresetContribution({ source }: StackContribution): boolean {
+  return source.startsWith('preset:')
 }
 
 function addContribution(
@@ -112,6 +116,7 @@ function collectDimensionVideoContributions(
 export type CollectedAudioContributions = {
   entries: Map<string, CollectedStackEntry>
   masterVolumes: Array<{ w: number; v: number }>
+  synth: AudioStackConfig['synth']
   anyAudioDeclared: boolean
 }
 
@@ -130,8 +135,16 @@ export function collectAudioContributions(
   return {
     entries,
     masterVolumes,
+    synth: strongestSynth(loadedProfiles),
     anyAudioDeclared: presetAudioDeclared || dimensionAudioDeclared,
   }
+}
+
+/** Voices cannot be averaged into one: the strongest collection's is used, the first on a tie. */
+function strongestSynth(loadedProfiles: LoadedProfile[]): AudioStackConfig['synth'] {
+  const voiced = loadedProfiles.filter(({ profile }) => profile.audio_stack?.synth)
+  const [first] = [...voiced].sort((a, b) => b.preset.weight - a.preset.weight)
+  return first?.profile.audio_stack?.synth
 }
 
 function collectPresetAudioContributions(

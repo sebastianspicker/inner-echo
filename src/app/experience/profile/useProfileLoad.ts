@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useMemo, useState, type Dispatch, type SetStateAction } from 'react'
 import { loadProfile } from '../../../content/experience/loader'
 import type { Profile } from '../../../domain/experience/schema'
 import type {
@@ -7,16 +7,15 @@ import type {
   SelectedDimension,
   SelectedPreset,
 } from '../../../domain/experience/composition/types'
-import { logger } from '../../../platform/logger'
+import { errorName, logger } from '../../../platform/logger'
 import { composeEffectiveProfile, type ComposeReport } from './composeExperience'
-import { mergePersistedControlValues } from './controls'
+import { resolveControlValues } from './controls'
 import { useAsyncEffect } from './useAsyncEffect'
 import {
   createComposedProfileLoadFailure,
   createComposedProfileLoadSuccess,
   createCuratedProfileLoadFailure,
   createCuratedProfileLoadSuccess,
-  type ControlValues,
   type ProfileLoadResult,
   type ProfileLoadStatus,
 } from './profileLoadResults'
@@ -24,25 +23,23 @@ import {
 interface ProfileLoadStateSetters {
   setProfile: Dispatch<SetStateAction<Profile | null>>
   setComposeReport: Dispatch<SetStateAction<ComposeReport | null>>
-  setControlValues: Dispatch<SetStateAction<ControlValues>>
   setProfileLoadStatus: Dispatch<SetStateAction<ProfileLoadStatus>>
   setProfileLoadError: Dispatch<SetStateAction<string | null>>
 }
 
 async function requestCuratedProfile(
   conditionId: string,
-  reducedMotion: boolean,
 ): Promise<{ result: ProfileLoadResult; error: unknown | null }> {
   try {
     const profile = await loadProfile(conditionId)
     return {
       result: profile
-        ? createCuratedProfileLoadSuccess(profile, reducedMotion)
-        : createCuratedProfileLoadFailure(reducedMotion),
+        ? createCuratedProfileLoadSuccess(profile)
+        : createCuratedProfileLoadFailure(),
       error: null,
     }
   } catch (error) {
-    return { result: createCuratedProfileLoadFailure(reducedMotion), error }
+    return { result: createCuratedProfileLoadFailure(), error }
   }
 }
 
@@ -50,7 +47,6 @@ async function requestComposedProfile(request: {
   selectedPresets: SelectedPreset[]
   selectedDimensions: SelectedDimension[]
   settings: ComposerSettings
-  reducedMotion: boolean
 }): Promise<{ result: ProfileLoadResult; error: unknown | null }> {
   try {
     const result = await composeEffectiveProfile(
@@ -58,43 +54,15 @@ async function requestComposedProfile(request: {
       request.selectedDimensions,
       request.settings,
     )
-    return {
-      result: createComposedProfileLoadSuccess(result, request.reducedMotion),
-      error: null,
-    }
+    return { result: createComposedProfileLoadSuccess(result), error: null }
   } catch (error) {
-    return { result: createComposedProfileLoadFailure(request.reducedMotion), error }
+    return { result: createComposedProfileLoadFailure(), error }
   }
 }
 
-/**
- * Applies a curated-profile load result. `intensityOverride` keeps a preset payload's own
- * intensity across the load it triggered (a link/library Load already set intensity via
- * settings.apply); a user-initiated condition change passes `null` and gets the profile's
- * own default, as before.
- */
-function applyCuratedProfileLoadResult(
-  result: ProfileLoadResult,
-  setters: ProfileLoadStateSetters,
-  setIntensity: (value: number) => void,
-  intensityOverride: number | null,
-): void {
-  setters.setComposeReport(result.composeReport)
-  setters.setProfile(result.profile)
-  setters.setControlValues(result.controlValues)
-  if (intensityOverride !== null) setIntensity(intensityOverride)
-  else if (result.intensityDefault !== undefined) setIntensity(result.intensityDefault)
-  setters.setProfileLoadStatus(result.status)
-  setters.setProfileLoadError(result.error)
-}
-
-function applyComposedProfileLoadResult(
-  result: ProfileLoadResult,
-  setters: ProfileLoadStateSetters,
-): void {
+function applyProfileLoadResult(result: ProfileLoadResult, setters: ProfileLoadStateSetters): void {
   setters.setProfile(result.profile)
   setters.setComposeReport(result.composeReport)
-  setters.setControlValues(result.controlValues)
   setters.setProfileLoadStatus(result.status)
   setters.setProfileLoadError(result.error)
 }
@@ -102,22 +70,16 @@ function applyComposedProfileLoadResult(
 interface CuratedProfileLoadLifecycle {
   conditionId: string
   composerMode: ComposerMode
-  reducedMotion: boolean
   retryToken: number
-  setIntensity: (value: number) => void
-  intensityOverrideRef: { current: number | null }
-  consumeIntensityOverride: () => void
+  applyProfileIntensity: (intensityDefault: number | undefined) => void
   setters: ProfileLoadStateSetters
 }
 
 function useCuratedProfileLoad({
   conditionId,
   composerMode,
-  reducedMotion,
   retryToken,
-  setIntensity,
-  intensityOverrideRef,
-  consumeIntensityOverride,
+  applyProfileIntensity,
   setters,
 }: CuratedProfileLoadLifecycle): void {
   useAsyncEffect(
@@ -130,15 +92,14 @@ function useCuratedProfileLoad({
       }
       setters.setProfileLoadStatus('loading')
       setters.setProfileLoadError(null)
-      const outcome = await requestCuratedProfile(conditionId, reducedMotion)
+      const outcome = await requestCuratedProfile(conditionId)
       if (ctx.cancelled) return
-      const intensityOverride = intensityOverrideRef.current
-      applyCuratedProfileLoadResult(outcome.result, setters, setIntensity, intensityOverride)
-      if (intensityOverride !== null) consumeIntensityOverride()
-      if (outcome.error) logger.error('loadProfile failed', outcome.error)
+      applyProfileLoadResult(outcome.result, setters)
+      if (outcome.result.status === 'ready') applyProfileIntensity(outcome.result.intensityDefault)
+      if (outcome.error) logger.error('loadProfile failed', errorName(outcome.error))
     },
-    [conditionId, composerMode, setIntensity, retryToken],
-    { onError: (error) => logger.error('loadProfile failed', error) },
+    [conditionId, composerMode, applyProfileIntensity, retryToken],
+    { onError: (error) => logger.error('loadProfile failed', errorName(error)) },
   )
 }
 
@@ -174,11 +135,10 @@ function useComposedProfileLoad({
         selectedPresets,
         selectedDimensions,
         settings: { reducedMotion, audioEnabled, maxFeedback, interactionAmount },
-        reducedMotion,
       })
       if (ctx.cancelled) return
-      applyComposedProfileLoadResult(outcome.result, setters)
-      if (outcome.error) logger.error('composeEffectiveProfile failed', outcome.error)
+      applyProfileLoadResult(outcome.result, setters)
+      if (outcome.error) logger.error('composeEffectiveProfile failed', errorName(outcome.error))
     },
     [
       composerMode,
@@ -190,7 +150,7 @@ function useComposedProfileLoad({
       interactionAmount,
       retryToken,
     ],
-    { onError: (error) => logger.error('composeEffectiveProfile failed', error) },
+    { onError: (error) => logger.error('composeEffectiveProfile failed', errorName(error)) },
   )
 }
 
@@ -199,20 +159,16 @@ interface UseProfileLoadParams {
   composerMode: ComposerMode
   selectedPresets: SelectedPreset[]
   selectedDimensions: SelectedDimension[]
-  setIntensity: (v: number) => void
   reducedMotion: boolean
   audioEnabled: boolean
   maxFeedback: number
   interactionAmount: number
-  /** A preset payload's own intensity, pinned across the curated load it triggers; see settings.ts. */
-  intensityOverride: number | null
-  consumeIntensityOverride: () => void
+  applyProfileIntensity: (intensityDefault: number | undefined) => void
 }
 
 function useProfileLoadState() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [composeReport, setComposeReport] = useState<ComposeReport | null>(null)
-  const [controlValues, setControlValues] = useState<Record<string, number | boolean>>({})
   const [profileLoadStatus, setProfileLoadStatus] = useState<ProfileLoadStatus>('idle')
   const [profileLoadError, setProfileLoadError] = useState<string | null>(null)
   const [retryToken, setRetryToken] = useState(0)
@@ -220,15 +176,12 @@ function useProfileLoadState() {
   const setters: ProfileLoadStateSetters = {
     setProfile,
     setComposeReport,
-    setControlValues,
     setProfileLoadStatus,
     setProfileLoadError,
   }
   return {
     profile,
     composeReport,
-    controlValues,
-    setControlValues,
     profileLoadStatus,
     profileLoadError,
     retryToken,
@@ -238,11 +191,33 @@ function useProfileLoadState() {
   }
 }
 
+type ControlValues = Record<string, number | boolean>
+
+/** Slider values the user changed, by control id. They belong to one profile and end with it. */
+function useProfileControlValues(profile: Profile | null, reducedMotion: boolean) {
+  const [userValues, setUserValues] = useState<ControlValues>({})
+  const [profileId, setProfileId] = useState(profile?.id)
+  if (profile && profile.id !== profileId) {
+    setProfileId(profile.id)
+    setUserValues({})
+  }
+  const controlValues = useMemo(
+    () => (profile ? resolveControlValues(profile, reducedMotion, userValues) : {}),
+    [profile, reducedMotion, userValues],
+  )
+  const setControlValue = useCallback(
+    (controlId: string, value: number | boolean) =>
+      setUserValues((previous) => ({ ...previous, [controlId]: value })),
+    [],
+  )
+  return { controlValues, setControlValue }
+}
+
 export function useProfileLoad(params: UseProfileLoadParams): {
   profile: Profile | null
   composeReport: ComposeReport | null
-  controlValues: Record<string, number | boolean>
-  setControlValues: Dispatch<SetStateAction<Record<string, number | boolean>>>
+  controlValues: ControlValues
+  setControlValue: (controlId: string, value: number | boolean) => void
   isProfileLoading: boolean
   profileLoadStatus: ProfileLoadStatus
   profileLoadError: string | null
@@ -253,37 +228,23 @@ export function useProfileLoad(params: UseProfileLoadParams): {
     composerMode,
     selectedPresets,
     selectedDimensions,
-    setIntensity,
     reducedMotion,
     audioEnabled,
     maxFeedback,
     interactionAmount,
-    intensityOverride,
-    consumeIntensityOverride,
+    applyProfileIntensity,
   } = params
 
-  // A ref, so the curated-load effect reads the latest override without retriggering.
-  const intensityOverrideRef = useRef(intensityOverride)
-  intensityOverrideRef.current = intensityOverride
-
   const load = useProfileLoadState()
-  const { profile, setControlValues } = load
+  const { controlValues, setControlValue } = useProfileControlValues(load.profile, reducedMotion)
 
   useCuratedProfileLoad({
     conditionId,
     composerMode,
-    reducedMotion,
     retryToken: load.retryToken,
-    setIntensity,
-    intensityOverrideRef,
-    consumeIntensityOverride,
+    applyProfileIntensity,
     setters: load.setters,
   })
-
-  useEffect(() => {
-    if (!profile) return
-    setControlValues((prev) => mergePersistedControlValues(profile, reducedMotion, prev))
-  }, [profile, reducedMotion, setControlValues])
 
   useComposedProfileLoad({
     composerMode,
@@ -300,8 +261,8 @@ export function useProfileLoad(params: UseProfileLoadParams): {
   return {
     profile: load.profile,
     composeReport: load.composeReport,
-    controlValues: load.controlValues,
-    setControlValues: load.setControlValues,
+    controlValues,
+    setControlValue,
     isProfileLoading: load.isProfileLoading,
     profileLoadStatus: load.profileLoadStatus,
     profileLoadError: load.profileLoadError,

@@ -14,12 +14,13 @@ import { loadPresetLibrary, persistPresetLibrary, PRESET_LIBRARY_STORAGE_KEY } f
 
 type CopyStatus = 'idle' | 'copied' | 'failed'
 type CopyAction = 'configuration' | 'share-link'
-type SaveStatus = 'idle' | 'saved' | 'deleted' | 'loaded'
+export type SaveStatus = 'idle' | 'saved' | 'updated' | 'restored' | 'deleted' | 'loaded'
 
 interface PresetLibraryState {
   library: PresetSnapshotV2[]
   deletedSnapshot: PresetSnapshotV2 | null
   libraryWarning: string | null
+  linkWarning: string | null
   selectedLibraryId: string
   presetName: string
   copyStatus: CopyStatus
@@ -31,6 +32,7 @@ const initialState: PresetLibraryState = {
   library: [],
   deletedSnapshot: null,
   libraryWarning: null,
+  linkWarning: null,
   selectedLibraryId: '',
   presetName: DEFAULT_PRESET_NAME,
   copyStatus: 'idle',
@@ -91,10 +93,9 @@ function useLoadStoredLibrary(patch: Patch): void {
     try {
       const loaded = loadPresetLibrary()
       const selected = loaded.snapshots[0]
-      // A warning is only ever added here, so a re-run cannot clear the shared-link notice.
       patch({
         library: loaded.snapshots,
-        ...(loaded.warning ? { libraryWarning: loaded.warning } : {}),
+        libraryWarning: loaded.warning,
         ...(selected ? { selectedLibraryId: selected.id, presetName: selected.name } : {}),
       })
     } catch (error) {
@@ -109,7 +110,8 @@ function useLoadStoredLibrary(patch: Patch): void {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== null && event.key !== PRESET_LIBRARY_STORAGE_KEY) return
       try {
-        patch({ library: loadPresetLibrary().snapshots })
+        const { snapshots, warning } = loadPresetLibrary()
+        patch({ library: snapshots, ...(warning ? { libraryWarning: warning } : {}) })
       } catch (error) {
         logger.warn('Preset library reload after another tab changed it failed', error)
       }
@@ -145,9 +147,10 @@ function useSharedPresetHashImport(
       if (!decoded.ok && decoded.reason === 'missing-prefix') return
       if (decoded.ok) {
         onApply(withLinkProtections(decoded.payload, current.current))
+        patch({ linkWarning: null })
         setSaveStatusTimed('loaded')
       } else {
-        patch({ libraryWarning: SHARED_LINK_WARNING })
+        patch({ linkWarning: SHARED_LINK_WARNING })
       }
       window.history.replaceState(
         window.history.state,
@@ -220,9 +223,10 @@ function useSaveActions({ state, patch, feedback, currentPayload, selectedSnapsh
       createdAt: new Date().toISOString(),
       payload: createPresetPayload(currentPayload),
     }
-    const next = state.library.map((item) => (item.id === selectedSnapshot.id ? updated : item))
+    // Moves to the front: the limit drops setups from the end, as the least recent ones.
+    const next = [updated, ...state.library.filter((item) => item.id !== selectedSnapshot.id)]
     if (!persistAndSet(patch, next)) return
-    feedback.setSaveStatusTimed('saved')
+    feedback.setSaveStatusTimed('updated')
   }, [currentPayload, feedback, patch, selectedSnapshot, state.library, state.presetName])
 
   return { onSave, onUpdate }
@@ -255,7 +259,7 @@ function useDeleteActions({ state, patch, feedback, selectedSnapshot }: ActionDe
       deletedSnapshot: null,
     })
     feedback.clearUndoTimer()
-    feedback.setSaveStatusTimed('saved')
+    feedback.setSaveStatusTimed('restored')
   }, [feedback, patch, state.deletedSnapshot, state.library])
 
   return { onDelete, onUndoDelete }
@@ -317,6 +321,7 @@ export function usePresetLibrary({ currentPayload, onApply }: UsePresetLibraryOp
     selectedLibraryId: state.selectedLibraryId,
     presetName: state.presetName,
     libraryWarning: state.libraryWarning,
+    linkWarning: state.linkWarning,
     selectedSnapshot,
     copyStatus: state.copyStatus,
     copyAction: state.copyAction,

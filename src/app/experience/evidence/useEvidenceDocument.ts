@@ -4,7 +4,7 @@ import {
   renderEvidenceMarkdown,
   type EvidenceDocPath,
 } from '../../../content/evidence'
-import { logger } from '../../../platform/logger'
+import { errorName, logger } from '../../../platform/logger'
 import { useAsyncEffect, type AsyncEffectContext } from '../profile/useAsyncEffect'
 
 type EvidenceDocumentState =
@@ -29,7 +29,7 @@ async function loadEvidenceState(
     setState({ status: 'ready', fragment })
   } catch (error) {
     if (ctx.cancelled) return
-    logger.error('Failed to load evidence document', docPath, error)
+    logger.error('Failed to load evidence document', docPath, errorName(error))
     setState({ status: 'error', message: 'This evidence topic could not be loaded.' })
   }
 }

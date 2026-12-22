@@ -22,6 +22,9 @@ html {
 }
 
 body {
+  /* The page draws under a notch (viewport-fit=cover); its content must not. */
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-ui);

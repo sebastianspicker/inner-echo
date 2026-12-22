@@ -20,12 +20,10 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "ignoreDeprecations": "6.0",
     "types": [
       "react",
       "react-dom",
-      "vite/client",
-      "node"
+      "vite/client"
     ],
     "resolveJsonModule": true
   },

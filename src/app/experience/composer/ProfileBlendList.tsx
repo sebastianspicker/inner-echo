@@ -4,7 +4,7 @@ import type { EvidenceDocPath } from '../../../content/evidence'
 import { useCommitOnRelease } from '../ui/useCommitOnRelease'
 import { EvidenceButton } from './EvidenceButton'
 import { EvidenceGrade } from './EvidenceGrade'
-import { strengthBadge, upsertPreset } from './selection'
+import { MIN_WEIGHT, strengthBadge, upsertPreset } from './selection'
 
 interface ProfileBlendListProps {
   catalog: CatalogEntry[]
@@ -86,7 +86,7 @@ function ProfileBlendRow(props: ProfileBlendRowProps) {
           <span>Weight</span>
           <input
             type="range"
-            min={0}
+            min={MIN_WEIGHT}
             max={1}
             step={0.01}
             aria-label={`Weight for ${entry.label}`}

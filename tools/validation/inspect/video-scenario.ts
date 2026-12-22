@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 import { getDefaultControlValues } from '../../../src/domain/experience/controls'
-import { clampIntensity, getSafetyContext } from '../../../src/domain/experience/safety'
+import { effectiveIntensity, getSafetyContext } from '../../../src/domain/experience/safety'
 import { IMPLEMENTED_VIDEO_NODES } from '../../../src/runtime/capabilities'
 import { buildVideoNodes } from '../../../src/runtime/visual/graph'
 import type { InspectScenarioResult } from './types'
@@ -20,6 +20,8 @@ type VideoScenarioResources = {
   activeNodes: string[]
   input: THREE.Texture
   previous: THREE.Texture
+  /** Materials handed out and not yet disposed, by the node that owns them. */
+  liveMaterials: Map<THREE.Material, unknown>
   controlValues: ReturnType<typeof getDefaultControlValues>
   safetyContext: ReturnType<typeof getSafetyContext>
 }
@@ -51,10 +53,14 @@ function createVideoScenarioResources(
     activeNodes: nodes.map((node) => toNodeName(node)),
     input: new THREE.Texture(),
     previous: new THREE.Texture(),
-    controlValues: getDefaultControlValues(loaded.profile, {
+    liveMaterials: new Map(),
+    controlValues: {
+      ...getDefaultControlValues(loaded.profile, {
+        reducedMotion,
+        supportedNodeIds: IMPLEMENTED_VIDEO_NODES,
+      }),
       reducedMotion,
-      supportedNodeIds: IMPLEMENTED_VIDEO_NODES,
-    }),
+    },
     safetyContext: getSafetyContext(loaded.profile),
   }
 }
@@ -62,7 +68,17 @@ function createVideoScenarioResources(
 function scenarioIntensity(profile: LoadedProfile['profile'], frame: number, safeMode: boolean) {
   const base =
     typeof profile.safety.intensity_default === 'number' ? profile.safety.intensity_default : 0.5
-  return clampIntensity(profile, base + Math.sin((frame + 1) * 0.1) * 0.15, safeMode)
+  return effectiveIntensity(profile, base + Math.sin((frame + 1) * 0.1) * 0.15, safeMode)
+}
+
+function trackMaterial(
+  liveMaterials: Map<THREE.Material, unknown>,
+  material: THREE.Material,
+  node: unknown,
+): void {
+  if (liveMaterials.has(material)) return
+  liveMaterials.set(material, node)
+  material.addEventListener('dispose', () => liveMaterials.delete(material))
 }
 
 function inspectVideoNode(
@@ -72,6 +88,12 @@ function inspectVideoNode(
   safeMode: boolean,
   resources: VideoScenarioResources,
 ): string[] {
+  // Same order as the frame loop: bind the input, then apply parameters and advance time.
+  const material = node.needsPreviousFrame
+    ? node.getMaterial(resources.input, resources.previous)
+    : node.getMaterial(resources.input)
+  trackMaterial(resources.liveMaterials, material, node)
+
   node.setParams({
     intensity,
     safeMode,
@@ -84,9 +106,6 @@ function inspectVideoNode(
   const tickNode = node as { tick?: (delta: number) => void }
   if (typeof tickNode.tick === 'function') tickNode.tick(1 / 60)
 
-  const material = node.needsPreviousFrame
-    ? node.getMaterial(resources.input, resources.previous)
-    : node.getMaterial(resources.input)
   const uniforms = (
     material as THREE.ShaderMaterial & { uniforms?: Record<string, { value: unknown }> }
   ).uniforms
@@ -150,11 +169,11 @@ function disposeVideoScenarioResources(context: VideoScenarioContext): void {
     }
 
     const maybeMaterial = (node as unknown as Record<string, unknown>).material
-    if (maybeMaterial != null) {
+    if (maybeMaterial != null || [...context.resources.liveMaterials.values()].includes(node)) {
       recordIssue(context.issues.sink, context.issues.perProfile, {
         severity: 'error',
         code: 'VIDEO_DISPOSE_LEAK',
-        message: 'Video node material still attached after dispose',
+        message: 'Video node kept or did not dispose its material',
         profileId: context.issues.profileId,
         sourceFile: context.issues.sourceFile,
         details: {

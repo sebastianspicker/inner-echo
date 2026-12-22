@@ -66,8 +66,6 @@ export function startAudioContext(): Promise<AudioContextStatus> {
 async function runAudioContextStart(generation: number): Promise<AudioContextStatus> {
   notify('starting')
   try {
-    if (closingPromise) await closingPromise
-    if (generation !== lifecycleGeneration) return 'off'
     const context = getOrCreateAudioContext()
     if (context.state !== 'running') await context.resume()
     if (generation !== lifecycleGeneration) {

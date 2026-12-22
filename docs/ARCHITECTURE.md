@@ -149,6 +149,7 @@ sequenceDiagram
     cam->>cam: video.srcObject, video.play()
     cam->>ovl: setCameraActive(true)
     ovl->>ovl: overlayConfigurationKey(profile)
+    ovl--)view: renderer pending
     ovl-)rt: on loadedmetadata, import graph, coupling, overlay
     rt->>rt: buildVideoNodes(), startOverlayLoop()
     rt--)view: renderer webgl, 2d or raw
@@ -158,14 +159,15 @@ sequenceDiagram
   end
 ```
 
-Every state change (steps 3, 7, 11, 13) calls the session's listeners, and the view re-reads one
+Every state change (steps 3, 7, 9, 12, 14) calls the session's listeners, and the view re-reads one
 immutable snapshot through `useSyncExternalStore`. The camera result is discarded if `seq` moved on
 while the browser prompt was open (step 4), which is how a Stop Everything during the prompt wins.
 The overlay manager starts nothing until the camera is `active`. Step 8 computes a canonical key of
 everything the graph captures, so a later `session.update()` with an equivalent profile keeps the
-running graph instead of rebuilding it. The Three.js graph, coupling, and overlay modules (step 9)
+running graph instead of rebuilding it. The Three.js graph, coupling, and overlay modules (step 10)
 are separate chunks that load only now. `startOverlayLoop()` prefers WebGL and falls back to
-Canvas2D, then raw video, reporting the real renderer each time (step 11).
+Canvas2D, then raw video, reporting the real renderer each time (step 12). Until then the view says
+that effects are being prepared (step 9).
 
 Where in the code:
 
@@ -276,7 +278,8 @@ directly, so direct-activation rules hold inside the click. The public state con
 - camera: `idle`, `requesting`, `active`, `denied`, or `error`;
 - sound: `off`, `starting`, `on`, or `error`;
 - microphone: `off`, `requesting`, `on`, `denied`, or `error`;
-- overlay: renderer `webgl`, `2d`, `raw`, or `unavailable`, plus `effectsActive` and an optional error;
+- overlay: renderer `pending` (its modules or the first frame are still loading), `webgl`, `2d`,
+  `raw`, or `unavailable`, plus `effectsActive` and an optional error;
 - profile and catalog loading: explicit loading, ready, and error states.
 
 Interruptions and browser blocks surface through the applicable error state and message, not as
@@ -297,6 +300,8 @@ stateDiagram-v2
   error --> requesting: startCamera()
   requesting --> idle: stopEverything()
   active --> idle: stopEverything()
+  denied --> idle: stopEverything()
+  error --> idle: stopEverything()
 ```
 
 The overlay follows this machine: it runs only while the camera is `active`, and leaving `active`

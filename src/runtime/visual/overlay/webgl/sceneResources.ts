@@ -8,7 +8,9 @@ import {
   NoColorSpace,
   VideoTexture,
   WebGLRenderer,
+  setConsoleFunction,
 } from 'three'
+import { logger } from '../../../../platform/logger'
 import { createVideoMetricsTracker } from '../videoMetrics'
 import type { VideoNode } from '../../effects/VideoNode'
 import { disposeFrameTargets } from './resources'
@@ -21,6 +23,8 @@ export function initializeWebGLScene(
   usePassthrough: boolean,
   startupDisposers: Array<() => void>,
 ): WebGLSceneResources {
+  // three.js prints driver and hardware details; keep them out of production consoles.
+  setConsoleFunction((_type: string, ...message: unknown[]) => logger.warn(...message))
   const renderer = new WebGLRenderer({
     canvas,
     antialias: false,

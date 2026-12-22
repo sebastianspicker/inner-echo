@@ -64,16 +64,19 @@ void main() {
 
   // Radial colour fringe: red and blue split apart toward the frame edges.
   vec2 fringe = (cuv - 0.5) * u_chroma * 0.08;
-  vec3 curr = texture2D(u_map, cuv).rgb;
-  if (u_chroma > 0.0) {
-    curr.r = texture2D(u_map, cuv + fringe).r;
-    curr.b = texture2D(u_map, cuv - fringe).b;
-  }
+  vec3 sharp = texture2D(u_map, cuv).rgb;
+  vec3 curr = sharp;
 
   // Milky softening.
   if (u_veil > 0.0005) {
     vec3 soft = ieDiscBlur(u_map, cuv, vUv, u_veil * 0.008, u_texelSize);
     curr = mix(curr, soft, clamp(u_veil * 1.2, 0.0, 1.0));
+  }
+
+  // Added after the softening, which would otherwise wash the fringe out again.
+  if (u_chroma > 0.0) {
+    curr.r += texture2D(u_map, cuv + fringe).r - sharp.r;
+    curr.b += texture2D(u_map, cuv - fringe).b - sharp.b;
   }
 
   // The veil is applied to the live frame only. The previous frame is this node's own
@@ -120,7 +123,8 @@ export class GlassVeilNode implements VideoNode {
       veil = Math.min(veil, 0.7)
       feedback = Math.min(feedback, clamp(safeFeedback, 0, 0.35))
       refraction = Math.min(refraction, 0.035)
-      chroma = Math.min(chroma, clamp(safeChroma, 0, 0.2))
+      // The softening no longer washes the fringe out; Safe Mode keeps it as faint as it was.
+      chroma = Math.min(chroma, clamp(safeChroma, 0, 0.2)) * (1 - clamp(veil * 1.2, 0, 1))
     }
 
     this.feedback = feedback

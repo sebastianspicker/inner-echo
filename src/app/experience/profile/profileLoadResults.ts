@@ -1,4 +1,3 @@
-import { getDefaultControlValues } from './controls'
 import {
   BASELINE_PROFILE,
   createComposeFallbackProfile,
@@ -9,13 +8,11 @@ import type {
   ComposeResult,
 } from '../../../domain/experience/composition/composeCore'
 
-export type ControlValues = Record<string, number | boolean>
 export type ProfileLoadStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 export interface ProfileLoadResult {
   profile: Profile
   composeReport: ComposeReport | null
-  controlValues: ControlValues
   status: Exclude<ProfileLoadStatus, 'idle' | 'loading'>
   error: string | null
   intensityDefault: number | undefined
@@ -26,56 +23,45 @@ const CURATED_PROFILE_LOAD_ERROR =
 const COMPOSED_PROFILE_LOAD_ERROR =
   'The experience could not be composed. A clean fallback is active.'
 
-export function createCuratedProfileLoadSuccess(
-  profile: Profile,
-  reducedMotion: boolean,
-): ProfileLoadResult {
+export function createCuratedProfileLoadSuccess(profile: Profile): ProfileLoadResult {
+  const intensityDefault = profile.safety?.intensity_default
   return {
     profile,
     composeReport: null,
-    controlValues: getDefaultControlValues(profile, { reducedMotion }),
     status: 'ready',
     error: null,
-    intensityDefault:
-      typeof profile.safety?.intensity_default === 'number'
-        ? profile.safety.intensity_default
-        : undefined,
+    // The clean baseline declares 0. Adopting it would leave every later choice invisible.
+    intensityDefault: intensityDefault || undefined,
   }
 }
 
-export function createCuratedProfileLoadFailure(reducedMotion: boolean): ProfileLoadResult {
+export function createCuratedProfileLoadFailure(): ProfileLoadResult {
   return {
     profile: BASELINE_PROFILE,
     composeReport: null,
-    controlValues: getDefaultControlValues(BASELINE_PROFILE, { reducedMotion }),
     status: 'error',
     error: CURATED_PROFILE_LOAD_ERROR,
     intensityDefault: undefined,
   }
 }
 
-export function createComposedProfileLoadSuccess(
-  result: ComposeResult,
-  reducedMotion: boolean,
-): ProfileLoadResult {
+export function createComposedProfileLoadSuccess(result: ComposeResult): ProfileLoadResult {
   return {
     profile: result.profile,
     composeReport: result.report,
-    controlValues: getDefaultControlValues(result.profile, { reducedMotion }),
     status: 'ready',
     error: null,
     intensityDefault: undefined,
   }
 }
 
-export function createComposedProfileLoadFailure(reducedMotion: boolean): ProfileLoadResult {
+export function createComposedProfileLoadFailure(): ProfileLoadResult {
   const profile = createComposeFallbackProfile(
     'Profile composition failed; showing the clean fallback profile.',
   )
   return {
     profile,
     composeReport: null,
-    controlValues: getDefaultControlValues(profile, { reducedMotion }),
     status: 'error',
     error: COMPOSED_PROFILE_LOAD_ERROR,
     intensityDefault: undefined,

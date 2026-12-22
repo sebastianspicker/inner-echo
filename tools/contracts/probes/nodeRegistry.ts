@@ -1,9 +1,4 @@
-import type {
-  ContractNodeDefinition,
-  ContractParamMetadata,
-  ProbeHarness,
-  RegistryNodeSummary,
-} from './types'
+import type { ContractNodeDefinition, ContractParamMetadata, ProbeHarness } from './types'
 
 interface NumberParamConfig {
   defaultValue: number
@@ -33,27 +28,4 @@ export function buildNodeLookup(
     lookup.set(definition.node, definition)
   }
   return lookup
-}
-
-export function summarizeNodeDefinitions(
-  definitions: readonly ContractNodeDefinition[],
-): RegistryNodeSummary[] {
-  return definitions.map((definition) => {
-    const params: RegistryNodeSummary['params'] = {}
-    for (const [key, metadata] of Object.entries(definition.params)) {
-      params[key] = {
-        type: metadata.type,
-        defaultValue: metadata.defaultValue,
-        min: metadata.min,
-        max: metadata.max,
-        enumValues: metadata.enumValues,
-        safeModeClampKey: metadata.safeModeClampKey,
-      }
-    }
-    return {
-      kind: definition.kind,
-      node: definition.node,
-      params,
-    }
-  })
 }

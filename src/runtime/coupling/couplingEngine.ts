@@ -39,7 +39,6 @@ export function createCouplingEngine(
 ): {
   setSettings: (
     next: Pick<CouplingSettings, 'couplingStrength' | 'maxFeedback' | 'safeMode'> & {
-      reducedMotion?: boolean
       intensity?: number
     },
   ) => void
@@ -50,27 +49,19 @@ export function createCouplingEngine(
     baseControlValues: Record<string, number | boolean>,
   ) => CouplingStepResult
 } {
-  let reducedMotion = settings.reducedMotion
+  const { reducedMotion } = settings
   let couplingStrength = clamp01(settings.couplingStrength)
   let maxFeedback = clamp01(settings.maxFeedback)
   let safeMode = settings.safeMode === true
   let intensity = settings.intensity ?? 1
-  // Profile video bases only change with reducedMotion, so they are computed per rebuild, not per frame.
-  let videoBases = new Map<string, number>()
-  const buildVideoMappings = () => {
-    const videoMappings = createVideoCouplingMappings(profile, reducedMotion)
-    videoBases = new Map(
-      videoMappings.map((mapping) => [
-        mapping.key,
-        getProfileVideoBase(profile, mapping.key, reducedMotion),
-      ]),
-    )
-    return videoMappings
-  }
-  let mappings: CouplingMapping[] = [
-    ...buildVideoMappings(),
-    ...createAudioCouplingMappings(profile),
-  ]
+  const videoMappings = createVideoCouplingMappings(profile, reducedMotion)
+  const videoBases = new Map(
+    videoMappings.map((mapping) => [
+      mapping.key,
+      getProfileVideoBase(profile, mapping.key, reducedMotion),
+    ]),
+  )
+  const mappings: CouplingMapping[] = [...videoMappings, ...createAudioCouplingMappings(profile)]
 
   // Scaled audio bases only change with intensity, so they are not rebuilt per frame either.
   const audioBases = new Map<string, number>()
@@ -82,11 +73,6 @@ export function createCouplingEngine(
   }
   rebuildAudioBases()
 
-  const rebuildVideoMappings = () => {
-    const audioMappings = mappings.filter((mapping) => mapping.kind === 'audio')
-    mappings = [...buildVideoMappings(), ...audioMappings]
-  }
-
   return {
     setSettings(next) {
       couplingStrength = clamp01(next.couplingStrength)
@@ -96,10 +82,6 @@ export function createCouplingEngine(
       if (nextIntensity !== intensity) {
         intensity = nextIntensity
         rebuildAudioBases()
-      }
-      if (typeof next.reducedMotion === 'boolean' && next.reducedMotion !== reducedMotion) {
-        reducedMotion = next.reducedMotion
-        rebuildVideoMappings()
       }
     },
     step(deltaSec, audio, video, baseControlValues) {

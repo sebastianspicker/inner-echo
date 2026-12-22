@@ -100,9 +100,10 @@ export function motifIndexPage(motifs: string[]) {
 
 This index lists audiovisual motifs (video and audio nodes) with links to their evidence pages.
 
-It is generated from the motifs referenced by
-\`src/content/experience/experience-dimensions.json\`. Read the source data and the in-repository
-evidence corpus; don't treat this index as an independent research document.
+It is generated from the motifs referenced by the dimensions in
+\`src/content/experience/experience-dimensions.json\` and by the collections in
+\`src/content/experience/profiles/\`. Existing motif pages are kept. Read the source data and the
+in-repository evidence corpus; don't treat this index as an independent research document.
 
 > A specific node is an artistic, engineering implementation of a metaphor. The evidence in this
 > project mostly supports experience dimensions and reported phenomena, so read node-level claims

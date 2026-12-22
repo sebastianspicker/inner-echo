@@ -39,7 +39,7 @@ These sources come from evidence-corpus sections for the dimensions that current
 > These papers support the phenomena the dimensions describe. They do not claim that this specific
 > node is a biomarker or uniquely correct.
 
-- Kuijpers, K. F., et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A convergent validity study. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
+- Singh et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A translational data synthesis study exploring convergent validity. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
   DOI: https://doi.org/10.1002/mpr.1936 (`10.1002/mpr.1936`): from `docs/references/research/remaining-dimensions.md`
 - Holmes, E. A., & Bourne, C. (2008). Inducing and modulating intrusive emotional memories: A review of the trauma film paradigm. *Acta Psychologica, 127*(3), 553-566. https://doi.org/10.1016/j.actpsy.2007.11.002
   DOI: https://doi.org/10.1016/j.actpsy.2007.11.002 (`10.1016/j.actpsy.2007.11.002`): from `docs/references/research/remaining-dimensions.md`
@@ -59,8 +59,6 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.neubiorev.2016.03.003 (`10.1016/j.neubiorev.2016.03.003`): from `docs/references/research/remaining-dimensions.md`
 - Zhou, H.-X., Zheng, Q., Zhang, H., & Zang, Y.-F. (2020). Rumination and the default mode network: Meta-analysis of brain imaging studies and implications for depression. *NeuroImage, 206*, 116287. https://doi.org/10.1016/j.neuroimage.2019.116287
   DOI: https://doi.org/10.1016/j.neuroimage.2019.116287 (`10.1016/j.neuroimage.2019.116287`): from `docs/references/research/remaining-dimensions.md`
-- Antal, A., et al. (2025). Physiological stress and time perception: A systematic review. Psychoneuroendocrinology. https://doi.org/10.1016/j.psyneuen.2025.106664
-  DOI: https://doi.org/10.1016/j.psyneuen.2025.106664 (`10.1016/j.psyneuen.2025.106664`): from `docs/references/research/remaining-dimensions.md`
 - Treynor, W., Gonzalez, R., & Nolen-Hoeksema, S. (2003). Rumination reconsidered: A psychometric analysis. *Cognitive Therapy and Research, 27*, 247-259. https://doi.org/10.1023/A:1023910315561
   DOI: https://doi.org/10.1023/A:1023910315561 (`10.1023/A:1023910315561`): from `docs/references/research/remaining-dimensions.md`
 - Holmes, E. A., Brewin, C. R., & Hennessy, R. G. (2004). Trauma films, information processing, and intrusive memory development. *Journal of Experimental Psychology: General, 133*(1), 3-22. https://doi.org/10.1037/0096-3445.133.1.3
@@ -69,7 +67,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1037/a0018113 (`10.1037/a0018113`): from `docs/references/research/remaining-dimensions.md`
 - Kleim, B., Graham, B., Bryant, R. A., & Ehlers, A. (2013). Capturing intrusive re-experiencing in trauma survivors’ daily lives using ecological momentary assessment. *Journal of Abnormal Psychology, 122*(4), 998-1009. https://doi.org/10.1037/a0034957
   DOI: https://doi.org/10.1037/a0034957 (`10.1037/a0034957`): from `docs/references/research/remaining-dimensions.md`
-- Ehring, T., et al. (2024). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology.* https://doi.org/10.1038/s44159-024-00399-6
+- Moulds & McEvoy (2025). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology, 4*(2), 127-141. https://doi.org/10.1038/s44159-024-00399-6
   DOI: https://doi.org/10.1038/s44159-024-00399-6 (`10.1038/s44159-024-00399-6`): from `docs/references/research/remaining-dimensions.md`
 - Bar-Haim, Y., Kerem, A., Lamy, D., & Zakay, D. (2010). When time slows down: The influence of threat on time perception in anxiety. *Cognition & Emotion, 24*(2), 255-263. https://doi.org/10.1080/02699930903387603
   DOI: https://doi.org/10.1080/02699930903387603 (`10.1080/02699930903387603`): from `docs/references/research/remaining-dimensions.md`
@@ -85,9 +83,9 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1371/journal.pone.0001295 (`10.1371/journal.pone.0001295`): from `docs/references/research/remaining-dimensions.md`
 - Brewin, C. R. (2015). Re-experiencing traumatic events in PTSD: New avenues in research on intrusive memories and flashbacks. *European Journal of Psychotraumatology, 6*, 27180. https://doi.org/10.3402/ejpt.v6.27180
   DOI: https://doi.org/10.3402/ejpt.v6.27180 (`10.3402/ejpt.v6.27180`): from `docs/references/research/remaining-dimensions.md`
-- Cui, S., et al. (2023). The effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review.* https://doi.org/10.3758/s13423-022-02148-3
+- Cui, S., et al. (2023). The role of valence, arousal, stimulus type, and temporal paradigm in the effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review, 30*(1), 1-21. https://doi.org/10.3758/s13423-022-02148-3
   DOI: https://doi.org/10.3758/s13423-022-02148-3 (`10.3758/s13423-022-02148-3`): from `docs/references/research/remaining-dimensions.md`
-- Vaghi, M. M., et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. eLife. https://doi.org/10.7554/eLife.87346
+- Banca et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. *eLife, 12*, RP87346. https://doi.org/10.7554/eLife.87346
   DOI: https://doi.org/10.7554/eLife.87346 (`10.7554/eLife.87346`): from `docs/references/research/remaining-dimensions.md`
 
 ## Safety notes (implementation constraints)

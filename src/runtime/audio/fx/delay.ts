@@ -5,6 +5,7 @@
 
 import type { AudioModule } from '../types'
 import { clamp } from '../../../shared/numbers'
+import { MAX_WET_MIX } from '../audioStackValues'
 import { createDryWetMix } from './dryWetMix'
 import { createRoutedAudioModule } from './routedAudioModule'
 
@@ -21,13 +22,12 @@ const DEFAULT_TIME = 0.14
 const DEFAULT_FEEDBACK = 0.06
 const DEFAULT_MIX = 0.03
 const MAX_FEEDBACK = 0.6
-const MAX_MIX = 0.5
 
 export function createDelay(context: BaseAudioContext, params: DelayParams = {}): AudioModule {
   const initial: Required<DelayParams> = {
     time: clamp(params.time ?? DEFAULT_TIME, 0.05, 0.35),
     feedback: clamp(params.feedback ?? DEFAULT_FEEDBACK, 0, MAX_FEEDBACK),
-    mix: clamp(params.mix ?? DEFAULT_MIX, 0, MAX_MIX),
+    mix: clamp(params.mix ?? DEFAULT_MIX, 0, MAX_WET_MIX),
   }
   let current = { ...initial }
   const mixNodes = createDryWetMix(context)
@@ -43,7 +43,7 @@ export function createDelay(context: BaseAudioContext, params: DelayParams = {})
     }
     const time = clamp(current.time, 0.05, 0.35)
     const feedback = clamp(current.feedback, 0, MAX_FEEDBACK)
-    const mix = clamp(current.mix, 0, MAX_MIX)
+    const mix = clamp(current.mix, 0, MAX_WET_MIX)
     delay.delayTime.setValueAtTime(time, context.currentTime)
     feedbackGain.gain.setValueAtTime(feedback, context.currentTime)
     mixNodes.setMix(mix)

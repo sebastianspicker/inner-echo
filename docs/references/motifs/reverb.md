@@ -39,7 +39,7 @@ These sources come from evidence-corpus sections for the dimensions that current
 > These papers support the phenomena the dimensions describe. They do not claim that this specific
 > node is a biomarker or uniquely correct.
 
-- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*, 106. https://doi.org/10.1007/s11920-018-0964-1
+- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*(11), 99. https://doi.org/10.1007/s11920-018-0964-1
   DOI: https://doi.org/10.1007/s11920-018-0964-1 (`10.1007/s11920-018-0964-1`): from `docs/references/research/remaining-dimensions.md`
 - Guan, X., & Cao, P. (2023/2024). Brain mechanisms underlying panic attack and panic disorder. *Neuroscience Bulletin*. https://doi.org/10.1007/s12264-023-01088-9 (PMID: 37477800) https://pubmed.ncbi.nlm.nih.gov/37477800/
   DOI: https://doi.org/10.1007/s12264-023-01088-9 (`10.1007/s12264-023-01088-9`): from `docs/references/research/initial-dimensions.md`
@@ -59,33 +59,33 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.neubiorev.2024.105783 (`10.1016/j.neubiorev.2024.105783`): from `docs/references/research/remaining-dimensions.md`
 - Clemente, R., Murphy, A., & Murphy, J. (2024). The relationship between self-reported interoception and anxiety: A systematic review and meta-analysis. *Neuroscience & Biobehavioral Reviews, 167*, 105923. https://doi.org/10.1016/j.neubiorev.2024.105923
   DOI: https://doi.org/10.1016/j.neubiorev.2024.105923 (`10.1016/j.neubiorev.2024.105923`): from `docs/references/research/initial-dimensions.md`
-- Chung, C., et al. (2024). Cognitive Failures Questionnaire 2.0: Validation and improved measurement invariance. *Personality and Individual Differences, 224*, 112472. https://doi.org/10.1016/j.paid.2023.112472
+- Goodhew & Edwards (2024). The Cognitive Failures Questionnaire 2.0. *Personality and Individual Differences, 218*, 112472. https://doi.org/10.1016/j.paid.2023.112472
   DOI: https://doi.org/10.1016/j.paid.2023.112472 (`10.1016/j.paid.2023.112472`): from `docs/references/research/remaining-dimensions.md`
 - Denno, P., Zhao, S., Husain, M., & Hampshire, A. (2025). Defining brain fog across medical conditions. *Trends in Neurosciences.* https://doi.org/10.1016/j.tins.2025.01.003
   DOI: https://doi.org/10.1016/j.tins.2025.01.003 (`10.1016/j.tins.2025.01.003`): from `docs/references/research/remaining-dimensions.md`
 - Sierra, M., & Berrios, G. E. (2000). The Cambridge Depersonalisation Scale: A new instrument for the measurement of depersonalisation. *Psychiatry Research, 93*(2), 153-164. https://doi.org/10.1016/S0165-1781(00)00100-1
   DOI: https://doi.org/10.1016/S0165-1781(00)00100-1 (`10.1016/S0165-1781(00)00100-1`): from `docs/references/research/remaining-dimensions.md`
-- Abdallah, C. G., et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder. *Translational Psychiatry.* https://doi.org/10.1038/s41398-023-02388-4
+- Jia et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder: A computational approach. *Translational Psychiatry, 13*(1), 101. https://doi.org/10.1038/s41398-023-02388-4
   DOI: https://doi.org/10.1038/s41398-023-02388-4 (`10.1038/s41398-023-02388-4`): from `docs/references/research/remaining-dimensions.md`
-- Dalenberg, C. J., et al. (2023). The prevalence of depersonalisation and derealisation: A systematic review. *Journal of Trauma & Dissociation.* https://doi.org/10.1080/15299732.2022.2079796
+- Yang et al. (2022). The prevalence of depersonalization-derealization disorder: A systematic review. *Journal of Trauma & Dissociation, 24*(1), 8-41. https://doi.org/10.1080/15299732.2022.2079796
   DOI: https://doi.org/10.1080/15299732.2022.2079796 (`10.1080/15299732.2022.2079796`): from `docs/references/research/remaining-dimensions.md`
-- (Meta-analysis) Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology.* https://doi.org/10.1080/20008066.2025.2469978
+- Aspelund et al. (2025). Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology, 16*(1), 2469978. https://doi.org/10.1080/20008066.2025.2469978
   DOI: https://doi.org/10.1080/20008066.2025.2469978 (`10.1080/20008066.2025.2469978`): from `docs/references/research/remaining-dimensions.md`
 - Shear, M. K., et al. (1997). Multicenter collaborative Panic Disorder Severity Scale. *American Journal of Psychiatry, 154*(11), 1571-1575. https://doi.org/10.1176/ajp.154.11.1571 (PMID: 9356566) https://pubmed.ncbi.nlm.nih.gov/9356566/
   DOI: https://doi.org/10.1176/ajp.154.11.1571 (`10.1176/ajp.154.11.1571`): from `docs/references/research/initial-dimensions.md`
-- Nawijn, L., et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect reward functioning? *Biological Psychiatry: Cognitive Neuroscience and Neuroimaging.* https://doi.org/10.1177/2470547021996006
+- Seidemann et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect the way we interact with positive stimuli? *Chronic Stress, 5*, 2470547021996006. https://doi.org/10.1177/2470547021996006
   DOI: https://doi.org/10.1177/2470547021996006 (`10.1177/2470547021996006`): from `docs/references/research/remaining-dimensions.md`
-- BMC Psychiatry (2024). Unraveling the brain dynamics of depersonalization-derealization disorder. *BMC Psychiatry.* https://doi.org/10.1186/s12888-024-06096-1
+- Zheng et al. (2024). Unraveling the brain dynamics of depersonalization-derealization disorder: A dynamic functional network connectivity analysis. *BMC Psychiatry, 24*(1), 685. https://doi.org/10.1186/s12888-024-06096-1
   DOI: https://doi.org/10.1186/s12888-024-06096-1 (`10.1186/s12888-024-06096-1`): from `docs/references/research/remaining-dimensions.md`
 - Denno, P., & Hampshire, A. (2025). Defining Brain Fog - A Transdiagnostic Narrative Review. *European Psychiatry (Abstracts).* https://doi.org/10.1192/j.eurpsy.2025.1226
   DOI: https://doi.org/10.1192/j.eurpsy.2025.1226 (`10.1192/j.eurpsy.2025.1226`): from `docs/references/research/remaining-dimensions.md`
-- Stevens, J. S., et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD: Associations with emotional numbing. *PLOS ONE, 9*(7), e103653. https://doi.org/10.1371/journal.pone.0103653
+- Felmingham et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD is associated with emotional numbing. *PLOS ONE, 9*(9), e103653. https://doi.org/10.1371/journal.pone.0103653
   DOI: https://doi.org/10.1371/journal.pone.0103653 (`10.1371/journal.pone.0103653`): from `docs/references/research/remaining-dimensions.md`
 - Amaral, J. M. X., Spadaro, P. T. M., Pereira, V. M., Silva, A. C. O., & Nardi, A. E. (2013). The carbon dioxide challenge test in panic disorder: A systematic review of preclinical and clinical research. *Brazilian Journal of Psychiatry, 35*(3), 318-331. https://doi.org/10.1590/1516-4446-2012-1045 (PMID: 24142095)
   DOI: https://doi.org/10.1590/1516-4446-2012-1045 (`10.1590/1516-4446-2012-1045`): from `docs/references/research/initial-dimensions.md`
 - Dossi, G., Delvecchio, G., Prunas, C., Soares, J. C., & Brambilla, P. (2020). Neural bases of cognitive impairments in post-traumatic stress disorders: A mini-review of fMRI findings. *Frontiers in Psychiatry, 11*, 176. https://doi.org/10.3389/fpsyt.2020.00176
   DOI: https://doi.org/10.3389/fpsyt.2020.00176 (`10.3389/fpsyt.2020.00176`): from `docs/references/research/remaining-dimensions.md`
-- Nawijn, L., & others. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry.* https://doi.org/10.3389/fpsyt.2021.559401
+- Lokshina et al. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry, 12*, 559401. https://doi.org/10.3389/fpsyt.2021.559401
   DOI: https://doi.org/10.3389/fpsyt.2021.559401 (`10.3389/fpsyt.2021.559401`): from `docs/references/research/remaining-dimensions.md`
 
 ## Safety notes (implementation constraints)

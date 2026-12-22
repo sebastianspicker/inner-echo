@@ -19,6 +19,7 @@ const TARGET_RMS = 0.4
 const PEAK_CEILING = 0.95
 // Fixed trim so the max level sits roughly -3 dB relative to the synth bed.
 const TRIM_GAIN = 4.5
+const LOOP_FADE_SECONDS = 0.03
 
 function normalizeColor(color: unknown): 'white' | 'pink' | 'brown' {
   const c = String(color ?? 'pink').toLowerCase()
@@ -61,10 +62,18 @@ function createNoiseBuffer(
 ): AudioBuffer {
   const sampleRate = context.sampleRate
   const length = Math.ceil(sampleRate * durationSeconds)
+  const fade = Math.min(length, Math.ceil(sampleRate * LOOP_FADE_SECONDS))
   const buffer = context.createBuffer(2, length, sampleRate)
   for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
     const data = buffer.getChannelData(ch)
-    fillNoiseChannel(data, color)
+    const noise = new Float32Array(length + fade)
+    fillNoiseChannel(noise, color)
+    data.set(noise.subarray(0, length))
+    // The buffer loops: its start fades in over the noise that follows its end, at equal power.
+    for (let i = 0; i < fade; i++) {
+      const phase = ((i / fade) * Math.PI) / 2
+      data[i] = noise[i] * Math.sin(phase) + noise[length + i] * Math.cos(phase)
+    }
     normalizeRms(data, TARGET_RMS)
   }
   return buffer
@@ -122,14 +131,10 @@ export function createNoiseBed(
   noiseGain.connect(trim)
   trim.connect(output)
 
-  let replacePending = false
-
   function replaceSource(
     nextColor: 'white' | 'pink' | 'brown',
     replacementBuffer?: AudioBuffer,
   ): void {
-    if (replacePending) return
-    replacePending = true
     stopSource(source)
 
     const newSource = context.createBufferSource()
@@ -138,7 +143,6 @@ export function createNoiseBed(
     newSource.connect(noiseGain)
     newSource.start(0)
     source = newSource
-    replacePending = false
   }
 
   return {

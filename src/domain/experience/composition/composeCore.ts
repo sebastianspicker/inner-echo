@@ -1,5 +1,5 @@
 import type { ComposerSettings, SelectedDimension, SelectedPreset } from './types'
-import type { Profile } from '../schema'
+import type { Profile, VideoStackNodeDef } from '../schema'
 import type {
   ComposeReport,
   ComposeResult,
@@ -26,6 +26,18 @@ function stableUniqSorted(list: string[]): string[] {
   return Array.from(new Set(list)).sort((a, b) => a.localeCompare(b))
 }
 
+function removeDisabledNodes(
+  stack: VideoStackNodeDef[],
+  disableNodes: string[],
+  report: ComposeReport,
+): VideoStackNodeDef[] {
+  const disabled = new Set(disableNodes.map((node) => node.toLowerCase()))
+  const isDisabled = (definition: VideoStackNodeDef) =>
+    disabled.has(normalizeNodeType(definition.node))
+  report.reducedMotionNodes = stack.filter(isDisabled).map(({ node }) => normalizeNodeType(node))
+  return stack.filter((definition) => !isDisabled(definition))
+}
+
 export async function composeEffectiveProfileCore(
   presets: SelectedPreset[],
   dimensions: SelectedDimension[],
@@ -36,6 +48,7 @@ export async function composeEffectiveProfileCore(
   const report: ComposeReport = {
     missingNodes: { video: [], audio: [] },
     missingPresets: [],
+    reducedMotionNodes: [],
     evidence: { gaps: [] },
   }
 
@@ -70,10 +83,8 @@ export async function composeEffectiveProfileCore(
   )
   const reactive = composeReactiveMappings(loadedProfiles)
 
-  if (settings.reducedMotion) {
-    const disabled = new Set(mergedDisableNodes.map((s) => s.toLowerCase()))
-    videoStack = videoStack.filter((d) => !disabled.has(normalizeNodeType(d.node)))
-  }
+  if (settings.reducedMotion)
+    videoStack = removeDisabledNodes(videoStack, mergedDisableNodes, report)
 
   const safeClampsActive = derived.mergedSafeModeClamps
   const clampedVideoStack = clampVideoParams(videoStack, settings, safeClampsActive)

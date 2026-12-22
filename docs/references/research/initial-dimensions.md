@@ -140,7 +140,7 @@ Rationale: multiple converging reviews/meta-analyses plus widely used measuremen
 - Pole, N. (2007). The psychophysiology of posttraumatic stress disorder: A meta-analysis. *Psychological Bulletin, 133*(5), 725-746. https://doi.org/10.1037/0033-2909.133.5.725 (PMID: 17723027) https://pubmed.ncbi.nlm.nih.gov/17723027/
 - Riemann, D., Spiegelhalder, K., Feige, B., et al. (2010). The hyperarousal model of insomnia: A review of the concept and its evidence. *Sleep Medicine Reviews, 14*(1), 19-31. https://doi.org/10.1016/j.smrv.2009.04.002 (PMID: 19481481) https://pubmed.ncbi.nlm.nih.gov/19481481/
 - Schneider, M., & Schwerdtfeger, A. (2020). Autonomic dysfunction in posttraumatic stress disorder indexed by heart rate variability: A meta-analysis. *Psychological Medicine, 50*(12), 1937-1948. (PMID: 32854795; PMCID: PMC7525781) https://pubmed.ncbi.nlm.nih.gov/32854795/
-- Van Bockstaele, E. J., et al. (2020). The locus coeruleus-norepinephrine system in stress and arousal: New insights from optogenetics and chemogenetics. *Frontiers in Psychiatry*. https://doi.org/10.3389/fpsyt.2020.601519
+- Ross & Van Bockstaele (2021). The locus coeruleus-norepinephrine system in stress and arousal: Unraveling historical, current, and future perspectives. *Frontiers in Psychiatry, 11*, 601519. https://doi.org/10.3389/fpsyt.2020.601519
 - (Foundational example) Sensory gating in chronic PTSD: reduced P50 suppression. *Biological Psychiatry* (paired-click paradigm; older foundational electrophysiology). (Example landing page: https://www.biologicalpsychiatryjournal.com/article/S0006-3223(99)00047-5/fulltext)
 ```
 

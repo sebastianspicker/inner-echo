@@ -42,7 +42,9 @@ function toPresetLibraryPanelProps(
     library: presetLibrary.library,
     selectedId: presetLibrary.selectedLibraryId,
     name: presetLibrary.presetName,
-    warning: presetLibrary.libraryWarning,
+    warnings: [presetLibrary.linkWarning, presetLibrary.libraryWarning].filter(
+      (warning) => warning !== null,
+    ),
     hasSelection: presetLibrary.selectedSnapshot != null,
     canUndoDelete: presetLibrary.canUndoDelete,
     copyStatus: presetLibrary.copyStatus,

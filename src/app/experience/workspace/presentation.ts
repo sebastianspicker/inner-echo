@@ -1,7 +1,7 @@
+import type { ComposeReport } from '../../../domain/experience/composition/composeCore'
 import { profileHasTemporalNodes } from '../../../domain/experience/motionPolicy'
 import type { CatalogEntry, Profile } from '../../../domain/experience/schema'
 import { getBuiltVideoStackEntries } from '../../../domain/experience/videoStack'
-import type { SelectedPreset } from '../../../domain/experience/composition/types'
 import { IMPLEMENTED_VIDEO_NODES } from '../../../runtime/capabilities'
 import type { CameraState, OverlayRuntimeState } from '../../../runtime/session'
 import type { ExperienceSettings } from './settings'
@@ -26,14 +26,15 @@ function getActiveVideoNodeIds(profile: Profile | null, reducedMotion: boolean):
   }).map((entry) => entry.def.node.toLowerCase())
 }
 
-export function seedPresetStack(previous: SelectedPreset[], conditionId: string): SelectedPreset[] {
-  if (previous.length > 0) return previous
-  return conditionId && conditionId !== 'none' ? [{ profileId: conditionId, weight: 1 }] : []
-}
-
 interface WorkspacePresentationCamera {
   cameraState: CameraState
   overlayState: OverlayRuntimeState
+}
+
+/** The renderer has given up on effects; `pending` and `unavailable` say nothing about them. */
+export function showsPlainCamera({ cameraState, overlayState }: WorkspacePresentationCamera) {
+  const { rendererMode } = overlayState
+  return cameraState === 'active' && (rendererMode === '2d' || rendererMode === 'raw')
 }
 
 function effectsLabel(camera: WorkspacePresentationCamera): string {
@@ -41,20 +42,21 @@ function effectsLabel(camera: WorkspacePresentationCamera): string {
   if (cameraState !== 'active') return 'Off'
   if (overlayState.effectsActive) return 'Active'
   if (overlayState.rendererMode === 'webgl') return 'Clean preview'
-  if (overlayState.rendererMode === '2d' || overlayState.rendererMode === 'raw') {
-    return 'Raw preview'
-  }
-  return 'Unavailable'
+  if (showsPlainCamera(camera)) return 'Raw preview'
+  return overlayState.rendererMode === 'pending' ? 'Preparing' : 'Unavailable'
 }
 
 export function deriveWorkspacePresentation(
   settings: ExperienceSettings,
   profile: Profile | null,
+  composeReport: ComposeReport | null,
   camera: WorkspacePresentationCamera,
 ) {
   const warnings = profile?.safety?.warnings ?? []
   const showReducedMotionHint =
-    settings.reducedMotion && profile != null && profileHasTemporalNodes(profile)
+    settings.reducedMotion &&
+    profile != null &&
+    (profileHasTemporalNodes(profile) || Boolean(composeReport?.reducedMotionNodes.length))
   const profileDefinesReducedMotionControl = (profile?.ui?.controls ?? []).some(
     (control) => control.id === 'reduced_motion',
   )

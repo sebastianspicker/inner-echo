@@ -34,4 +34,5 @@ function run(arguments_) {
 }
 
 run(['tsc', '-p', 'tsconfig.tests.json', '--noEmit'])
-run(['vitest', 'run', ...process.argv.slice(2)])
+// Only this checkout's suite, not copies in nested worktrees.
+run(['vitest', 'run', '--dir', 'tests', ...process.argv.slice(2)])

@@ -1,6 +1,8 @@
+import type { ComposerMode } from '../../../domain/experience/composition/types'
 import { LabeledSlider } from '../ui/LabeledSlider'
 
 interface AdvancedComposerPanelProps {
+  mode: ComposerMode
   couplingStrength: number
   maxFeedback: number
   interactionAmount: number
@@ -29,14 +31,17 @@ export function AdvancedComposerPanel(props: AdvancedComposerPanelProps) {
           value={props.maxFeedback}
           onChange={props.onMaxFeedbackChange}
         />
-        <LabeledSlider
-          label="Interaction amount"
-          commitOnRelease
-          min={0}
-          max={1}
-          value={props.interactionAmount}
-          onChange={props.onInteractionAmountChange}
-        />
+        {/* Interaction is defined between dimensions; the other modes have none. */}
+        {props.mode === 'symptom' && (
+          <LabeledSlider
+            label="Interaction amount"
+            commitOnRelease
+            min={0}
+            max={1}
+            value={props.interactionAmount}
+            onChange={props.onInteractionAmountChange}
+          />
+        )}
         <p className="composer__hint">
           Links changes in picture and sound; microphone input contributes only when enabled. These
           are artistic responses, not measurements of mental state. Existing comfort limits still

@@ -1,7 +1,11 @@
 import { IMPLEMENTED_AUDIO_NODES } from '../../../src/runtime/capabilities'
 import { buildAudioChain, connectAudioChain } from '../../../src/runtime/audio'
 import type { AudioModule } from '../../../src/runtime/audio'
-import { FakeAudioContext, type FakeCreatedNodes } from '../../shared/fakeWebAudio'
+import {
+  type FakeAudioBuffer,
+  FakeAudioContext,
+  type FakeCreatedNodes,
+} from '../../shared/fakeWebAudio'
 import type { ProfileInspectResult } from './types'
 import {
   type IssueSink,
@@ -45,7 +49,8 @@ function collectAudioRecordFiniteIssues(
 ): void {
   const nested = nestedAudioFiniteInspection(inspection)
   for (const [key, value] of Object.entries(record)) {
-    if (key === 'buffer') continue
+    // Samples are scanned once per buffer by scanAudioBuffers.
+    if (key === 'buffer' || key === 'buffers') continue
     collectAudioFiniteIssues(value, `${keyPath}.${key}`, nested)
   }
 }
@@ -64,6 +69,20 @@ function collectAudioFiniteIssues(
     return
   }
   collectAudioRecordFiniteIssues(value as Record<string, unknown>, keyPath, inspection)
+}
+
+function scanAudioBuffers(buffers: FakeAudioBuffer[], from: number, output: string[]): void {
+  for (let index = from; index < buffers.length; index++) {
+    const buffer = buffers[index]
+    for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+      const samples = buffer.getChannelData(channel)
+      for (let i = 0; i < samples.length; i++) {
+        if (Number.isFinite(samples[i])) continue
+        output.push(`audioBuffers[${index}].channel[${channel}][${i}]`)
+        break
+      }
+    }
+  }
 }
 
 function dynamicAudioParams(
@@ -85,6 +104,7 @@ function dynamicAudioParams(
 }
 
 function assertAudioDisposal(created: FakeCreatedNodes, issues: ProfileIssueContext): void {
+  assertNodesDisconnected(created, issues)
   assertScheduledSourcesStopped(
     created.oscillators,
     'AUDIO_OSCILLATOR_NOT_STOPPED',
@@ -103,6 +123,22 @@ function assertAudioDisposal(created: FakeCreatedNodes, issues: ProfileIssueCont
     'Audio constant source remained running after dispose',
     issues,
   )
+}
+
+function assertNodesDisconnected(created: FakeCreatedNodes, issues: ProfileIssueContext): void {
+  const { buffers: _buffers, ...nodesByType } = created
+  for (const [type, nodes] of Object.entries(nodesByType)) {
+    for (const node of nodes) {
+      if (node.connections.length === 0 || node.disconnected) continue
+      recordIssue(issues.sink, issues.perProfile, {
+        severity: 'error',
+        code: 'AUDIO_NODE_NOT_DISCONNECTED',
+        message: `Audio node remained connected after dispose (${type})`,
+        profileId: issues.profileId,
+        sourceFile: issues.sourceFile,
+      })
+    }
+  }
 }
 
 function assertScheduledSourcesStopped(
@@ -128,6 +164,9 @@ type AudioFrameContext = {
   chain: AudioModule[]
   chainDefs: Array<{ params?: Record<string, unknown> }>
   created: FakeCreatedNodes
+  /** Every buffer of the context, including those a frame regenerates. */
+  buffers: FakeAudioBuffer[]
+  scannedBuffers: number
   issues: ProfileIssueContext
 }
 
@@ -140,6 +179,8 @@ function inspectAudioFrame(context: AudioFrameContext, frame: number) {
     seen: new Set<unknown>(),
     depth: 0,
   })
+  scanAudioBuffers(context.buffers, context.scannedBuffers, finiteIssues)
+  context.scannedBuffers = context.buffers.length
   if (finiteIssues.length > 0)
     recordIssue(context.issues.sink, context.issues.perProfile, {
       severity: 'error',
@@ -193,14 +234,21 @@ export function inspectAudioPipeline(
     connectAudioChain(source as unknown as AudioNode, chain, destination as unknown as AudioNode)
 
     const created = context.collectSince(mark)
-    const frameContext: AudioFrameContext = { chain, chainDefs, created, issues }
+    const frameContext: AudioFrameContext = {
+      chain,
+      chainDefs,
+      created,
+      buffers: context.buffers,
+      scannedBuffers: mark.buffers,
+      issues,
+    }
 
     for (let frame = 0; frame < frames; frame++)
       nonFiniteReadings += inspectAudioFrame(frameContext, frame)
 
     disposeAudioModules(chain)
 
-    assertAudioDisposal(created, issues)
+    assertAudioDisposal(context.collectSince(mark), issues)
   } catch (error) {
     recordIssue(issues.sink, issues.perProfile, {
       severity: 'error',

@@ -10,6 +10,7 @@ import {
   renderMotifPage,
 } from './evidencePageRendering'
 import type { Profile } from './evidencePageParsing'
+import { mappingSummaryPath } from './mapping-summary'
 import { evidencePagePath, validateEvidenceDestinations } from './evidencePagePaths'
 import type {
   EvidenceMatrixRow,
@@ -71,6 +72,7 @@ export function writeEvidencePages({
     ...profiles.map(({ id }) => evidencePagePath(conditionsDir, id)),
     ...motifs.map((id) => evidencePagePath(motifsDir, id)),
     evidencePagePath(motifsDir, 'INDEX'),
+    mappingSummaryPath(root),
   ])
   if (!stale) {
     ensureDir(dimensionsDir)

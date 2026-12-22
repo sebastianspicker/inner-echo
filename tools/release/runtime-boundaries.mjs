@@ -5,12 +5,14 @@ const lazySources = {
   audio: 'src/runtime/audio/audioEngine.ts',
   evidence: 'src/app/experience/evidence/EvidenceDrawer.tsx',
   graphics: 'src/runtime/visual/graph/index.ts',
+  overlay: 'src/runtime/visual/overlay/index.ts',
+  coupling: 'src/runtime/coupling/index.ts',
 }
 const forbidden = {
-  welcome: ['workspace', 'audio', 'evidence', 'graphics'],
-  workspace: ['audio', 'evidence', 'graphics'],
-  audio: ['workspace', 'evidence', 'graphics'],
-  evidence: ['workspace', 'audio', 'graphics'],
+  welcome: ['workspace', 'audio', 'evidence', 'graphics', 'overlay', 'coupling'],
+  workspace: ['audio', 'evidence', 'graphics', 'overlay', 'coupling'],
+  audio: ['workspace', 'evidence', 'graphics', 'overlay', 'coupling'],
+  evidence: ['workspace', 'audio', 'graphics', 'overlay', 'coupling'],
 }
 
 function findEntries(manifest, failures) {

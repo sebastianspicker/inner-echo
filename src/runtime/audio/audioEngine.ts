@@ -172,7 +172,10 @@ export function createAudioEngine(
 
   const initialize = async () => {
     const status = await startAudioContext()
-    if (state.disposed || status !== 'on' || !graphSession.initialize()) return
+    if (state.disposed) return
+    // The browser can pause the context between the click and the engine download.
+    if (status !== 'on' || !graphSession.initialize())
+      throw new Error('The browser paused the sound. Press Retry audio.')
     state.unsubscribe = addAudioContextListener((statusChange, error) =>
       callbacks.onStatusChange?.(statusChange, error),
     )

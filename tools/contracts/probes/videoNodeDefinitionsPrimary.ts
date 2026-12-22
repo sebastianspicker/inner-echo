@@ -80,7 +80,7 @@ export const PRIMARY_VIDEO_NODE_DEFINITIONS: ContractNodeDefinition[] = [
         max: 1,
         safeModeClampKey: 'max_temporal_feedback',
       }),
-      jitter: numberParam('node.material.uniforms.u_jitter.value.x', {
+      jitter: numberParam('node.jitter', {
         defaultValue: 0,
         min: 0,
         max: 0.25,

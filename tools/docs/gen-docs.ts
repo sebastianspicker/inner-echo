@@ -153,15 +153,7 @@ function generatePresetSchemaJson() {
 }
 
 function generatePresetSchemaMd(schemaJson: string) {
-  const required = [
-    'id',
-    'label',
-    'summary',
-    'framing',
-    'experience_dimensions',
-    'safety',
-    'video_stack',
-  ]
+  const { required } = JSON.parse(schemaJson) as { required: string[] }
   const lines: string[] = [
     '# Preset profile JSON Schema',
     '',

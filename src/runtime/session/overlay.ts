@@ -55,6 +55,9 @@ const UNAVAILABLE_STATE: OverlayRuntimeState = {
   error: null,
 }
 
+/** The camera runs and the renderer is on its way: neither active nor failed. */
+const PENDING_STATE: OverlayRuntimeState = { ...UNAVAILABLE_STATE, rendererMode: 'pending' }
+
 interface OverlayManagerDeps {
   loadOverlayModules: OverlayModuleLoader
   getAudioControl(): AudioEngineControl | null
@@ -185,12 +188,15 @@ function sync(internal: OverlayInternal, deps: OverlayManagerDeps, forceRestart:
   const elements = getReactiveOverlayElements(internal.stage)
   if (!elements || !internal.settings.profile) {
     disposeRunning(internal)
-    setOverlayState(internal, deps, UNAVAILABLE_STATE)
+    setOverlayState(internal, deps, elements ? PENDING_STATE : UNAVAILABLE_STATE)
     return
   }
   const key = overlayConfigurationKey(internal.settings.profile, internal.settings.reducedMotion)
   if (internal.lifecycle && !forceRestart && internal.runningKey === key) return
   disposeRunning(internal)
+  // A restart of a working overlay takes one frame and keeps showing the previous state.
+  if (internal.state.rendererMode === 'unavailable' || internal.state.error)
+    setOverlayState(internal, deps, PENDING_STATE)
   startLifecycle(internal, deps, elements, key)
 }
 

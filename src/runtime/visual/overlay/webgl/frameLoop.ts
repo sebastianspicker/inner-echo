@@ -1,10 +1,15 @@
 import type { Texture, VideoTexture, WebGLRenderTarget } from 'three'
 import type { AudioMetrics } from '../../../audio'
 import type { VideoNode } from '../../effects/VideoNode'
-import { logger } from '../../../../platform/logger'
+import { errorName, logger } from '../../../../platform/logger'
 import type { ReactiveLoopOptions } from './reactive'
 import type { VideoMetrics } from '../videoMetrics'
-import { MAX_STEP_SECONDS, RENDER_SCALES, RESIZE_SETTLE_MS } from './constants'
+import {
+  MAX_HISTORY_GAP_SECONDS,
+  MAX_STEP_SECONDS,
+  RENDER_SCALES,
+  RESIZE_SETTLE_MS,
+} from './constants'
 import { computeScaleIndex, hasRepeatedGlErrors, updateFrameTiming } from './frameTiming'
 import {
   createOverrideScratch,
@@ -53,6 +58,10 @@ type FrameLoopOptions = {
   failAndFallback(message: string): void
 }
 
+function dropRetainedFrames(state: WebGLOverlayRuntimeState): void {
+  for (const pair of state.temporalPingPong) pair.firstFrame = true
+}
+
 export function createFrameLoop(options: FrameLoopOptions): () => void {
   const renderState = createRenderState(options)
   const metricsReadState: MetricsReadState = { resetBeforeNextSample: false }
@@ -62,6 +71,7 @@ export function createFrameLoop(options: FrameLoopOptions): () => void {
     const delta = updateFrameTiming(state, now)
     // Raw delta feeds FPS and diagnostics; simulation gets a bounded step after stalls.
     const step = Math.min(delta, MAX_STEP_SECONDS)
+    if (delta > MAX_HISTORY_GAP_SECONDS) dropRetainedFrames(state)
     renderState.updateRenderScale(now, delta)
     if (!video || !canvas || !container) return true
     renderState.setSize(now)
@@ -90,7 +100,7 @@ export function createFrameLoop(options: FrameLoopOptions): () => void {
     try {
       if (renderFrame()) state.rafId = requestAnimationFrame(loop)
     } catch (error) {
-      logger.error('WebGL frame failed', error instanceof Error ? error.name : 'unknown')
+      logger.error('WebGL frame failed', errorName(error))
       failAndFallback('Renderer switched to 2D fallback after a rendering error.')
     }
   }
@@ -289,14 +299,14 @@ function renderNode(
   toScreen: boolean,
 ): Texture {
   const { renderer, scene, camera } = resources
-  const advance = (): void => {
+  const advance = (step: number): void => {
     node.setParams(state.baseParams)
-    ;(node as { tick?: (frameDelta: number) => void }).tick?.(delta)
+    ;(node as { tick?: (frameDelta: number) => void }).tick?.(step)
   }
   if (!node.needsPreviousFrame) {
     const target = toScreen ? null : nextChainTarget(state, inputTexture)
     const material = node.getMaterial(inputTexture)
-    advance()
+    advance(delta)
     renderQuad(renderer, scene, camera, material, target)
     return target?.texture ?? inputTexture
   }
@@ -306,7 +316,8 @@ function renderNode(
     : (pingPong.writeIndex === 0 ? pingPong.rtB : pingPong.rtA).texture
   const writeTarget = pingPong.writeIndex === 0 ? pingPong.rtA : pingPong.rtB
   const material = node.getMaterial(inputTexture, previousTexture)
-  advance()
+  // Without history the input stands in for it; a step of 0 keeps it out of the blend.
+  advance(pingPong.firstFrame ? 0 : delta)
   renderQuad(renderer, scene, camera, material, writeTarget)
   if (pingPong.firstFrame) pingPong.firstFrame = false
   pingPong.writeIndex = 1 - pingPong.writeIndex

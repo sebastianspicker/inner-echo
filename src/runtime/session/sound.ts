@@ -62,10 +62,8 @@ interface SoundManager {
   setInputMode(mode: AudioInputMode): void
   setMicSensitivity(value: number): void
   setMicGate(value: number): void
-  /** Stop Everything: stop or close; keeps soundEnabled, and inputMode unless it needs the mic. */
+  /** Stop Everything and release: stop or close; keeps soundEnabled. */
   stopForStopEverything(): void
-  /** Unmount: stop or close only; leaves visible state untouched. */
-  releaseEngine(): void
   getControl(): AudioEngineControl | null
   getSnapshot(): SoundSnapshotPart
 }
@@ -106,8 +104,9 @@ function createInitialState(): SoundState {
   }
 }
 
+/** Without a live microphone the synth is the only source; "mix" would just play it quieter. */
 function enforceInputModeInvariant(state: SoundState): void {
-  if (state.mic === 'on' || state.inputMode !== 'mic') return
+  if (state.mic === 'on' || state.inputMode === 'synth') return
   state.inputMode = 'synth'
   state.control?.setInputMode('synth')
 }
@@ -131,9 +130,7 @@ function onMicStatusChange(
   if (nextStatus === 'on') {
     state.inputMode = 'mix'
     state.control?.setInputMode('mix')
-  } else if (nextStatus === 'off' || nextStatus === 'denied' || nextStatus === 'error') {
-    enforceInputModeInvariant(state)
-  }
+  } else enforceInputModeInvariant(state)
   deps.notify()
 }
 
@@ -248,7 +245,7 @@ type EngineActions = Pick<
   SoundManager,
   'setProfile' | 'enableSound' | 'disableSound' | 'setMasterVolume' | 'setIntensity'
 >
-type LifecycleActions = Pick<SoundManager, 'stopForStopEverything' | 'releaseEngine'>
+type LifecycleActions = Pick<SoundManager, 'stopForStopEverything'>
 type MicActions = Pick<
   SoundManager,
   'enableMic' | 'disableMic' | 'setInputMode' | 'setMicSensitivity' | 'setMicGate'
@@ -292,10 +289,6 @@ function createLifecycleActions(state: SoundState, deps: SoundManagerDeps): Life
       enforceInputModeInvariant(state)
       deps.notify()
     },
-    releaseEngine() {
-      state.seq += 1
-      stopEngineOrClose(state, deps)
-    },
   }
 }
 
@@ -303,18 +296,13 @@ function createMicActions(state: SoundState, deps: SoundManagerDeps): MicActions
   return {
     enableMic() {
       state.micError = null
-      state.inputMode = 'mix'
-      state.control?.setInputMode('mix')
       state.control?.requestMic()
       deps.notify()
     },
     disableMic() {
       state.control?.stopMic()
-      if (state.inputMode !== 'synth') {
-        state.inputMode = 'synth'
-        state.control?.setInputMode('synth')
-      }
       state.mic = 'off'
+      enforceInputModeInvariant(state)
       state.micError = null
       deps.notify()
     },

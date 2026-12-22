@@ -23,7 +23,7 @@ export function SafetyControls(props: SafetyControlsProps) {
         <LabeledSlider
           id="core-intensity"
           label="Intensity"
-          description="Overall strength of the active visual profile."
+          description="Overall strength of the picture and sound effects."
           value={props.intensity}
           min={0}
           max={1}

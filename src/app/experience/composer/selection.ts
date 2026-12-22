@@ -5,6 +5,9 @@ import type {
 } from '../../../domain/experience/composition/types'
 import type { CatalogEntry } from '../../../domain/experience/schema'
 
+/** The checkbox removes an entry, so a ticked one always contributes something. */
+export const MIN_WEIGHT = 0.01
+
 export function upsertPreset(
   list: SelectedPreset[],
   profileId: string,

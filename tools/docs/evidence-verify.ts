@@ -9,6 +9,8 @@
  * - a motif claim has an unknown label, dimension or motif
  * - no DOI source can be extracted from the research corpus
  * - a generated evidence page is stale
+ * - a dimension or condition page has no source entry
+ * - a dimension's motif_summary differs from the motifs in its signal mapping
  *
  * IMPORTANT: Does not modify `src/content/experience/**` (read-only).
  */
@@ -21,6 +23,7 @@ import type {
   ExperienceDimensionsFile,
 } from '../../src/domain/experience/schema'
 import { parseMotifClaims } from '../contracts/motifs/claims'
+import { motifNodes } from '../contracts/motifs/nodes'
 import type { MotifClaim, MotifClaimLabel } from '../contracts/motifs/claims'
 import {
   loadDimensions,
@@ -81,6 +84,44 @@ function verifyDimensionDocument(
 function addDimensionMotifs(dimension: ExperienceDimensionDef, motifs: Set<string>) {
   for (const node of dimension.motif_summary?.video_nodes ?? []) motifs.add(String(node))
   for (const node of dimension.motif_summary?.audio_nodes ?? []) motifs.add(String(node))
+}
+
+function sortedNodes(nodes: string[]) {
+  return [...new Set(nodes)].sort().join(', ')
+}
+
+function verifyMotifSummaries(root: string, errors: string[]) {
+  const mapping =
+    loadRepoJson<DimensionToSignalMappingFile>(
+      root,
+      'src/content/experience/dimension-to-signal-mapping.json',
+    ).mapping ?? {}
+  for (const dimension of loadDimensions(root)) {
+    for (const kind of ['video', 'audio'] as const) {
+      const summary = dimension.motif_summary?.[`${kind}_nodes`] ?? []
+      const mapped = motifNodes(mapping[dimension.id], kind).split(', ').filter(Boolean)
+      if (sortedNodes(summary) !== sortedNodes(mapped)) {
+        errors.push(
+          `Dimension "${dimension.id}" ${kind} motif_summary differs from dimension-to-signal-mapping.json`,
+        )
+      }
+    }
+  }
+}
+
+/** Generation never removes a page, so one whose source entry is gone would stay published. */
+function verifyNoOrphanPages(root: string, errors: string[]) {
+  const sources = {
+    dimensions: ['index', ...loadDimensions(root).map((dimension) => dimension.id)],
+    conditions: loadProfiles(root).map((profile) => profile.id),
+  }
+  for (const [kind, ids] of Object.entries(sources)) {
+    const known = new Set(ids.map((id) => `${id}.md`))
+    for (const file of fs.readdirSync(path.join(root, 'docs/references', kind))) {
+      if (file.endsWith('.md') && !known.has(file))
+        errors.push(`Evidence page has no source entry: docs/references/${kind}/${file}`)
+    }
+  }
 }
 
 function verifyMappingDocuments(root: string, errors: string[]) {
@@ -207,6 +248,8 @@ function main() {
   verifyMotifClaims(root, errors)
   verifyProfilePages(root, errors)
   verifyMotifPages(root, motifs, errors)
+  verifyMotifSummaries(root, errors)
+  verifyNoOrphanPages(root, errors)
   verifyGeneratedPages(root, errors)
   verifyMappingSummary(root, errors)
 

@@ -89,7 +89,7 @@ function createTrackerState(settings: TrackerSettings): TrackerState | null {
     last: { ...EMPTY_METRICS },
     smoothed: { ...EMPTY_METRICS },
     output: { ...EMPTY_METRICS },
-    seedTemporalSample: false,
+    seedTemporalSample: true,
   }
 }
 

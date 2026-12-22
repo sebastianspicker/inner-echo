@@ -19,7 +19,7 @@
     {
       "id": "panic",
       "label": "Panic-related alarm",
-      "description": "A shallow, slow visual wave with a steady optional sound bed.",
+      "description": "Slow visual waves that rise and release, with an optional sound bed that dulls and reopens.",
       "tags": ["panic_peaks", "hyperarousal"]
     },
     {
@@ -31,25 +31,25 @@
     {
       "id": "trauma_ptsd",
       "label": "PTSD-related experiences",
-      "description": "Fine static texture and restrained detail, without automatic intrusion bursts.",
+      "description": "Fine static texture, crisp detail and sparse abstract intrusions.",
       "tags": ["hyperarousal", "hypervigilance", "intrusion"]
     },
     {
       "id": "ocd",
       "label": "OCD-related intrusive thoughts and repetition",
-      "description": "Subtle image persistence and a quiet echo, both adjustable.",
+      "description": "Subtle, adjustable image persistence and a quiet echo.",
       "tags": ["intrusion", "compulsive_loop"]
     },
     {
       "id": "dpdr",
       "label": "Depersonalization / derealization experiences",
-      "description": "A light veil and filtered sound, without delayed or distorted self-images.",
+      "description": "A light veil with a soft ripple and a slight lag, and filtered, echoing sound.",
       "tags": ["derealization", "depersonalization"]
     },
     {
       "id": "adhd",
       "label": "ADHD-related attention experiences",
-      "description": "Gently shifting areas of detail with a steady optional sound bed.",
+      "description": "Gently shifting areas of detail with an optional sound bed whose focus wanders.",
       "tags": ["attention_fragmentation"]
     }
   ],

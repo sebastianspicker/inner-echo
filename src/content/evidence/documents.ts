@@ -1,27 +1,20 @@
-import { logger } from '../../platform/logger'
-
 export type EvidenceDocPath = `docs/${string}.md`
 
 // Bundle the maintained evidence documents for same-origin, offline navigation.
-const EVIDENCE_DOC_MODULES = import.meta.glob<string>('../../../docs/references/**/*.md', {
-  query: '?raw',
-  import: 'default',
-})
+const EVIDENCE_DOC_MODULES = import.meta.glob<string>(
+  ['../../../docs/references/**/*.md', '../../../docs/SAFETY.md'],
+  { query: '?raw', import: 'default' },
+)
 
 function toKey(docPath: EvidenceDocPath): string {
   return `../../../${docPath}`
 }
 
+/** Resolves to null for a document that is not bundled and rejects when its download fails. */
 export async function loadEvidenceDoc(docPath: EvidenceDocPath): Promise<string | null> {
   const key = toKey(docPath)
   const loader = (EVIDENCE_DOC_MODULES as Record<string, (() => Promise<string>) | undefined>)[key]
-  if (!loader) return null
-  try {
-    return await loader()
-  } catch (err) {
-    logger.warn('loadEvidenceDoc failed', docPath, err)
-    return null
-  }
+  return loader ? loader() : null
 }
 
 export function listEvidenceDocPaths(): EvidenceDocPath[] {

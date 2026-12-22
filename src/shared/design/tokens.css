@@ -1,5 +1,5 @@
 /*
- * Inner Echo design tokens: "Dark Instrument" (see DESIGN_BRIEF.md).
+ * Inner Echo design tokens: "Dark Instrument".
  * Shared by the live app (src/index.css) and the device-free demo (src/demo/demo.css).
  * One theme only: a graphite ground, off-white ink, the brand mint as the single accent, and
  * vermilion reserved for Stop Everything and errors.
@@ -70,6 +70,8 @@
   --rule: #24292b;
   --rule-strong: #3a4144;
   --rule-control: #687174;
+  /* The marker line of an option that is not selected. */
+  --unmarked: transparent;
   --accent: #8cc7ba;
   --accent-hover: #a9d8cd;
   --accent-ink: #0b1a17;
@@ -99,4 +101,11 @@
   --d-expose: 520ms;
 
   --target: 44px;
+}
+
+/* Forced colours draw even a transparent border; a system colour keeps the marker invisible. */
+@media (forced-colors: active) {
+  :root {
+    --unmarked: Canvas;
+  }
 }

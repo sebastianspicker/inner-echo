@@ -129,7 +129,7 @@ Rationale: strong empirical and methodological base for intrusive memories/image
  DOI: 10.1037/0096-3445.133.1.3 | PMID: 14979748 | PubMed: https://pubmed.ncbi.nlm.nih.gov/14979748/
 - Kleim, B., Graham, B., Bryant, R. A., & Ehlers, A. (2013). Capturing intrusive re-experiencing in trauma survivors’ daily lives using ecological momentary assessment. *Journal of Abnormal Psychology, 122*(4), 998-1009. https://doi.org/10.1037/a0034957
  DOI: 10.1037/a0034957 | PMID: 24364602 | PubMed: https://pubmed.ncbi.nlm.nih.gov/24364602/ | PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC3906879/
-- Kuijpers, K. F., et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A convergent validity study. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
+- Singh et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A translational data synthesis study exploring convergent validity. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
  DOI: 10.1002/mpr.1936 | PMID: 35976618 | PubMed: https://pubmed.ncbi.nlm.nih.gov/35976618/ | PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC9976599/
 - Creamer, M., Bell, R., & Failla, S. (2003). Psychometric properties of the Impact of Event Scale-Revised. *Behaviour Research and Therapy, 41*(12), 1489-1496. https://doi.org/10.1016/j.brat.2003.07.010
  DOI: 10.1016/j.brat.2003.07.010 | PMID: 14705607 | PubMed: https://pubmed.ncbi.nlm.nih.gov/14705607/
@@ -213,7 +213,7 @@ Rationale: large literature base including reviews, psychometrics, and meta-anal
  DOI: 10.1016/j.jad.2020.07.131
 - Zhou, H.-X., Zheng, Q., Zhang, H., & Zang, Y.-F. (2020). Rumination and the default mode network: Meta-analysis of brain imaging studies and implications for depression. *NeuroImage, 206*, 116287. https://doi.org/10.1016/j.neuroimage.2019.116287
  DOI: 10.1016/j.neuroimage.2019.116287
-- Ehring, T., et al. (2024). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology.* https://doi.org/10.1038/s44159-024-00399-6
+- Moulds & McEvoy (2025). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology, 4*(2), 127-141. https://doi.org/10.1038/s44159-024-00399-6
  DOI: 10.1038/s44159-024-00399-6
 
 ```
@@ -289,13 +289,13 @@ Rationale: strong conceptual and emerging empirical support for reward/positive-
 ## Bibliography (APA + DOI/PMID + stable links)
 - Litz, B. T. (1992). Emotional numbing in combat-related post-traumatic stress disorder: A critical review and reformulation. *Clinical Psychology Review, 12*(4), 417-432. https://doi.org/10.1016/0272-7358(92)90125-R
  DOI: 10.1016/0272-7358(92)90125-R
-- Nawijn, L., et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect reward functioning? *Biological Psychiatry: Cognitive Neuroscience and Neuroimaging.* https://doi.org/10.1177/2470547021996006
+- Seidemann et al. (2021). The reward system and post-traumatic stress disorder: Does trauma affect the way we interact with positive stimuli? *Chronic Stress, 5*, 2470547021996006. https://doi.org/10.1177/2470547021996006
  DOI: 10.1177/2470547021996006
-- Nawijn, L., & others. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry.* https://doi.org/10.3389/fpsyt.2021.559401
+- Lokshina et al. (2021). Reward processing and circuit dysregulation in posttraumatic stress disorder. *Frontiers in Psychiatry, 12*, 559401. https://doi.org/10.3389/fpsyt.2021.559401
  DOI: 10.3389/fpsyt.2021.559401
-- Stevens, J. S., et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD: Associations with emotional numbing. *PLOS ONE, 9*(7), e103653. https://doi.org/10.1371/journal.pone.0103653
+- Felmingham et al. (2014). Reduced amygdala and ventral striatal activity to happy faces in PTSD is associated with emotional numbing. *PLOS ONE, 9*(9), e103653. https://doi.org/10.1371/journal.pone.0103653
  DOI: 10.1371/journal.pone.0103653 | PubMed: https://pubmed.ncbi.nlm.nih.gov/ (see journal page for PMID)
-- Abdallah, C. G., et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder. *Translational Psychiatry.* https://doi.org/10.1038/s41398-023-02388-4
+- Jia et al. (2023). Neural valuation of rewards and punishments in posttraumatic stress disorder: A computational approach. *Translational Psychiatry, 13*(1), 101. https://doi.org/10.1038/s41398-023-02388-4
  DOI: 10.1038/s41398-023-02388-4
 - Jacob, S. N., Dodge, C. P., & Vasterling, J. J. (2019). Posttraumatic stress disorder and neurocognition: A bidirectional relationship? *Clinical Psychology Review, 72*, 101747. https://doi.org/10.1016/j.cpr.2019.101747
  DOI: 10.1016/j.cpr.2019.101747 | PMID: 31234094 | PubMed: https://pubmed.ncbi.nlm.nih.gov/31234094/
@@ -376,15 +376,15 @@ Rationale: strong evidence that subjective “fog” occurs transdiagnostically 
  DOI: 10.1192/j.eurpsy.2025.1226
 - Jacob, S. N., Dodge, C. P., & Vasterling, J. J. (2019). Posttraumatic stress disorder and neurocognition: A bidirectional relationship? *Clinical Psychology Review, 72*, 101747. https://doi.org/10.1016/j.cpr.2019.101747
  DOI: 10.1016/j.cpr.2019.101747 | PMID: 31234094 | PubMed: https://pubmed.ncbi.nlm.nih.gov/31234094/
-- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*, 106. https://doi.org/10.1007/s11920-018-0964-1
+- Vasterling, J. J., & Arditte Hall, K. A. (2018). Neurocognitive and information processing biases in posttraumatic stress disorder. *Current Psychiatry Reports, 20*(11), 99. https://doi.org/10.1007/s11920-018-0964-1
  DOI: 10.1007/s11920-018-0964-1 | PMID: 30221310 | PubMed: https://pubmed.ncbi.nlm.nih.gov/30221310/
 - Dossi, G., Delvecchio, G., Prunas, C., Soares, J. C., & Brambilla, P. (2020). Neural bases of cognitive impairments in post-traumatic stress disorders: A mini-review of fMRI findings. *Frontiers in Psychiatry, 11*, 176. https://doi.org/10.3389/fpsyt.2020.00176
  DOI: 10.3389/fpsyt.2020.00176
-- (Meta-analysis) Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology.* https://doi.org/10.1080/20008066.2025.2469978
+- Aspelund et al. (2025). Assessing neurocognitive outcomes in PTSD: A multilevel meta-analytical approach. *European Journal of Psychotraumatology, 16*(1), 2469978. https://doi.org/10.1080/20008066.2025.2469978
  DOI: 10.1080/20008066.2025.2469978
 - Topiwala, A., et al. (2021). Subjective cognitive complaints in questionnaire: Relationship with brain structure, cognitive performance and depressive symptoms. *The American Journal of Geriatric Psychiatry, 29*(3), 217-226. https://doi.org/10.1016/j.jagp.2020.07.002
  DOI: 10.1016/j.jagp.2020.07.002
-- Chung, C., et al. (2024). Cognitive Failures Questionnaire 2.0: Validation and improved measurement invariance. *Personality and Individual Differences, 224*, 112472. https://doi.org/10.1016/j.paid.2023.112472
+- Goodhew & Edwards (2024). The Cognitive Failures Questionnaire 2.0. *Personality and Individual Differences, 218*, 112472. https://doi.org/10.1016/j.paid.2023.112472
  DOI: 10.1016/j.paid.2023.112472
 
 ```
@@ -457,14 +457,12 @@ Rationale: substantial perception literature with reviews/meta-analyses; directi
 ## Bibliography (APA + DOI/PMID + stable links)
 - Lake, J. I., LaBar, K. S., & Meck, W. H. (2016). Emotional modulation of interval timing and time perception. *Neuroscience & Biobehavioral Reviews, 64*, 403-420. https://doi.org/10.1016/j.neubiorev.2016.03.003
  DOI: 10.1016/j.neubiorev.2016.03.003
-- Cui, S., et al. (2023). The effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review.* https://doi.org/10.3758/s13423-022-02148-3
+- Cui, S., et al. (2023). The role of valence, arousal, stimulus type, and temporal paradigm in the effect of emotion on time perception: A meta-analysis. *Psychonomic Bulletin & Review, 30*(1), 1-21. https://doi.org/10.3758/s13423-022-02148-3
  DOI: 10.3758/s13423-022-02148-3
 - Sarigiannidis, I., Grillon, C., Ernst, M., Roiser, J. P., & Robinson, O. J. (2020). Anxiety makes time pass quicker while fear has no effect. *Cognition, 197*, 104116. https://doi.org/10.1016/j.cognition.2019.104116
  DOI: 10.1016/j.cognition.2019.104116
 - Bar-Haim, Y., Kerem, A., Lamy, D., & Zakay, D. (2010). When time slows down: The influence of threat on time perception in anxiety. *Cognition & Emotion, 24*(2), 255-263. https://doi.org/10.1080/02699930903387603
  DOI: 10.1080/02699930903387603
-- Antal, A., et al. (2025). Physiological stress and time perception: A systematic review. Psychoneuroendocrinology. https://doi.org/10.1016/j.psyneuen.2025.106664
- DOI: 10.1016/j.psyneuen.2025.106664
 - Stetson, C., Fiesta, M. P., & Eagleman, D. M. (2007). Does time really slow down during a frightening event? *PLOS ONE, 2*(12), e1295. https://doi.org/10.1371/journal.pone.0001295
  DOI: 10.1371/journal.pone.0001295
 
@@ -506,7 +504,8 @@ A conservative metaphor is distance + reduced affective salience:
 - Slight temporal echo can suggest lingering/distance, but must be clamped.
 
 ## Mapping hypothesis (video + audio motifs + safety)
-(Aligning with repo mapping hints: mild temporal smear + low chroma aberration + haze; flutter + lowpass.)
+(Original mapping proposal: mild temporal smear + low chroma aberration + haze; flutter + lowpass.)
+The current mapping is in [MAPPING_SUMMARY.md](../MAPPING_SUMMARY.md).
 ### Video motifs (metaphor hypotheses)
 - Haze (low): suggests a “veil/behind glass” quality without disorientation.
 - Chroma aberration (very low): tiny color-channel separation can imply perceptual distance/unfamiliarity; keep minimal to avoid “glitch aesthetic.”
@@ -542,9 +541,9 @@ Rationale: solid phenomenology/scales and growing systematic-review literature; 
  DOI: 10.1016/S0165-1781(00)00100-1
 - Horn, M., Fovet, T., Vaiva, G., Thomas, P., Amad, A., & D’Hondt, F. (2020). Emotional response in depersonalization: A systematic review of electrodermal activity studies. *Journal of Affective Disorders.* https://doi.org/10.1016/j.jad.2020.07.064
  DOI: 10.1016/j.jad.2020.07.064 | PMID: 32739705 | PubMed: https://pubmed.ncbi.nlm.nih.gov/32739705/
-- Dalenberg, C. J., et al. (2023). The prevalence of depersonalisation and derealisation: A systematic review. *Journal of Trauma & Dissociation.* https://doi.org/10.1080/15299732.2022.2079796
+- Yang et al. (2022). The prevalence of depersonalization-derealization disorder: A systematic review. *Journal of Trauma & Dissociation, 24*(1), 8-41. https://doi.org/10.1080/15299732.2022.2079796
  DOI: 10.1080/15299732.2022.2079796 | PMID: 35699456 | PubMed: https://pubmed.ncbi.nlm.nih.gov/35699456/
-- BMC Psychiatry (2024). Unraveling the brain dynamics of depersonalization-derealization disorder. *BMC Psychiatry.* https://doi.org/10.1186/s12888-024-06096-1
+- Zheng et al. (2024). Unraveling the brain dynamics of depersonalization-derealization disorder: A dynamic functional network connectivity analysis. *BMC Psychiatry, 24*(1), 685. https://doi.org/10.1186/s12888-024-06096-1
  DOI: 10.1186/s12888-024-06096-1
 - Medford, N., & Sierra, M. (2000s). Understanding and treating depersonalisation disorder. *Advances in Psychiatric Treatment.* (Use Cambridge Core publisher page for stable link; DOI varies by version.) https://www.cambridge.org/core/journals/advances-in-psychiatric-treatment/article/understanding-and-treating-depersonalisation-disorder/6216AE06994D1094873145C016CC1F57
 
@@ -622,9 +621,9 @@ Rationale: strong phenomenology/scales and systematic reviews; mechanistic speci
  DOI: 10.1016/j.neubiorev.2024.105783
 - Horn, M., et al. (2020). Emotional response in depersonalization: A systematic review of electrodermal activity studies. *Journal of Affective Disorders.* https://doi.org/10.1016/j.jad.2020.07.064
  DOI: 10.1016/j.jad.2020.07.064 | PMID: 32739705 | PubMed: https://pubmed.ncbi.nlm.nih.gov/32739705/
-- Dalenberg, C. J., et al. (2023). The prevalence of depersonalisation and derealisation: A systematic review. *Journal of Trauma & Dissociation.* https://doi.org/10.1080/15299732.2022.2079796
+- Yang et al. (2022). The prevalence of depersonalization-derealization disorder: A systematic review. *Journal of Trauma & Dissociation, 24*(1), 8-41. https://doi.org/10.1080/15299732.2022.2079796
  DOI: 10.1080/15299732.2022.2079796 | PMID: 35699456 | PubMed: https://pubmed.ncbi.nlm.nih.gov/35699456/
-- BMC Psychiatry (2024). Unraveling the brain dynamics of depersonalization-derealization disorder. *BMC Psychiatry.* https://doi.org/10.1186/s12888-024-06096-1
+- Zheng et al. (2024). Unraveling the brain dynamics of depersonalization-derealization disorder: A dynamic functional network connectivity analysis. *BMC Psychiatry, 24*(1), 685. https://doi.org/10.1186/s12888-024-06096-1
  DOI: 10.1186/s12888-024-06096-1
 - Medford, N., & Sierra, M. (2000s). Understanding and treating depersonalisation disorder. *Advances in Psychiatric Treatment.* https://www.cambridge.org/core/journals/advances-in-psychiatric-treatment/article/understanding-and-treating-depersonalisation-disorder/6216AE06994D1094873145C016CC1F57
 
@@ -699,9 +698,9 @@ Rationale: meta-analytic and empirical support for transdiagnostic sensory proce
 ## Bibliography (APA + DOI/PMID + stable links)
 - van den Boogert, F., Klein, K., Spaan, P., Sizoo, B., Bouman, Y. H. A., Hoogendijk, W. J. G., & Roza, S. J. (2022). Sensory processing difficulties in psychiatric disorders: A meta-analysis. *Journal of Psychiatric Research, 151*, 173-180. https://doi.org/10.1016/j.jpsychires.2022.04.020
  DOI: 10.1016/j.jpsychires.2022.04.020
-- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adults with ADHD: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 106*, 47-56. https://doi.org/10.1016/j.biopsycho.2015.03.002
+- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adult with attention-deficit/hyperactivity disorder: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 107*, 16-23. https://doi.org/10.1016/j.biopsycho.2015.03.002
  DOI: 10.1016/j.biopsycho.2015.03.002
-- Kotz, S., et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties. *Psychology & Neuroscience / (Taylor & Francis).* https://doi.org/10.1080/23279095.2023.2235453
+- Brinkmann et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties and a confirmatory factor analysis. *Applied Neuropsychology: Adult, 32*(4), 1064-1073. https://doi.org/10.1080/23279095.2023.2235453
  DOI: 10.1080/23279095.2023.2235453
 - Hetrick, W. P., Erickson, M. A., & Smith, D. A. (2012). The Sensory Gating Inventory: A self-report measure of sensory filtering experiences. (Original scale paper; use publisher/PubMed for definitive metadata.)
 - (OCD-related sensory over-responsivity) Sensory over-responsivity and obsessive-compulsive disorder: Measuring and conceptual links. *Journal of Psychiatric Research.* https://www.sciencedirect.com/science/article/pii/S0022395622001194
@@ -747,7 +746,8 @@ Metaphor targets:
 A cautious AV metaphor is gentle focus jitter + micro-interruptions (not camera shake).
 
 ## Mapping hypothesis (video + audio motifs + safety)
-(Aligning with repo mapping hints: focus_jitter + grain; tremolo.)
+(Original mapping proposal: focus_jitter + grain; tremolo.)
+The current mapping is in [MAPPING_SUMMARY.md](../MAPPING_SUMMARY.md).
 ### Video motifs (metaphor hypotheses)
 - Focus jitter (low..medium, high smoothing): represents unstable focusing without nausea-inducing motion.
 - Low grain: slight textural noise can imply competing micro-signals.
@@ -782,7 +782,7 @@ Rationale: strong theory + meta-analytic evidence for attentional control defici
  DOI: 10.1016/j.janxdis.2011.03.013
 - Fan, J., McCandliss, B. D., Sommer, T., Raz, A., & Posner, M. I. (2002). Testing the efficiency and independence of attentional networks. *Journal of Cognitive Neuroscience, 14*(3), 340-347. https://direct.mit.edu/jocn/article/14/3/340/3628/Testing-the-Efficiency-and-Independence-of
  Stable link: MIT Press publisher page.
-- Zhao, X., et al. (2020). Impact of chronic stress on attention control: Evidence from attention network task and ERPs. *Neuroscience Bulletin.* https://doi.org/10.1007/s12264-020-00549-9
+- Liu et al. (2020). Impact of chronic stress on attention control: Evidence from behavioral and event-related potential analyses. *Neuroscience Bulletin, 36*(11), 1395-1410. https://doi.org/10.1007/s12264-020-00549-9
  DOI: 10.1007/s12264-020-00549-9
 
 ```
@@ -825,7 +825,8 @@ Design-relevant structure:
 A cautious metaphor is low-feedback recursion (looping) with strong user control and easy stop.
 
 ## Mapping hypothesis (video + audio motifs + safety)
-(Aligning with repo mapping hints: feedback_loop + grid_hint; short delay + lowpass.)
+(Original mapping proposal: feedback_loop + grid_hint; short delay + lowpass.)
+The current mapping is in [MAPPING_SUMMARY.md](../MAPPING_SUMMARY.md).
 ### Video motifs (metaphor hypotheses)
 - Feedback loop (low feedback, high decay): visual recursion of a prior frame suggests repetition without escalation.
 - Grid hint (very low): hints at “checking/ordering” structure. Keep it subtle to avoid stereotype.
@@ -864,13 +865,7 @@ Rationale: strong guideline and mechanistic literature; core phenomenology of re
  DOI: 10.1098/rstb.2013.0475
 - Gillan, C. M., et al. (2011). Disruption in the balance between goal-directed behavior and habit learning in obsessive-compulsive disorder. *American Journal of Psychiatry.* https://doi.org/10.1176/appi.ajp.2011.10071062
  DOI: 10.1176/appi.ajp.2011.10071062
-- Vaghi, M. M., et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. eLife. https://doi.org/10.7554/eLife.87346
+- Banca et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. *eLife, 12*, RP87346. https://doi.org/10.7554/eLife.87346
  DOI: 10.7554/eLife.87346
 
 ```
-
-Source-verification note: Core peer-reviewed sources supporting the most
-constraint-heavy design inferences were checked through publisher and PubMed
-pages for intrusion, rumination, emotional numbing, cognitive fog, time
-dilation, dissociation dimensions, sensory overload, attention fragmentation,
-and compulsive loop.

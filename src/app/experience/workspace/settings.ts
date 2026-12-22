@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type {
   ComposerMode,
   SelectedDimension,
   SelectedPreset,
 } from '../../../domain/experience/composition/types'
+import { hasBundledProfile } from '../../../content/experience/loader'
 import type { PresetPayload } from '../presets/format'
 
 const DEFAULT_INTENSITY = 0.5
@@ -28,8 +29,10 @@ export interface ExperienceSettings {
   interactionAmount: number
 }
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
 function initialReducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  return window.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false
 }
 
 function createInitialSettings(): ExperienceSettings {
@@ -103,9 +106,16 @@ function useField<K extends keyof ExperienceSettings>(
   )
 }
 
+/** Entering "Combine collections" with nothing chosen starts from the curated collection. */
+function seedPresetStack(previous: SelectedPreset[], conditionId: string): SelectedPreset[] {
+  if (previous.length > 0) return previous
+  return conditionId !== 'none' && hasBundledProfile(conditionId)
+    ? [{ profileId: conditionId, weight: 1 }]
+    : []
+}
+
 export interface ExperienceSettingsModel {
   settings: ExperienceSettings
-  updateSettings: UpdateSettings
   setComposerMode: (mode: ComposerMode) => void
   setConditionId: (id: string) => void
   setPresets: (presets: SelectedPreset[]) => void
@@ -119,18 +129,50 @@ export interface ExperienceSettingsModel {
   setInteractionAmount: (value: number) => void
   /** Applies a loaded/shared payload in one call (a saved setup or a `#preset=` link). */
   apply: (payload: PresetPayload) => void
-  /**
-   * The intensity an `apply()` call just set, pinned so the curated-profile load it
-   * triggers (mode 'preset') keeps it instead of the profile's own default. `null` once
-   * consumed, or when the current condition came from a direct user pick.
-   */
-  pinnedIntensity: number | null
-  consumePinnedIntensity: () => void
+  /** Adopts a loaded profile's default intensity, once, if the user has just picked it. */
+  applyProfileIntensity: (intensityDefault: number | undefined) => void
+}
+
+/** Follows the system preference until the user, a link or a saved setup has set the value. */
+function useSystemReducedMotion(updateSettings: UpdateSettings) {
+  const isChosen = useRef(false)
+  useEffect(() => {
+    const query = window.matchMedia?.(REDUCED_MOTION_QUERY)
+    const follow = (event: { matches: boolean }) => {
+      if (!isChosen.current) updateSettings({ reducedMotion: event.matches })
+    }
+    query?.addEventListener?.('change', follow)
+    return () => query?.removeEventListener?.('change', follow)
+  }, [updateSettings])
+  return isChosen
+}
+
+/**
+ * Only a collection the user has just picked brings its own intensity; links and modes do not, and
+ * a value the user sets while the collection still loads wins.
+ */
+function useProfileIntensity(updateSettings: UpdateSettings) {
+  const awaitsProfileIntensity = useRef(false)
+  const applyProfileIntensity = useCallback(
+    (intensityDefault: number | undefined) => {
+      if (awaitsProfileIntensity.current && intensityDefault !== undefined)
+        updateSettings({ intensity: intensityDefault })
+      awaitsProfileIntensity.current = false
+    },
+    [updateSettings],
+  )
+  const setIntensity = useCallback(
+    (value: number) => {
+      awaitsProfileIntensity.current = false
+      updateSettings({ intensity: value })
+    },
+    [updateSettings],
+  )
+  return { awaitsProfileIntensity, applyProfileIntensity, setIntensity }
 }
 
 export function useExperienceSettings(): ExperienceSettingsModel {
   const [settings, setSettings] = useState<ExperienceSettings>(createInitialSettings)
-  const [pinnedIntensity, setPinnedIntensity] = useState<number | null>(null)
   const updateSettings = useCallback<UpdateSettings>(
     (update) =>
       setSettings((prev) => ({
@@ -139,42 +181,58 @@ export function useExperienceSettings(): ExperienceSettingsModel {
       })),
     [],
   )
-  const consumePinnedIntensity = useCallback(() => setPinnedIntensity(null), [])
-  const apply = useCallback((payload: PresetPayload) => {
-    setSettings((prev) => settingsFromPayload(payload, prev))
-    setPinnedIntensity(payload.mode === 'preset' ? payload.intensity : null)
-  }, [])
+  const reducedMotionIsChosen = useSystemReducedMotion(updateSettings)
+  const reducedMotion = useRef(settings.reducedMotion)
+  reducedMotion.current = settings.reducedMotion
+  const { awaitsProfileIntensity, applyProfileIntensity, setIntensity } =
+    useProfileIntensity(updateSettings)
+  const apply = useCallback(
+    (payload: PresetPayload) => {
+      if (payload.reducedMotion || reducedMotion.current) reducedMotionIsChosen.current = true
+      awaitsProfileIntensity.current = false
+      setSettings((prev) => settingsFromPayload(payload, prev))
+    },
+    [awaitsProfileIntensity, reducedMotionIsChosen],
+  )
+  const setReducedMotion = useCallback(
+    (value: boolean) => {
+      reducedMotionIsChosen.current = true
+      updateSettings({ reducedMotion: value })
+    },
+    [reducedMotionIsChosen, updateSettings],
+  )
   const setConditionId = useCallback(
     (id: string) => {
-      setPinnedIntensity(null)
+      awaitsProfileIntensity.current = true
       updateSettings({ conditionId: id })
     },
-    [updateSettings],
+    [awaitsProfileIntensity, updateSettings],
   )
   const setComposerMode = useCallback(
-    (mode: ComposerMode) => {
-      setPinnedIntensity(null)
-      updateSettings({ composerMode: mode })
-    },
+    (mode: ComposerMode) =>
+      updateSettings((previous) => ({
+        composerMode: mode,
+        ...(mode === 'multimorbid'
+          ? { presets: seedPresetStack(previous.presets, previous.conditionId) }
+          : {}),
+      })),
     [updateSettings],
   )
 
   return {
     settings,
-    updateSettings,
     setComposerMode,
     setConditionId,
     setPresets: useField(updateSettings, 'presets'),
     setDimensions: useField(updateSettings, 'dimensions'),
-    setIntensity: useField(updateSettings, 'intensity'),
+    setIntensity,
     setSafeMode: useField(updateSettings, 'safeMode'),
-    setReducedMotion: useField(updateSettings, 'reducedMotion'),
+    setReducedMotion,
     setStressMode: useField(updateSettings, 'stressMode'),
     setCouplingStrength: useField(updateSettings, 'couplingStrength'),
     setMaxFeedback: useField(updateSettings, 'maxFeedback'),
     setInteractionAmount: useField(updateSettings, 'interactionAmount'),
     apply,
-    pinnedIntensity,
-    consumePinnedIntensity,
+    applyProfileIntensity,
   }
 }

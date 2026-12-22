@@ -30,9 +30,9 @@ npm run release:alpha:checklist
 
 It runs this sequence:
 
-1. Remove local `dist/`, `reports/`, and TypeScript build-state output.
+1. Remove local `dist/` and `reports/` output.
 2. Install the checked-in lockfile with `npm ci --ignore-scripts`.
-3. Rebuild `esbuild` for the Vite build.
+3. Rebuild `esbuild` for `tsx`.
 4. Run the moderate-threshold dependency audit and `npm run check`.
 
 To rerun the application gate without reinstalling dependencies:

@@ -1,8 +1,8 @@
 import { getProfileEntryForBuiltIndex } from '../../src/domain/experience/videoStack'
 import { IMPLEMENTED_VIDEO_NODES } from '../../src/runtime/capabilities'
 import { resolveAnalyserTarget } from '../../src/runtime/coupling'
-import { buildAudioNodeLookup, getAudioRegistrySummaries } from './probes/audioNodeRegistry'
-import { buildVideoNodeLookup, getVideoRegistrySummaries } from './probes/videoNodeRegistry'
+import { buildAudioNodeLookup } from './probes/audioNodeRegistry'
+import { buildVideoNodeLookup } from './probes/videoNodeRegistry'
 import type {
   ContractIssue,
   ContractNodeDefinition,
@@ -13,6 +13,7 @@ import type {
   PolicyCheckResult,
   RangeCheckResult,
 } from './probes/types'
+import { checkDeclarations } from './checks/declarations'
 import { evaluateReferencedParams } from './checks/params'
 import { evaluatePolicyChecks } from './checks/policy'
 import { loadContractJsonReferences } from './jsonReferences'
@@ -237,7 +238,6 @@ function buildReport(input: {
     policyChecks,
     warnings,
     errors,
-    registry: { video: getVideoRegistrySummaries(), audio: getAudioRegistrySummaries() },
   }
 }
 
@@ -252,6 +252,7 @@ export function verifyContracts(rootDir: string) {
   const buckets: IssueBuckets = { issues, missingNodes, missingParams }
   verifyNodeReferences(loaded.references, lookups, buckets)
   verifyReactiveTargets(loaded.profiles, lookups, buckets)
+  issues.push(...checkDeclarations(loaded, lookups))
   const { unusedParams, rangeChecks, referencedParamCount } = evaluateReferencedParams(
     loaded.references,
     videoLookup,

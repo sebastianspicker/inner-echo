@@ -7,7 +7,7 @@ import type {
   ExperienceDimensionDef,
 } from '../../../domain/experience/composition/types'
 import type { CatalogEntry } from '../../../domain/experience/schema'
-import { logger } from '../../../platform/logger'
+import { errorName, logger } from '../../../platform/logger'
 import { useAsyncEffect } from './useAsyncEffect'
 
 export function selectProfileBadgeIds(
@@ -57,7 +57,7 @@ export function useProfileBadgeStrengths(
       setState({ requestKey, strengths })
     },
     [dimById, requestKey],
-    { onError: (error) => logger.error('Profile badge load failed', error) },
+    { onError: (error) => logger.error('Profile badge load failed', errorName(error)) },
   )
 
   return state.requestKey === requestKey ? state.strengths : {}

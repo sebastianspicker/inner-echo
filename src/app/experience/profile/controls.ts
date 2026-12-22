@@ -7,24 +7,13 @@
  */
 import type { Profile } from '../../../domain/experience/schema'
 import {
-  getDefaultControlValues as domainGetDefaultControlValues,
-  mergePersistedControlValues as domainMergePersistedControlValues,
+  resolveControlValues as domainResolveControlValues,
   resolveProfileControls as domainResolveProfileControls,
   type ResolvedControl,
 } from '../../../domain/experience/controls'
 import { IMPLEMENTED_VIDEO_NODES } from '../../../runtime/capabilities'
 
 export type { ResolvedControl }
-
-export function getDefaultControlValues(
-  profile: Profile,
-  options: { reducedMotion?: boolean } = {},
-): Record<string, number | boolean> {
-  return domainGetDefaultControlValues(profile, {
-    ...options,
-    supportedNodeIds: IMPLEMENTED_VIDEO_NODES,
-  })
-}
 
 export function resolveProfileControls(
   profile: Profile,
@@ -36,14 +25,14 @@ export function resolveProfileControls(
   })
 }
 
-export function mergePersistedControlValues(
+export function resolveControlValues(
   profile: Profile,
   reducedMotion: boolean,
-  previous: Record<string, number | boolean>,
+  userValues: Record<string, number | boolean>,
 ): Record<string, number | boolean> {
-  return domainMergePersistedControlValues(
+  return domainResolveControlValues(
     profile,
     { reducedMotion, supportedNodeIds: IMPLEMENTED_VIDEO_NODES },
-    previous,
+    userValues,
   )
 }

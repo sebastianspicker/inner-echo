@@ -82,6 +82,53 @@ function isAvailable(resolved) {
   )
 }
 
+// GitHub's heading slugs: punctuation dropped, spaces hyphenated, repeats numbered.
+function headingAnchors(text) {
+  const anchors = new Set()
+  const seen = new Map()
+  const prose = text.replace(/^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gmu, '')
+  for (const [, heading] of prose.matchAll(/^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$/gmu)) {
+    const slug = heading
+      .replace(/\[([^\]]*)\]\([^)]*\)/gu, '$1')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+      .replaceAll(' ', '-')
+    const count = seen.get(slug) ?? 0
+    seen.set(slug, count + 1)
+    anchors.add(count ? `${slug}-${count}` : slug)
+  }
+  return anchors
+}
+
+function linkTargets(text) {
+  const patterns = [
+    /!?\[[^\]]*\]\(([^)]+)\)/gu,
+    /\[!\[[^\]]*\]\([^)]*\)\]\(([^)]+)\)/gu,
+    /^\s*\[[^\]]+\]:\s*(\S+)/gmu,
+  ]
+  return patterns.flatMap((pattern) => Array.from(text.matchAll(pattern), (match) => match[1]))
+}
+
+// The app's evidence drawer opens only the bundled reference documents and the safety notes.
+function opensInApp(filePath, linkPath, resolved) {
+  const isBundled = (file) =>
+    file.startsWith(path.join(root, 'docs/references') + path.sep) ||
+    file === path.join(root, 'docs/SAFETY.md')
+  return !isBundled(filePath) || (linkPath.endsWith('.md') && isBundled(resolved))
+}
+
+function isWorkingLink(filePath, target) {
+  let decoded
+  try {
+    decoded = decodeURIComponent(target.split('#', 1)[0])
+  } catch {
+    // A malformed escape such as `100%.md` cannot name a file; report it instead of crashing.
+    return false
+  }
+  const resolved = path.resolve(path.dirname(filePath), decoded)
+  return isAvailable(resolved) && opensInApp(filePath, decoded, resolved)
+}
+
 const missing = []
 let checked = 0
 
@@ -92,26 +139,14 @@ const maintainedFiles = [
 
 for (const filePath of maintainedFiles) {
   const text = fs.readFileSync(filePath, 'utf8')
-  const targets = []
-  for (const match of text.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/gu)) targets.push(match[1])
-  for (const match of text.matchAll(/^\s*\[[^\]]+\]:\s*(\S+)/gmu)) targets.push(match[1])
+  const anchors = headingAnchors(text)
 
-  for (const rawTarget of targets) {
+  for (const rawTarget of linkTargets(text)) {
     const target = normalizeTarget(rawTarget)
-    if (!target || isExternal(target)) continue
-    const withoutFragment = target.split('#', 1)[0]
-    if (!withoutFragment) continue
+    const isAnchor = target.startsWith('#')
+    if (!target || (isExternal(target) && !isAnchor)) continue
     checked += 1
-    let decoded
-    try {
-      decoded = decodeURIComponent(withoutFragment)
-    } catch {
-      // A malformed escape such as `100%.md` cannot name a file; report it instead of crashing.
-      missing.push(`${path.relative(root, filePath)} -> ${target}`)
-      continue
-    }
-    const resolved = path.resolve(path.dirname(filePath), decoded)
-    if (!isAvailable(resolved)) {
+    if (isAnchor ? !anchors.has(target.slice(1)) : !isWorkingLink(filePath, target)) {
       missing.push(`${path.relative(root, filePath)} -> ${target}`)
     }
   }

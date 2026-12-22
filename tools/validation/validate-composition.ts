@@ -19,7 +19,7 @@ import type {
   ExperienceDimensionDef,
 } from '../../src/domain/experience/composition/types'
 import { loadRepoJson } from '../docs/repoJson'
-import { validateComposerCase, type ComposerSettings } from './support/composition'
+import { composerCases, validateComposerCase, type ComposerSettings } from './support/composition'
 
 type Failures = { count: number }
 
@@ -54,52 +54,37 @@ function getExperienceDimensions() {
 async function main(): Promise<void> {
   const f: Failures = { count: 0 }
 
-  const baseSettings: ComposerSettings = {
-    reducedMotion: true,
+  const baseSettings: Omit<ComposerSettings, 'reducedMotion'> = {
     audioEnabled: true,
     maxFeedback: 0.35,
     interactionAmount: 0.15,
   }
 
   const dependencies = { loadPresetProfile, getDimensionMappingEntry, getExperienceDimensions }
-  await validateComposerCase(
-    'preset:anxiety+panic',
-    [
-      { profileId: 'anxiety', weight: 0.7 },
-      { profileId: 'panic', weight: 0.5 },
-    ],
-    [],
-    baseSettings,
-    dependencies,
-    f,
+  const catalog = loadRepoJson<{ conditions: Array<{ id: string }> }>(
+    ROOT,
+    'src/content/experience/catalog.json',
   )
-
-  await validateComposerCase(
-    'symptom:hyperarousal+rumination_loop',
-    [],
-    [
-      { dimensionId: 'hyperarousal', weight: 0.8 },
-      { dimensionId: 'rumination_loop', weight: 0.6 },
-    ],
-    baseSettings,
-    dependencies,
-    f,
+  const cases = composerCases(
+    getExperienceDimensions().map((dimension) => dimension.id),
+    catalog.conditions.map((condition) => condition.id),
   )
-
-  await validateComposerCase(
-    'hybrid:adhd+preset + sensory_overload dimension',
-    [{ profileId: 'adhd', weight: 0.8 }],
-    [{ dimensionId: 'sensory_overload', weight: 0.5 }],
-    baseSettings,
-    dependencies,
-    f,
-  )
+  for (const { name, presets, dimensions, reducedMotion } of cases) {
+    await validateComposerCase(
+      name,
+      presets,
+      dimensions,
+      { ...baseSettings, reducedMotion },
+      dependencies,
+      f,
+    )
+  }
 
   if (f.count > 0) {
     console.error(`[composer-validate] FAIL (${f.count} issue(s))`)
     process.exit(1)
   }
-  console.log('[composer-validate] OK')
+  console.log(`[composer-validate] OK (${cases.length} cases)`)
 }
 
 void main()

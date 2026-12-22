@@ -90,6 +90,8 @@ export interface ContractReference {
     | 'mapping_video_motif_param'
     | 'mapping_audio_motif_node'
     | 'mapping_audio_motif_param'
+    | 'profile_disabled_node'
+    | 'mapping_disabled_node'
     | 'dimensions_video_node'
     | 'dimensions_audio_node'
 }
@@ -104,22 +106,7 @@ export interface LoadedContracts {
   profiles: LoadedProfileContract[]
   references: ContractReference[]
   parseErrors: ContractIssue[]
-}
-
-export interface RegistryNodeSummary {
-  kind: 'video' | 'audio'
-  node: string
-  params: Record<
-    string,
-    {
-      type: ContractParamType
-      defaultValue: unknown
-      min?: number
-      max?: number
-      enumValues?: readonly string[]
-      safeModeClampKey?: string
-    }
-  >
+  mappingClamps: Array<{ clamps: Record<string, unknown>; location: string; sourceFile: string }>
 }
 
 export interface ContractVerificationReport {
@@ -138,8 +125,4 @@ export interface ContractVerificationReport {
   policyChecks: PolicyCheckResult[]
   warnings: ContractIssue[]
   errors: ContractIssue[]
-  registry: {
-    video: RegistryNodeSummary[]
-    audio: RegistryNodeSummary[]
-  }
 }

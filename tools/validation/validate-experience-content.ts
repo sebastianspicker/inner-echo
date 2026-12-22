@@ -8,7 +8,8 @@
  * - video graph can be built (unknown nodes treated as failures here)
  * - reactive mappings resolve (video + audio targets), unknown targets are failures
  * - the device-free demo's profile rows use the catalog's labels and descriptions
- * - the dimension list and the dimension-to-signal mapping validate against their schemas
+ * - the dimension list and the dimension-to-signal mapping validate against their schemas and
+ *   name the same dimensions
  *
  * Run: npm run conditions:validate
  */
@@ -27,6 +28,7 @@ import {
 import { IMPLEMENTED_VIDEO_NODES } from '../../src/runtime/capabilities'
 import { buildVideoNodes } from '../../src/runtime/visual/graph'
 import { resolveAnalyserTarget } from '../../src/runtime/coupling'
+import { dimensionKeyMismatches } from './support/composition'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '../..')
@@ -154,6 +156,16 @@ function validateDemoProfiles(
   }
 }
 
+function validateDimensionKeys(failures: { count: number }) {
+  const mapping = loadJson(join(CONDITIONS_DIR, 'dimension-to-signal-mapping.json'))
+  const file = loadJson(join(CONDITIONS_DIR, 'experience-dimensions.json'))
+  const ids = (file.dimensions as Array<{ id: string }>).map((dimension) => dimension.id)
+  for (const mismatch of dimensionKeyMismatches(Object.keys(mapping.mapping), ids)) {
+    console.error(`[conditions-validate] ${mismatch}`)
+    failures.count++
+  }
+}
+
 // The app rejects either file as a whole when it fails its schema, and every dimension then
 // composes to nothing with only a development-only warning.
 function validateDimensionFiles(failures: { count: number }) {
@@ -190,6 +202,7 @@ function main() {
   validateProfileFiles(files, ids, failures)
   validateDemoProfiles(catalogParsed.data.conditions, failures)
   validateDimensionFiles(failures)
+  validateDimensionKeys(failures)
 
   if (failures.count > 0) {
     console.error(`[conditions-validate] FAIL (${failures.count} issue(s))`)

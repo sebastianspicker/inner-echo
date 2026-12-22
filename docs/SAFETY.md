@@ -106,7 +106,7 @@ For a profile, dimension, motif, mapping, or node change:
 2. Define schema ranges, conservative defaults, Safe Mode clamps, and Reduced Motion behavior.
 3. Check audio peak, motion, luminance, and temporal-feedback risk.
 4. Align profiles, mappings, graph builders, registries, and evidence pages.
-5. Add focused tests and run the authoring checks in [PROFILE_AUTHORING.md](PROFILE_AUTHORING.md).
+5. Add focused tests and run the authoring checks in `docs/PROFILE_AUTHORING.md`.
 6. Verify warnings, controls, fallbacks, and stop behavior.
 
 Don't copy a known invalid mapping for consistency. Fix the shared defect or report the unsupported

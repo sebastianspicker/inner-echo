@@ -65,8 +65,7 @@ function makeVoice(
   const gain = context.createGain()
   gain.gain.value = level
   osc.connect(gain)
-  // Side voices own a panner even at zero spread so `spread` can widen later; old Safari lacks
-  // StereoPannerNode, and the voice then stays centred.
+  // Old Safari lacks StereoPannerNode; the side voices then stay centred.
   const panner =
     side !== 0 && typeof context.createStereoPanner === 'function'
       ? context.createStereoPanner()
@@ -93,13 +92,14 @@ function disposeVoice({ osc, gain, panner }: Voice): void {
   panner?.disconnect()
 }
 
-/**
- * Create the profile synth. Output is a single GainNode.
- */
-export function createSynth(context: BaseAudioContext, params: SynthParams = {}): AudioModule {
-  let freq = clampFrequency(params.frequency ?? DEFAULT_FREQ)
+/** Create the profile synth. Output is a single GainNode; a changed profile builds a new synth. */
+export function createSynth(
+  context: BaseAudioContext,
+  params: SynthParams = {},
+): Pick<AudioModule, 'connect' | 'dispose'> {
+  const freq = clampFrequency(params.frequency ?? DEFAULT_FREQ)
   const waveform = params.waveform === 'sine' ? 'sine' : 'triangle'
-  let spread = clampSpread(params.spread ?? DEFAULT_SPREAD)
+  const spread = clampSpread(params.spread ?? DEFAULT_SPREAD)
   const detune = clampDetune(params.detune ?? DEFAULT_DETUNE)
 
   const outGain = context.createGain()
@@ -123,40 +123,9 @@ export function createSynth(context: BaseAudioContext, params: SynthParams = {})
   const swells = createSwellScheduler(context, outGain)
   swells.start(clampInterval(params.swell_interval ?? 0), freq)
 
-  const setPairParams = (p: Record<string, unknown>, now: number) => {
-    if (typeof p.detune === 'number') {
-      const d = clampDetune(p.detune)
-      o2.osc.detune.setValueAtTime(d, now)
-      o2b.osc.detune.setValueAtTime(-d, now)
-    }
-    if (typeof p.spread === 'number') {
-      spread = clampSpread(p.spread)
-      for (const { panner, side } of [o2, o2b])
-        panner?.pan.setValueAtTime(panFor(side, spread), now)
-    }
-  }
-
   return {
     connect(destination: AudioNode): void {
       outGain.connect(destination)
-    },
-    getInput(): AudioNode {
-      return outGain
-    },
-    setParams(p: Record<string, unknown>): void {
-      const now = context.currentTime
-      if (typeof p.frequency === 'number') {
-        freq = clampFrequency(p.frequency)
-        for (const v of [o1, o2, o2b, o3]) v.osc.frequency.setValueAtTime(freq, now)
-        swells.setBaseFrequency(freq, now)
-      }
-      setPairParams(p, now)
-      if (typeof p.brightness === 'number') {
-        o3.gain.gain.setValueAtTime(SAW_GAIN * clampBrightness(p.brightness), now)
-      }
-      if (typeof p.swell_interval === 'number') {
-        swells.start(clampInterval(p.swell_interval), freq)
-      }
     },
     dispose(): void {
       swells.dispose()

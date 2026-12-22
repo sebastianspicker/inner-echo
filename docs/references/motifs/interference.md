@@ -35,11 +35,11 @@ These sources come from evidence-corpus sections for the dimensions that current
 > These papers support the phenomena the dimensions describe. They do not claim that this specific
 > node is a biomarker or uniquely correct.
 
-- Kuijpers, K. F., et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A convergent validity study. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
+- Singh et al. (2022). Using a daily diary for monitoring intrusive memories of trauma: A translational data synthesis study exploring convergent validity. *International Journal of Methods in Psychiatric Research, 32*(1), e1936. https://doi.org/10.1002/mpr.1936
   DOI: https://doi.org/10.1002/mpr.1936 (`10.1002/mpr.1936`): from `docs/references/research/remaining-dimensions.md`
 - Holmes, E. A., & Bourne, C. (2008). Inducing and modulating intrusive emotional memories: A review of the trauma film paradigm. *Acta Psychologica, 127*(3), 553-566. https://doi.org/10.1016/j.actpsy.2007.11.002
   DOI: https://doi.org/10.1016/j.actpsy.2007.11.002 (`10.1016/j.actpsy.2007.11.002`): from `docs/references/research/remaining-dimensions.md`
-- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adults with ADHD: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 106*, 47-56. https://doi.org/10.1016/j.biopsycho.2015.03.002
+- Micoulaud-Franchi, J.-A., et al. (2015). Sensory gating in adult with attention-deficit/hyperactivity disorder: Event-evoked potential and perceptual experience reports comparisons with schizophrenia. *Biological Psychology, 107*, 16-23. https://doi.org/10.1016/j.biopsycho.2015.03.002
   DOI: https://doi.org/10.1016/j.biopsycho.2015.03.002 (`10.1016/j.biopsycho.2015.03.002`): from `docs/references/research/remaining-dimensions.md`
 - Creamer, M., Bell, R., & Failla, S. (2003). Psychometric properties of the Impact of Event Scale-Revised. *Behaviour Research and Therapy, 41*(12), 1489-1496. https://doi.org/10.1016/j.brat.2003.07.010
   DOI: https://doi.org/10.1016/j.brat.2003.07.010 (`10.1016/j.brat.2003.07.010`): from `docs/references/research/remaining-dimensions.md`
@@ -53,7 +53,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1037/a0018113 (`10.1037/a0018113`): from `docs/references/research/remaining-dimensions.md`
 - Kleim, B., Graham, B., Bryant, R. A., & Ehlers, A. (2013). Capturing intrusive re-experiencing in trauma survivors’ daily lives using ecological momentary assessment. *Journal of Abnormal Psychology, 122*(4), 998-1009. https://doi.org/10.1037/a0034957
   DOI: https://doi.org/10.1037/a0034957 (`10.1037/a0034957`): from `docs/references/research/remaining-dimensions.md`
-- Kotz, S., et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties. *Psychology & Neuroscience / (Taylor & Francis).* https://doi.org/10.1080/23279095.2023.2235453
+- Brinkmann et al. (2023). Validation of the Dutch Sensory Gating Inventory (D-SGI): Psychometric properties and a confirmatory factor analysis. *Applied Neuropsychology: Adult, 32*(4), 1064-1073. https://doi.org/10.1080/23279095.2023.2235453
   DOI: https://doi.org/10.1080/23279095.2023.2235453 (`10.1080/23279095.2023.2235453`): from `docs/references/research/remaining-dimensions.md`
 - Brewin, C. R. (2015). Re-experiencing traumatic events in PTSD: New avenues in research on intrusive memories and flashbacks. *European Journal of Psychotraumatology, 6*, 27180. https://doi.org/10.3402/ejpt.v6.27180
   DOI: https://doi.org/10.3402/ejpt.v6.27180 (`10.3402/ejpt.v6.27180`): from `docs/references/research/remaining-dimensions.md`

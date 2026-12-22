@@ -26,6 +26,14 @@ export const demoForbiddenCapabilities = Object.freeze([
   ['XHR', /\bXHR\b/, 'new XHR()'],
   ['WebSocket', /\bWebSocket\b/, 'new WebSocket("wss://example.invalid")'],
   ['EventSource', /\bEventSource\b/, 'new EventSource("/events")'],
+  ['navigator', /\bnavigator\b/, 'navigator.usb.requestDevice({})'],
+  ['Worker', /\bWorker\b/, 'new Worker("/worker.js")'],
+  ['SharedWorker', /\bSharedWorker\b/, 'new SharedWorker("/worker.js")'],
+  ['WebTransport', /\bWebTransport\b/, 'new WebTransport("https://example.invalid")'],
+  ['OfflineAudioContext', /\bOfflineAudioContext\b/, 'new OfflineAudioContext(1, 1, 48000)'],
+  ['speech synthesis', /\bspeechSynthesis\b/, 'speechSynthesis.speak(utterance)'],
+  ['cookie store', /\bcookieStore\b/, 'cookieStore.set("demo", "true")'],
+  ['autoplay', /\bautoplay\b/, 'video.autoplay = true'],
 ])
 
 export const demoForbiddenFrameworks = Object.freeze([
@@ -36,6 +44,11 @@ export function findForbiddenDemoCapabilities(source) {
   return demoForbiddenCapabilities
     .filter(([, pattern]) => pattern.test(source))
     .map(([capability]) => capability)
+}
+
+// The capability scan reads module chunks only, so the demo page may load nothing else.
+export function findPlainScripts(document) {
+  return [...document.querySelectorAll('script:not([type="module"])')]
 }
 
 export function findForbiddenDemoFrameworks(source) {

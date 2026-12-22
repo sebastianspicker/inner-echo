@@ -6,6 +6,7 @@ import {
   collectChunkClosure,
   findForbiddenCapabilitiesInChunkClosure,
   findForbiddenDemoFrameworks,
+  findPlainScripts,
 } from './demo-artifact-policy.mjs'
 import { getPagesBasePath, pagesContentSecurityPolicy } from './pages-config.mjs'
 import { headerContentSecurityPolicy } from '../shared/csp.mjs'
@@ -115,6 +116,9 @@ await Promise.all(
     }
     if (path === 'demo/index.html' && document.querySelector('video, audio')) {
       failures.push(`${path}: mock demo must not contain live media elements`)
+    }
+    if (path === 'demo/index.html' && findPlainScripts(document).length > 0) {
+      failures.push(`${path}: mock demo must load module scripts only`)
     }
   }),
 )

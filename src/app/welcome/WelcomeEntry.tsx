@@ -1,13 +1,8 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import type { EvidenceDocPath } from '../../content/evidence'
+import { EvidenceLayer } from '../experience/evidence/EvidenceLayer'
 import { WelcomeStep } from './WelcomeStep'
-
-const EvidenceDrawer = lazy(() =>
-  import('../experience/evidence/EvidenceDrawer').then((module) => ({
-    default: module.EvidenceDrawer,
-  })),
-)
 
 interface WelcomeEntryProps {
   onContinue: () => void
@@ -35,13 +30,12 @@ export function WelcomeEntry({ onContinue }: WelcomeEntryProps) {
     <>
       <WelcomeStep onContinue={onContinue} onOpenEvidence={openEvidence} />
       {evidenceOpen && (
-        <Suspense fallback={<EvidenceLoading />}>
-          <EvidenceDrawer
-            docPath={evidenceDocPath}
-            onNavigate={setEvidenceDocPath}
-            onClose={() => setEvidenceOpen(false)}
-          />
-        </Suspense>
+        <EvidenceLayer
+          loading={<EvidenceLoading />}
+          docPath={evidenceDocPath}
+          onNavigate={setEvidenceDocPath}
+          onClose={() => setEvidenceOpen(false)}
+        />
       )}
     </>
   )

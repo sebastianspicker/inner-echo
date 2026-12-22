@@ -44,7 +44,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1016/j.neuroimage.2019.116287 (`10.1016/j.neuroimage.2019.116287`): from `docs/references/research/remaining-dimensions.md`
 - Treynor, W., Gonzalez, R., & Nolen-Hoeksema, S. (2003). Rumination reconsidered: A psychometric analysis. *Cognitive Therapy and Research, 27*, 247-259. https://doi.org/10.1023/A:1023910315561
   DOI: https://doi.org/10.1023/A:1023910315561 (`10.1023/A:1023910315561`): from `docs/references/research/remaining-dimensions.md`
-- Ehring, T., et al. (2024). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology.* https://doi.org/10.1038/s44159-024-00399-6
+- Moulds & McEvoy (2025). Repetitive negative thinking as a transdiagnostic cognitive process. *Nature Reviews Psychology, 4*(2), 127-141. https://doi.org/10.1038/s44159-024-00399-6
   DOI: https://doi.org/10.1038/s44159-024-00399-6 (`10.1038/s44159-024-00399-6`): from `docs/references/research/remaining-dimensions.md`
 - Bandelow, B., et al. (2023). WFSBP guidelines for the pharmacological treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders (Part II: OCD/PTSD). *World Journal of Biological Psychiatry, 24*(2), 118-134. https://doi.org/10.1080/15622975.2022.2086296
   DOI: https://doi.org/10.1080/15622975.2022.2086296 (`10.1080/15622975.2022.2086296`): from `docs/references/research/remaining-dimensions.md`
@@ -54,7 +54,7 @@ These sources come from evidence-corpus sections for the dimensions that current
   DOI: https://doi.org/10.1111/j.1745-6924.2008.00088.x (`10.1111/j.1745-6924.2008.00088.x`): from `docs/references/research/remaining-dimensions.md`
 - Gillan, C. M., et al. (2011). Disruption in the balance between goal-directed behavior and habit learning in obsessive-compulsive disorder. *American Journal of Psychiatry.* https://doi.org/10.1176/appi.ajp.2011.10071062
   DOI: https://doi.org/10.1176/appi.ajp.2011.10071062 (`10.1176/appi.ajp.2011.10071062`): from `docs/references/research/remaining-dimensions.md`
-- Vaghi, M. M., et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. eLife. https://doi.org/10.7554/eLife.87346
+- Banca et al. (2024). Action sequence learning, habits, and automaticity in obsessive-compulsive disorder. *eLife, 12*, RP87346. https://doi.org/10.7554/eLife.87346
   DOI: https://doi.org/10.7554/eLife.87346 (`10.7554/eLife.87346`): from `docs/references/research/remaining-dimensions.md`
 
 ## Safety notes (implementation constraints)

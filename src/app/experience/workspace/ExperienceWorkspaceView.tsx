@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { AudioMicControls } from '../media/AudioMicControls'
 import { CameraHeader } from '../media/CameraHeader'
@@ -8,14 +8,12 @@ import { DebugPanel } from '../debug/DebugPanel'
 import { EffectControls } from '../media/EffectControls'
 import { ExperienceComposerPanel } from '../composer/ExperienceComposerPanel'
 import { ExperienceFraming } from '../composer/ExperienceFraming'
+import { EvidenceLayer } from '../evidence/EvidenceLayer'
 import { PlateCaption } from '../media/PlateCaption'
 import { SafetyControls } from '../media/SafetyControls'
+import { useFocusFallback } from '../ui/useFocusFallback'
 import type { ExperienceWorkspaceModel } from './useExperienceWorkspace'
-import { DEBUG_UI_ENABLED, DEFAULT_PICKER_OPTIONS } from './presentation'
-
-const EvidenceDrawer = lazy(() =>
-  import('../evidence/EvidenceDrawer').then((module) => ({ default: module.EvidenceDrawer })),
-)
+import { DEBUG_UI_ENABLED, DEFAULT_PICKER_OPTIONS, showsPlainCamera } from './presentation'
 
 type ModelProps = { model: ExperienceWorkspaceModel }
 
@@ -33,7 +31,7 @@ function WorkspaceHeader({ model }: ModelProps) {
 }
 
 function WorkspaceNotices({ model }: ModelProps) {
-  const { errorMessage, cameraState, overlayState } = model.camera
+  const { errorMessage } = model.camera
   const { profileLoadStatus, profileLoadError, retryProfileLoad } = model.profileLoad
   return (
     <>
@@ -65,16 +63,14 @@ function WorkspaceNotices({ model }: ModelProps) {
           </div>
         </div>
       )}
-      {cameraState === 'active' &&
-        !overlayState.effectsActive &&
-        overlayState.rendererMode !== 'webgl' && (
-          <div className="ie-callout ie-callout--warn" role="status">
-            <div className="ie-calloutTitle">Effects unavailable</div>
-            <div className="ie-calloutBody">
-              Showing the unmodified camera preview. Comfort and Stop controls remain available.
-            </div>
+      {showsPlainCamera(model.camera) && (
+        <div className="ie-callout ie-callout--warn" role="status">
+          <div className="ie-calloutTitle">Effects unavailable</div>
+          <div className="ie-calloutBody">
+            Showing the unmodified camera preview. Comfort and Stop controls remain available.
           </div>
-        )}
+        </div>
+      )}
       {model.presentation.warnings.length > 0 && (
         <details className="ie-callout ie-callout--warn ie-callout--safety">
           <summary className="ie-summary">Comfort notes</summary>
@@ -166,7 +162,7 @@ function MediaControls({ model }: ModelProps) {
           reducedMotion={settings.reducedMotion}
           controlValues={model.profileLoad.controlValues}
           onStressModeChange={model.setStressMode}
-          onControlValuesChange={model.profileLoad.setControlValues}
+          onControlValueChange={model.profileLoad.setControlValue}
         />
       )}
     </>
@@ -232,7 +228,9 @@ function WorkspacePreview({ model }: ModelProps) {
         <PlateCaption
           selection={model.settings}
           catalog={model.catalogLoad.catalog ?? DEFAULT_PICKER_OPTIONS}
-          profileStatus={model.profileLoad.profileLoadStatus}
+          profileStatus={
+            showsPlainCamera(model.camera) ? 'error' : model.profileLoad.profileLoadStatus
+          }
         />
       </figure>
       {!cameraController.isActive && (
@@ -286,15 +284,8 @@ function WorkspacePanel({ model }: ModelProps) {
     if (cameraActive && panelRef.current) panelRef.current.scrollTop = 0
   }, [cameraActive])
 
-  // Start camera and Stop Everything unmount once pressed; keep keyboard focus in the controls
-  // instead of dropping it to <body>. Only on a change, so page load never moves focus.
-  const transition = `${cameraActive}:${model.cameraController.canStop}`
-  const lastTransition = useRef(transition)
-  useLayoutEffect(() => {
-    if (lastTransition.current === transition) return
-    lastTransition.current = transition
-    if (document.activeElement === document.body) panelRef.current?.focus()
-  }, [transition])
+  // Start camera and Stop Everything unmount once pressed.
+  useFocusFallback(panelRef, `${cameraActive}:${model.cameraController.canStop}`)
 
   return (
     <aside
@@ -340,29 +331,37 @@ function AcknowledgedWorkspace({ model }: ModelProps) {
   )
 }
 
-function EvidenceLayer({ model }: ModelProps) {
+function WorkspaceEvidence({ model }: ModelProps) {
   if (!model.ui.evidenceOpen) return null
   return (
-    <Suspense
-      fallback={
+    <EvidenceLayer
+      loading={
         <p className="ie-callout" role="status">
           Loading evidence…
         </p>
       }
-    >
-      <EvidenceDrawer
-        docPath={model.ui.evidenceDocPath}
-        onNavigate={model.ui.setEvidenceDocPath}
-        onClose={() => model.ui.setEvidenceOpen(false)}
-        safeMode={model.settings.safeMode}
-        reducedMotion={model.settings.reducedMotion}
-        mediaActive={model.cameraController.canStop}
-      />
-    </Suspense>
+      docPath={model.ui.evidenceDocPath}
+      onNavigate={model.ui.setEvidenceDocPath}
+      onClose={() => model.ui.setEvidenceOpen(false)}
+      onStop={model.cameraController.stop}
+      safeMode={model.settings.safeMode}
+      reducedMotion={model.settings.reducedMotion}
+      mediaActive={model.cameraController.canStop}
+    />
   )
 }
 
-export function ExperienceWorkspaceView({ model }: ModelProps) {
+export function ExperienceWorkspaceView({
+  model,
+  takeFocus,
+}: ModelProps & { takeFocus?: boolean }) {
+  const mainRef = useRef<HTMLElement>(null)
+  // The welcome page's Continue button is gone; a direct visit leaves the focus alone.
+  useEffect(() => {
+    if (takeFocus) mainRef.current?.focus()
+  }, [takeFocus])
+  // The Retry buttons disappear once pressed.
+  useFocusFallback(mainRef, `${model.catalogLoad.status}:${model.profileLoad.profileLoadStatus}`)
   return (
     <section className="ie-shell" aria-label="Inner Echo">
       <WorkspaceHeader model={model} />
@@ -370,10 +369,10 @@ export function ExperienceWorkspaceView({ model }: ModelProps) {
         Camera {model.camera.cameraState}. Effects {model.presentation.effectsLabel}. Sound{' '}
         {model.audio.audioStatus}.
       </div>
-      <main className="ie-main">
+      <main ref={mainRef} className="ie-main" tabIndex={-1}>
         <AcknowledgedWorkspace model={model} />
       </main>
-      <EvidenceLayer model={model} />
+      <WorkspaceEvidence model={model} />
     </section>
   )
 }

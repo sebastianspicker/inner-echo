@@ -30,7 +30,7 @@
   .topbar {
     flex-wrap: wrap;
     gap: var(--s-2);
-    padding-block: var(--s-3);
+    padding-block: calc(var(--s-3) + env(safe-area-inset-top)) var(--s-3);
   }
 
   .brand {

@@ -98,7 +98,6 @@ function createOverridesGetter(
       maxFeedback: refs.maxFeedbackRef.current,
       safeMode: refs.safeModeRef.current,
       intensity: refs.intensityRef?.current ?? 1,
-      reducedMotion,
     })
   }
   const getOverrides: ReactiveLoopOptions['getOverrides'] = (

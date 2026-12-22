@@ -1,6 +1,6 @@
-import { TEMPORAL_NODE_TYPES } from '../../../src/domain/experience/videoStack'
 import { clampIntensity } from '../../../src/domain/experience/safety'
-import { IMPLEMENTED_VIDEO_NODES } from '../../../src/runtime/capabilities'
+import type { Profile } from '../../../src/domain/experience/schema'
+import { IMPLEMENTED_VIDEO_NODES, VIDEO_NODE_IDS } from '../../../src/runtime/capabilities'
 import { buildVideoNodes } from '../../../src/runtime/visual/graph'
 import type {
   ContractIssue,
@@ -9,6 +9,28 @@ import type {
   PolicyCheckResult,
 } from '../probes/types'
 import { asNumber, outOfRangeHigh } from './range'
+
+// Written out on purpose: a list taken from the runtime policy would agree with its mistakes.
+const MOTION_NODE_TYPES = [
+  'temporal_smear',
+  'feedback_loop',
+  'pulse',
+  'focus_jitter',
+  'somatic_pulse',
+  'intrusion_burst',
+  'salience_competition',
+  'glass_veil',
+]
+
+/** Without a disable list of its own, so no profile list can cover for the runtime policy. */
+const EVERY_VIDEO_NODE: LoadedProfileContract = {
+  profileId: 'every-video-node',
+  sourceFile: 'tools/contracts/checks/policy.ts',
+  profile: {
+    safety: {},
+    video_stack: VIDEO_NODE_IDS.map((node) => ({ node })),
+  } as unknown as Profile,
+}
 
 function hasControl(profile: LoadedProfileContract['profile'], names: readonly string[]) {
   return (profile.ui?.controls ?? []).some((control) => {
@@ -66,15 +88,18 @@ function appendIntensityCheck(
   const normalIntensity = clampIntensity(profile, 1, false)
   const maxIntensityClamp = asNumber(profile.safety.safe_mode_clamps.max_intensity)
   const ok =
+    maxIntensityClamp != null &&
+    maxIntensityClamp >= 0 &&
+    maxIntensityClamp <= 1 &&
     safeIntensity <= normalIntensity + 1e-6 &&
-    (maxIntensityClamp == null || safeIntensity <= maxIntensityClamp + 1e-6)
+    safeIntensity <= maxIntensityClamp + 1e-6
   checks.push({
     profileId,
     policy: 'safe_mode',
     status: ok ? 'ok' : 'error',
     message: ok
       ? 'Safe Mode intensity ceiling is enforced'
-      : 'Safe Mode intensity ceiling is not stricter than normal intensity clamp',
+      : 'safe_mode_clamps.max_intensity must be a number in 0..1 that Safe Mode applies',
     param: 'max_intensity',
   })
   if (!ok)
@@ -87,38 +112,29 @@ function appendIntensityCheck(
     })
 }
 
-function disabledNodes(profile: LoadedProfileContract['profile']) {
-  return new Set(
-    (profile.safety.reduced_motion_policy?.disable_nodes ?? []).map((node) =>
-      String(node).toLowerCase(),
-    ),
-  )
-}
-
 function appendReducedMotionCheck(
   profileContract: LoadedProfileContract,
-  videoLookup: Map<string, ContractNodeDefinition>,
-  disabled: Set<string>,
   issues: ContractIssue[],
   checks: PolicyCheckResult[],
 ) {
   const { profile, profileId, sourceFile } = profileContract
-  const expected = profile.video_stack.filter((definition) => {
-    const node = String(definition.node).toLowerCase()
-    return videoLookup.has(node) && !disabled.has(node) && !TEMPORAL_NODE_TYPES.has(node)
-  }).length
-  const actual = buildVideoNodes(profile, {
+  const disabled = profile.safety.reduced_motion_policy?.disable_nodes ?? []
+  const forbidden = new Set([...MOTION_NODE_TYPES, ...disabled.map((node) => node.toLowerCase())])
+  const moving = buildVideoNodes(profile, {
     reducedMotion: true,
     supportedNodeIds: IMPLEMENTED_VIDEO_NODES,
-  }).length
-  const ok = expected === actual
+  })
+    .map((node) => ({ name: node.nodeName ?? 'unnamed', node }))
+    .filter(({ name, node }) => forbidden.has(name) || node.needsPreviousFrame === true)
+    .map(({ name }) => name)
+  const ok = moving.length === 0
   checks.push({
     profileId,
     policy: 'reduced_motion',
     status: ok ? 'ok' : 'error',
     message: ok
       ? 'Reduced Motion disables expected nodes'
-      : `Reduced Motion mismatch: expected ${expected} built nodes, got ${actual}`,
+      : `Reduced Motion still builds: ${moving.join(', ')}`,
   })
   if (!ok)
     issues.push({
@@ -266,11 +282,11 @@ export function evaluatePolicyChecks(
   issues: ContractIssue[],
 ) {
   const checks: PolicyCheckResult[] = []
+  appendReducedMotionCheck(EVERY_VIDEO_NODE, issues, checks)
   for (const profileContract of profiles) {
-    const disabled = disabledNodes(profileContract.profile)
     appendControlChecks(profileContract, issues, checks)
     appendIntensityCheck(profileContract, issues, checks)
-    appendReducedMotionCheck(profileContract, videoLookup, disabled, issues, checks)
+    appendReducedMotionCheck(profileContract, issues, checks)
     appendVideoClampChecks(profileContract, videoLookup, issues, checks)
     appendAudioClampChecks(profileContract, audioLookup, issues, checks)
   }

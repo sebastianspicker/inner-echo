@@ -90,6 +90,6 @@ if (failures.length > 0) {
     `[bundle:verify] Welcome JS: ${compressed(gzipSync)} gzip bytes; ${compressed(brotliCompressSync)} Brotli bytes.`,
   )
   console.log(
-    '[bundle:verify] Welcome, workspace, audio, evidence and graphics loading boundaries hold; dev-only diagnostics are absent.',
+    '[bundle:verify] Welcome, workspace, audio, coupling, overlay, evidence and graphics loading boundaries hold; dev-only diagnostics are absent.',
   )
 }

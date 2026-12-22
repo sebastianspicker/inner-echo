@@ -58,8 +58,8 @@ The full clean-install, artifact, and manual-evidence sequence is in
 Don't hand-edit derived catalog, schema, dimension, motif, or condition pages. Update the source and
 run the matching command.
 
-The screenshots in `assets/screenshots/` are maintained by hand. They are referenced from
-`README.md` and bundled into the demo page. Replace them when the interface changes.
+The screenshots in `assets/screenshots/` are maintained by hand. They are referenced only from
+`README.md`. Replace them when the interface changes.
 
 ## Change scope
 

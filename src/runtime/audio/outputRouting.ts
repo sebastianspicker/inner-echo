@@ -1,6 +1,5 @@
 import type { AudioStackConfig } from '../../domain/experience/schema'
 import type { AudioModule } from './types'
-import { DEFAULT_MASTER_VOLUME } from './audioStackValues'
 import { buildAudioChain, connectAudioChain } from './audioGraphBuilder'
 
 export function configureOutputRouting(
@@ -12,25 +11,10 @@ export function configureOutputRouting(
   analyser: AnalyserNode | null,
   fftSize: number,
 ): { analyser: AnalyserNode; chain: AudioModule[] } {
-  setMasterVolume({ context, masterGain, stack: audioStack, enabled })
   const nextAnalyser = configureAnalyser(context, analyser, fftSize)
   const chain = enabled ? buildAudioChain(context, audioStack) : []
   connectOutputChain(mixer, chain, nextAnalyser, masterGain)
   return { analyser: nextAnalyser, chain }
-}
-
-function setMasterVolume(args: {
-  context: AudioContext
-  masterGain: GainNode
-  stack: AudioStackConfig
-  enabled: boolean
-}): void {
-  const { context, masterGain, stack, enabled } = args
-  masterGain.gain.cancelScheduledValues(context.currentTime)
-  masterGain.gain.setValueAtTime(
-    enabled ? (stack.master?.volume ?? DEFAULT_MASTER_VOLUME) : 0,
-    context.currentTime,
-  )
 }
 
 function configureAnalyser(
