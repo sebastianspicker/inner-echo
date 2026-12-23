@@ -109,7 +109,6 @@ interface ComposedProfileLoadLifecycle {
   selectedDimensions: SelectedDimension[]
   reducedMotion: boolean
   audioEnabled: boolean
-  maxFeedback: number
   interactionAmount: number
   retryToken: number
   setters: ProfileLoadStateSetters
@@ -121,7 +120,6 @@ function useComposedProfileLoad({
   selectedDimensions,
   reducedMotion,
   audioEnabled,
-  maxFeedback,
   interactionAmount,
   retryToken,
   setters,
@@ -134,7 +132,7 @@ function useComposedProfileLoad({
       const outcome = await requestComposedProfile({
         selectedPresets,
         selectedDimensions,
-        settings: { reducedMotion, audioEnabled, maxFeedback, interactionAmount },
+        settings: { reducedMotion, audioEnabled, interactionAmount },
       })
       if (ctx.cancelled) return
       applyProfileLoadResult(outcome.result, setters)
@@ -146,7 +144,6 @@ function useComposedProfileLoad({
       selectedDimensions,
       reducedMotion,
       audioEnabled,
-      maxFeedback,
       interactionAmount,
       retryToken,
     ],
@@ -161,7 +158,6 @@ interface UseProfileLoadParams {
   selectedDimensions: SelectedDimension[]
   reducedMotion: boolean
   audioEnabled: boolean
-  maxFeedback: number
   interactionAmount: number
   applyProfileIntensity: (intensityDefault: number | undefined) => void
 }
@@ -230,7 +226,6 @@ export function useProfileLoad(params: UseProfileLoadParams): {
     selectedDimensions,
     reducedMotion,
     audioEnabled,
-    maxFeedback,
     interactionAmount,
     applyProfileIntensity,
   } = params
@@ -252,7 +247,6 @@ export function useProfileLoad(params: UseProfileLoadParams): {
     selectedDimensions,
     reducedMotion,
     audioEnabled,
-    maxFeedback,
     interactionAmount,
     retryToken: load.retryToken,
     setters: load.setters,

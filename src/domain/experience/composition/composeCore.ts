@@ -87,8 +87,8 @@ export async function composeEffectiveProfileCore(
     videoStack = removeDisabledNodes(videoStack, mergedDisableNodes, report)
 
   const safeClampsActive = derived.mergedSafeModeClamps
-  const clampedVideoStack = clampVideoParams(videoStack, settings, safeClampsActive)
-  const clampedAudioStack = clampAudioParams(audioStack, settings, safeClampsActive)
+  const clampedVideoStack = clampVideoParams(videoStack, safeClampsActive)
+  const clampedAudioStack = clampAudioParams(audioStack, safeClampsActive)
 
   report.missingPresets = stableUniqSorted(report.missingPresets)
 

@@ -180,7 +180,6 @@ function buildProfileLoadParams(
       settings.composerMode === 'symptom' ? settings.dimensions : NOTHING_SELECTED,
     reducedMotion: settings.reducedMotion,
     audioEnabled,
-    maxFeedback: settings.maxFeedback,
     interactionAmount: settings.interactionAmount,
     applyProfileIntensity: settingsModel.applyProfileIntensity,
   }

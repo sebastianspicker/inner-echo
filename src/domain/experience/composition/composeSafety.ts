@@ -4,7 +4,6 @@
  */
 
 import type { Profile, VideoStackNodeDef, AudioStackConfig } from '../schema'
-import { clamp01, type ComposerSettings } from './types'
 import { clamp } from '../../../shared/numbers'
 import { GLOBAL_SAFETY_CLAMPS } from '../safetyLimits'
 import {
@@ -14,18 +13,19 @@ import {
   normalizeNodeType,
 } from './composeBlend'
 
-const VIDEO_HARD_CLAMP_PARAMS: Record<string, Record<string, string>> = {
-  temporal_smear: { feedback: 'maxFeedback' },
-  feedback_loop: { feedback: 'maxFeedback' },
-  focus_jitter: { amount: 'maxJitter' },
-  pulse: { depth: 'maxPulseDepth' },
-  chroma_aberration: { amount: 'maxChroma' },
+const VIDEO_CLAMP_PARAMS: Record<string, Record<string, keyof SafetyLimits>> = {
+  temporal_smear: { feedback: 'maxFeedback', jitter: 'maxJitter' },
+  feedback_loop: { feedback: 'maxFeedback', jitter: 'maxJitter' },
+  focus_jitter: { amount: 'maxComposedJitter' },
+  pulse: { depth: 'maxComposedPulseDepth' },
+  chroma_aberration: { amount: 'maxComposedChroma' },
 }
 
-const VIDEO_DIRECT_CLAMP_PARAMS: Record<string, Record<string, string>> = {
-  temporal_smear: { jitter: 'maxJitter' },
-  feedback_loop: { jitter: 'maxJitter' },
-}
+/**
+ * Composed selections use only this share of the limits for pulsing light, jitter and colour
+ * fringes. Deliberately low: people can be sensitive to them, and several sources add up.
+ */
+const COMPOSED_SHARE = 0.35
 
 const GENERIC_VIDEO_PARAM_EXCLUSIONS = new Set([
   'rate',
@@ -40,10 +40,9 @@ const GENERIC_VIDEO_PARAM_EXCLUSIONS = new Set([
 
 export function clampAudioParams(
   config: AudioStackConfig,
-  settings: ComposerSettings,
   safeModeClamps: Record<string, unknown>,
 ): AudioStackConfig {
-  const limits = createSafetyLimits(settings, safeModeClamps)
+  const limits = createSafetyLimits(safeModeClamps)
   const chain = (config.chain ?? []).map((node) => clampAudioNode(node, limits))
   return { ...config, chain }
 }
@@ -67,7 +66,7 @@ function clampAudioNodeValues(
     params.level = clamp(params.level, 0, limits.maxNoise)
   if (node === 'tremolo') clampTremoloParams(params, limits)
   if (node === 'delay' && typeof params.feedback === 'number')
-    params.feedback = clamp(params.feedback, 0, limits.maxFeedback * limits.hardMaxFeedback)
+    params.feedback = clamp(params.feedback, 0, limits.maxFeedback)
   if (node === 'compressor_limiter' && typeof params.ceiling === 'number')
     params.ceiling = Math.min(params.ceiling, limits.audioCeiling)
 }
@@ -83,18 +82,13 @@ function clampTremoloParams(
 
 export function clampVideoParams(
   stack: VideoStackNodeDef[],
-  settings: ComposerSettings,
   safeModeClamps: Record<string, unknown>,
 ): VideoStackNodeDef[] {
-  const clampLimits = createSafetyLimits(settings, safeModeClamps)
-  const hard = (x: number, max: number) => clamp(x, 0, max * clampLimits.hardMaxFeedback)
+  const limits = createSafetyLimits(safeModeClamps)
 
   const clampParam = (node: string, key: string, value: number): number => {
-    const hardLimitKey = VIDEO_HARD_CLAMP_PARAMS[node]?.[key]
-    if (hardLimitKey) return hard(value, clampLimits[hardLimitKey as keyof typeof clampLimits])
-    const directLimitKey = VIDEO_DIRECT_CLAMP_PARAMS[node]?.[key]
-    if (directLimitKey)
-      return clamp(value, 0, clampLimits[directLimitKey as keyof typeof clampLimits])
+    const limitKey = VIDEO_CLAMP_PARAMS[node]?.[key]
+    if (limitKey) return clamp(value, 0, limits[limitKey])
     return GENERIC_VIDEO_PARAM_EXCLUSIONS.has(key) ? value : clamp(value, -1, 1)
   }
 
@@ -111,23 +105,20 @@ export function clampVideoParams(
 }
 
 type SafetyLimits = {
-  hardMaxFeedback: number
   maxNoise: number
   maxTremoloRate: number
   maxTremoloDepth: number
   maxFeedback: number
   maxJitter: number
-  maxPulseDepth: number
-  maxChroma: number
+  maxComposedJitter: number
+  maxComposedPulseDepth: number
+  maxComposedChroma: number
   audioCeiling: number
 }
 
-function createSafetyLimits(
-  settings: ComposerSettings,
-  safeModeClamps: Record<string, unknown>,
-): SafetyLimits {
+function createSafetyLimits(safeModeClamps: Record<string, unknown>): SafetyLimits {
+  const maxJitter = readSafetyLimit(safeModeClamps, 'max_jitter', GLOBAL_SAFETY_CLAMPS.max_jitter)
   return {
-    hardMaxFeedback: clamp01(settings.maxFeedback),
     maxNoise: readSafetyLimit(
       safeModeClamps,
       'max_noise_level',
@@ -144,13 +135,14 @@ function createSafetyLimits(
       GLOBAL_SAFETY_CLAMPS.max_tremolo_depth,
     ),
     maxFeedback: readSafetyLimit(safeModeClamps, 'max_feedback', GLOBAL_SAFETY_CLAMPS.max_feedback),
-    maxJitter: readSafetyLimit(safeModeClamps, 'max_jitter', GLOBAL_SAFETY_CLAMPS.max_jitter),
-    maxPulseDepth: readSafetyLimit(
-      safeModeClamps,
-      'max_pulse_depth',
-      GLOBAL_SAFETY_CLAMPS.max_pulse_depth,
-    ),
-    maxChroma: readSafetyLimit(safeModeClamps, 'max_chroma', GLOBAL_SAFETY_CLAMPS.max_chroma),
+    maxJitter,
+    maxComposedJitter: COMPOSED_SHARE * maxJitter,
+    maxComposedPulseDepth:
+      COMPOSED_SHARE *
+      readSafetyLimit(safeModeClamps, 'max_pulse_depth', GLOBAL_SAFETY_CLAMPS.max_pulse_depth),
+    maxComposedChroma:
+      COMPOSED_SHARE *
+      readSafetyLimit(safeModeClamps, 'max_chroma', GLOBAL_SAFETY_CLAMPS.max_chroma),
     audioCeiling: readSafetyLimit(
       safeModeClamps,
       'audio_ceiling_dbfs',

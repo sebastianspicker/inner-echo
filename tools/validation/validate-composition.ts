@@ -56,7 +56,6 @@ async function main(): Promise<void> {
 
   const baseSettings: Omit<ComposerSettings, 'reducedMotion'> = {
     audioEnabled: true,
-    maxFeedback: 0.35,
     interactionAmount: 0.15,
   }
 

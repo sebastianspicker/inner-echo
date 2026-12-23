@@ -33,12 +33,6 @@ export type ComposerSettings = {
 
   /** Enables condition-defined audio stack usage (AudioContext still requires user gesture). */
   audioEnabled: boolean
-  /**
-   * 0..1 hard cap on AV feedback influence. This is a safety brake:
-   * - higher values allow more modulation
-   * - still clamped by global clamps and node-specific limits
-   */
-  maxFeedback: number
 
   /** 0..1 amount of nonlinear pairwise interactions between dimensions. */
   interactionAmount: number
