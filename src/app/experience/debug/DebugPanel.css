@@ -2,17 +2,15 @@
   margin-top: var(--s-2);
   padding: var(--s-3);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-control);
-  background: var(--paper-recessed);
+  border-radius: var(--radius);
+  background: var(--field);
   font-size: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   color: var(--ink);
 }
 
 .debug-panel__title {
   font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-2);
   font-weight: 650;
   margin-bottom: var(--s-2);
@@ -27,7 +25,6 @@
 
 .debug-panel dt {
   color: var(--ink-3);
-  letter-spacing: 0.06em;
 }
 
 .debug-panel dd {
@@ -36,7 +33,7 @@
 }
 
 .debug-panel__error {
-  color: color-mix(in oklab, var(--stop) 85%, white 0%);
+  color: var(--stop);
 }
 
 .debug-panel__actions {
@@ -49,16 +46,16 @@
 .debug-panel__btn {
   padding: 8px 12px;
   font-size: 12px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius);
   border: 1px solid var(--rule);
-  background: var(--paper-recessed);
+  background: var(--field);
   color: var(--ink);
   cursor: pointer;
   transition: border-color var(--d-fast) var(--ease);
 }
 
 .debug-panel__btn:hover:not(:disabled) {
-  border-color: var(--rule-strong);
+  border-color: var(--ink);
 }
 
 .debug-panel__btn:active:not(:disabled) {

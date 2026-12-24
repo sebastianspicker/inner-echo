@@ -127,8 +127,8 @@ for (const entry of entries) {
   }
 }
 
-// Shipped assets that are not npm packages (the Geist fonts under src/shared/design/fonts).
-for (const published of ['third-party-licenses/geist-OFL-1.1.txt']) {
+// Shipped assets that are not npm packages (the fonts under src/shared/design/fonts).
+for (const published of ['third-party-licenses/schibsted-grotesk-OFL-1.1.txt']) {
   if (!notice.includes(published)) {
     failures.push(`${published}: license path is missing from public/THIRD_PARTY_NOTICES.txt`)
   }

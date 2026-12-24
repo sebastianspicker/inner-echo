@@ -1,7 +1,7 @@
 import { getAudioStateLabel, getCameraStateLabel } from './mediaMessages'
 import type { AudioContextStatus, CameraState } from '../../../runtime/session'
 import type { EvidenceDocPath } from '../../../content/evidence'
-import brandMarkUrl from '../../../../assets/brand/inner-echo-mark.svg'
+import lockupUrl from '../../../../assets/brand/inner-echo-lockup.svg'
 
 interface CameraHeaderProps {
   cameraState: CameraState
@@ -22,18 +22,15 @@ export function CameraHeader({
 }: CameraHeaderProps) {
   return (
     <header className="ie-header ie-masthead">
-      <div className="ie-brand">
-        <img className="ie-brandMark" src={brandMarkUrl} alt="" aria-hidden="true" />
-        <div className="ie-brandCopy">
-          <div className="ie-title">Inner Echo</div>
-          <div className="ie-subtitle ie-masthead__note">Processed locally</div>
-        </div>
+      <div className="ie-masthead__brand">
+        <img className="ie-lockup" src={lockupUrl} alt="Inner Echo" />
+        <p className="ie-masthead__note">Processed locally</p>
       </div>
 
       <div className="ie-headerRight">
         {canStop && (
           <div className="ie-headerStatus">
-            Camera {getCameraStateLabel(cameraState).toLowerCase()} · Sound{' '}
+            Camera {getCameraStateLabel(cameraState).toLowerCase()}, sound{' '}
             {getAudioStateLabel(audioStatus, audioEnabled).toLowerCase()}
           </div>
         )}

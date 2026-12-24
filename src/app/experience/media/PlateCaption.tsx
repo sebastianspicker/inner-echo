@@ -64,13 +64,21 @@ interface PlateCaptionProps {
   selection: CaptionSelection
   catalog: CatalogEntry[]
   profileStatus: PlateCaptionStatus
+  /** Share of the picture that shows the plain camera, from the left. */
+  seam: number
+}
+
+function interpretationNote(seam: number): string {
+  const note = 'An interpretation, not a reproduction.'
+  if (seam >= 1) return `Showing only the plain camera. ${note}`
+  return seam > 0 ? `Left of the line, the plain camera. ${note}` : note
 }
 
 /**
  * The plate's caption: what the preview is composed of, and what it is not. Pending and failed
  * profile loads are named explicitly so the selection is never presented as an applied overlay.
  */
-export function PlateCaption({ selection, catalog, ...props }: PlateCaptionProps) {
+export function PlateCaption({ selection, catalog, seam, ...props }: PlateCaptionProps) {
   const entries = captionEntries(selection, catalog)
   // With nothing selected, nothing failed to apply.
   const profileStatus =
@@ -85,9 +93,7 @@ export function PlateCaption({ selection, catalog, ...props }: PlateCaptionProps
           : entries.map((entry, index) => (
               <span key={entry.id}>
                 {entry.label}
-                {entry.weight !== null && (
-                  <span className="ie-captionWeight"> {Math.round(entry.weight * 100)}%</span>
-                )}
+                {entry.weight !== null && <> {Math.round(entry.weight * 100)}%</>}
                 {index < entries.length - 1 ? ', ' : '.'}
               </span>
             ))
@@ -96,7 +102,7 @@ export function PlateCaption({ selection, catalog, ...props }: PlateCaptionProps
       ? 'The preview changes only when this is ready.'
       : profileStatus === 'error'
         ? 'The selected interpretation could not be applied.'
-        : 'An interpretation, not a reproduction.'
+        : interpretationNote(seam)
 
   return (
     <figcaption className="ie-caption">

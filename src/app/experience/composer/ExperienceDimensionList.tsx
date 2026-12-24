@@ -3,164 +3,52 @@ import type {
   ExperienceDimensionDef,
 } from '../../../domain/experience/composition/types'
 import type { EvidenceDocPath } from '../../../content/evidence'
-import type { ChangeEvent } from 'react'
-import { useCommitOnRelease } from '../ui/useCommitOnRelease'
-import { EvidenceButton } from './EvidenceButton'
-import { EvidenceGrade } from './EvidenceGrade'
-import { MIN_WEIGHT, strengthBadge, upsertDimension } from './selection'
-
-function DimensionRow({
-  dim,
-  selected,
-  weight,
-  onToggle,
-  onWeight,
-  onEvidence,
-}: {
-  dim: ExperienceDimensionDef
-  selected: boolean
-  weight: number
-  onToggle: (enabled: boolean) => void
-  onWeight: (w: number) => void
-  onEvidence: (docPath: EvidenceDocPath) => void
-}) {
-  const badge = strengthBadge(dim.evidence_strength)
-  const handleToggle = (event: ChangeEvent<HTMLInputElement>): void => {
-    onToggle(event.target.checked)
-  }
-  return (
-    <div className="composer__row">
-      <label className="composer__row-main">
-        <input type="checkbox" checked={selected} onChange={handleToggle} />
-        <span className="composer__row-title">{dim.label ?? dim.id}</span>
-        <span className="composer__row-sub">{dim.description}</span>
-      </label>
-      <div className="composer__row-meta">
-        <EvidenceGrade badge={badge} />
-        <EvidenceButton doc={dim.rationale_doc} onOpen={onEvidence} />
-      </div>
-      {selected && <DimensionWeightSlider dimension={dim} weight={weight} onWeight={onWeight} />}
-    </div>
-  )
-}
-
-function DimensionWeightSlider({
-  dimension,
-  weight,
-  onWeight,
-}: {
-  dimension: ExperienceDimensionDef
-  weight: number
-  onWeight: (weight: number) => void
-}) {
-  const { draft, inputProps } = useCommitOnRelease(weight, onWeight)
-  return (
-    <label className="composer__slider">
-      <span>Weight</span>
-      <input
-        type="range"
-        min={MIN_WEIGHT}
-        max={1}
-        step={0.01}
-        aria-label={`Weight for ${dimension.label ?? dimension.id}`}
-        {...inputProps}
-      />
-      <span className="composer__slider-val">{Math.round(draft * 100)}%</span>
-    </label>
-  )
-}
-
-function getDimensionWeight(dimensions: SelectedDimension[], dimensionId: string): number {
-  return dimensions.find((dimension) => dimension.dimensionId === dimensionId)?.weight ?? 0.5
-}
-
-interface ExperienceDimensionRowsProps {
-  dims: ExperienceDimensionDef[]
-  dimIds: Set<string>
-  dimensions: SelectedDimension[]
-  onDimensionsChange: (dims: SelectedDimension[]) => void
-  onOpenEvidence: (docPath: EvidenceDocPath) => void
-}
-
-function ExperienceDimensionRows({
-  dims,
-  dimIds,
-  dimensions,
-  onDimensionsChange,
-  onOpenEvidence,
-}: ExperienceDimensionRowsProps) {
-  return dims.map((dim) => {
-    const selected = dimIds.has(dim.id)
-    const weight = getDimensionWeight(dimensions, dim.id)
-    return (
-      <DimensionRow
-        key={dim.id}
-        dim={dim}
-        selected={selected}
-        weight={weight}
-        onToggle={(enabled) =>
-          onDimensionsChange(upsertDimension(dimensions, dim.id, weight, enabled))
-        }
-        onWeight={(nextWeight) =>
-          onDimensionsChange(upsertDimension(dimensions, dim.id, nextWeight, true))
-        }
-        onEvidence={onOpenEvidence}
-      />
-    )
-  })
-}
+import { ChoiceTile } from './ChoiceTile'
+import { strengthBadge, upsertDimension } from './selection'
+import { STILLS_NOTE } from './stills'
 
 interface ExperienceDimensionListProps {
   dims: ExperienceDimensionDef[]
-  dimById: Map<string, ExperienceDimensionDef>
-  dimIds: Set<string>
   dimensions: SelectedDimension[]
+  showWeights: boolean
   onDimensionsChange: (dims: SelectedDimension[]) => void
   onOpenEvidence: (docPath: EvidenceDocPath) => void
 }
 
 export function ExperienceDimensionList({
   dims,
-  dimById,
-  dimIds,
   dimensions,
+  showWeights,
   onDimensionsChange,
   onOpenEvidence,
 }: ExperienceDimensionListProps) {
   return (
     <fieldset className="composer__section">
       <legend className="sr-only">Experience dimensions</legend>
+      <p className="composer__hint">{STILLS_NOTE}</p>
       <div className="composer__list">
-        <ExperienceDimensionRows
-          dims={dims}
-          dimIds={dimIds}
-          dimensions={dimensions}
-          onDimensionsChange={onDimensionsChange}
-          onOpenEvidence={onOpenEvidence}
-        />
+        {dims.map((dim) => {
+          const selected = dimensions.find((entry) => entry.dimensionId === dim.id)
+          const weight = selected?.weight ?? 0.5
+          const update = (next: number, enabled: boolean) =>
+            onDimensionsChange(upsertDimension(dimensions, dim.id, next, enabled))
+          return (
+            <ChoiceTile
+              key={dim.id}
+              id={dim.id}
+              title={dim.label ?? dim.id}
+              description={dim.description ?? ''}
+              checked={selected !== undefined}
+              weight={showWeights ? weight : null}
+              badge={strengthBadge(dim.evidence_strength)}
+              evidenceDoc={dim.rationale_doc}
+              onToggle={(enabled) => update(weight, enabled)}
+              onWeight={(next) => update(next, true)}
+              onOpenEvidence={onOpenEvidence}
+            />
+          )
+        })}
       </div>
-      {dimensions.length > 0 && (
-        <section className="composer__summary" aria-labelledby="selected-dimensions-title">
-          <h3 id="selected-dimensions-title" className="composer__title">
-            Selected
-          </h3>
-          <ul>
-            {dimensions.map((d) => (
-              <li key={d.dimensionId}>
-                <strong>{dimById.get(d.dimensionId)?.label ?? d.dimensionId}</strong> -{' '}
-                {Math.round(d.weight * 100)}%{' '}
-                <EvidenceButton
-                  doc={
-                    dimById.get(d.dimensionId)?.rationale_doc ??
-                    `docs/references/dimensions/${d.dimensionId}.md`
-                  }
-                  onOpen={onOpenEvidence}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </fieldset>
   )
 }

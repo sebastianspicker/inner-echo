@@ -19,16 +19,19 @@ accessibility conformance, or suitability for unattended use.
 The camera remains the primary reflective surface. You choose or compose an experience, activate
 each media capability deliberately, adjust bounded controls, and can stop every resource immediately.
 
-Setup places the experience choices beside comfort controls and an optional preview on wide screens.
-Smaller screens use one scrolling column with links between choices and comfort. The idle preview
-stays compact; the active preview gains space. Stop Everything stays in the header during activation
-and active use. General comfort notes, sound controls, advanced composition, and saved setups use
+Setup shows the experience choices as a contact sheet of stills beside an optional preview and the
+comfort controls. Smaller screens use one scrolling column, with a link to comfort and a start bar
+that stays in view. During a session the picture takes the left side on a neutral grey surround, with
+comfort and the weights of what is chosen beside it; on small screens it comes first. A line across
+the picture, the seam, compares the plain camera with the effects. Stop Everything stays in the
+header during activation and active use. General comfort notes, sound controls, advanced composition, and saved setups use
 disclosures, while runtime errors stay visible.
 
 Current product capabilities are:
 
 - experience-dimension, curated-collection, and combined-collection setup;
 - WebGL effects with reduced Canvas2D or raw-camera fallbacks;
+- a comparison of the plain camera and the effects within one picture, while effects run;
 - Safe Mode, Reduced Motion, intensity, and Stop Everything controls;
 - optional synthesized sound and separate optional microphone input;
 - local preset storage and URL-hash sharing of setup that contains no media;

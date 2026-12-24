@@ -1,26 +1,32 @@
 /* Shared components: the pieces that make the app and the device-free demo one product.
- * Title page, commitments, masthead, the mirror, its readout, and its caption. */
+ * Masthead, the view (picture on its surround, words beside it), the seam, and the caption. */
 
-/* Typographic roles shared across screens. Each role is declared once; screens add only layout. */
+/* Typographic roles. Each role is declared once; screens add only layout. */
+
+.ie-display {
+  margin: 0;
+  font-size: clamp(var(--t-28), 3.3vw, var(--t-48));
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
 
 /* Section title: the head of a section, a dialog, or a document chapter. */
 .ie-sectionHead,
-.ie-commitments > h2,
 .evidence-title,
 .evidence-markdown h2 {
-  font-family: var(--font-display);
+  margin: 0;
   font-size: var(--t-22);
-  font-weight: 500;
-  letter-spacing: var(--track-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: var(--lh-title);
 }
 
-/* Small print: hints, notes, and footnotes. */
+/* Small print: hints, notes, and descriptions under a control. */
 .ie-hint,
 .ie-controlHint,
 .composer__hint,
 .rail-note,
-.rail-footer p,
 .evidence-note p {
   margin: 0;
   color: var(--ink-3);
@@ -28,227 +34,320 @@
   line-height: var(--lh-ui);
 }
 
-/* Gloss: descriptions, captions, and empty states, in the secondary ink. */
+/* Gloss: descriptions and empty states, in the secondary ink. */
 .ie-gloss {
+  margin: 0;
   color: var(--ink-2);
-  font-family: var(--font-ui);
   font-size: var(--t-16);
   line-height: var(--lh-ui);
 }
 
-/* Readout: numerals and live state, set in mono so values align and never jitter. */
-.ie-readout {
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
+/* Masthead: the running head of every screen. */
 
-/* Title page: running head, an asymmetric hero (copy left, a real render right), then the
- * commitments as a ruled definition list. */
-
-.ie-titlePage {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  width: min(100%, 1320px);
-  margin: 0 auto;
-  padding: 0 clamp(var(--s-4), 5vw, var(--s-8)) var(--s-8);
-}
-
-.ie-titlePage__head {
+.ie-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
-  min-height: 64px;
+  min-height: var(--head);
   align-items: center;
   justify-content: space-between;
   gap: var(--s-5);
-  border-bottom: 1px solid var(--rule);
+  padding: calc(var(--s-2) + env(safe-area-inset-top)) var(--gutter) var(--s-2);
+  background: var(--ground);
 }
 
-.ie-titlePage__brand {
+.ie-masthead__brand {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: var(--s-3);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--t-18);
-  font-weight: 500;
-  letter-spacing: var(--track-title);
+  gap: var(--s-5);
 }
 
-.ie-titlePage__brand img {
+.ie-lockup {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: auto;
+  height: 28px;
+  flex: 0 0 auto;
 }
 
-.ie-titlePage__running {
+.ie-masthead__note {
   margin: 0;
   color: var(--ink-3);
   font-size: var(--t-14);
+  white-space: nowrap;
 }
 
-.ie-titlePage__body {
+/* The plate: the picture, the seam control, and the caption, always the same width. */
+
+.ie-plate {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(var(--s-6), 6vw, var(--s-9));
+  gap: var(--s-3);
+  margin: 0;
+}
+
+/* The view: the picture on its surround at the left, words and controls at the right. The
+ * welcome page, a live session and the demo share it, so the picture never changes its place. */
+
+.ie-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr);
+}
+
+.ie-surround {
+  position: sticky;
+  top: var(--head);
+  display: flex;
+  height: calc(100dvh - var(--head));
+  flex-direction: column;
   align-items: center;
-  min-height: calc(100dvh - 64px);
-  padding-block: var(--s-7);
+  /* safe: a caption too long for the window scrolls instead of pushing the picture out of it. */
+  justify-content: safe center;
+  padding: var(--s-5);
+  overflow-y: auto;
+  background: var(--surround);
+  color: var(--on-surround);
 }
 
-.ie-titlePage__title {
-  margin: 0 0 var(--s-5);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.4vw, 6rem);
-  font-weight: 500;
-  line-height: var(--lh-tight);
-  letter-spacing: var(--track-display);
+.ie-surround :focus-visible {
+  outline-color: var(--on-surround);
 }
 
-.ie-titlePage__title em {
-  color: var(--ink-3);
-  font-style: normal;
+.ie-surround .ie-plate {
+  /* As wide as the column, unless what stands below the picture would then leave the window. */
+  width: min(100%, max(18rem, calc((100dvh - var(--head) - var(--below-picture, 15rem)) * 1.6)));
 }
+
+.ie-words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--gutter);
+}
+
+.ie-picture {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surround);
+  color: var(--on-surround);
+}
+
+.ie-picture > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Idle: the picture area says that nothing runs yet. */
+
+.ie-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  color: var(--on-surround-2);
+  font-size: var(--t-14);
+}
+
+.ie-surround .ie-placeholder {
+  border: 1px solid var(--on-surround-2);
+}
+
+.ie-placeholder p {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--on-surround);
+  font-size: var(--t-18);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+/* The seam. --seam is the share of the picture that stays as it is: the altered layer starts
+ * there. It is set through the style object, never a style attribute, which the CSP refuses. */
+
+.ie-altered {
+  clip-path: inset(0 0 0 var(--seam, 0%));
+}
+
+.ie-seamLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--seam, 0%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--on-surround);
+}
+
+.ie-seam {
+  display: grid;
+  gap: var(--s-1);
+  color: var(--on-surround);
+  font-size: var(--t-14);
+}
+
+/* The bead's centre sits exactly under the line: the input overhangs by half a bead each side. */
+.ie-seam input[type="range"] {
+  width: calc(100% + 26px);
+  height: 32px;
+  margin-inline: -13px;
+}
+
+.ie-seam input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--on-surround);
+}
+
+.ie-seam input[type="range"]::-webkit-slider-thumb {
+  width: 26px;
+  height: 26px;
+  margin-top: -11px;
+  border: 2px solid var(--on-surround);
+  background: linear-gradient(to right, var(--ink) 50%, var(--altered) 50%);
+}
+
+.ie-seam input[type="range"]::-moz-range-track,
+.ie-seam input[type="range"]::-moz-range-progress {
+  background: var(--on-surround);
+}
+
+.ie-seam input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--on-surround);
+  background: linear-gradient(to right, var(--ink) 50%, var(--altered) 50%);
+}
+
+/* The caption: what the picture shows, then what it is not. Large on the surround, where two
+ * people read it from a distance. */
+
+.ie-caption {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.ie-caption > * {
+  max-width: 48rem;
+  margin: 0;
+  color: inherit;
+}
+
+.ie-caption .ie-gloss {
+  font-size: var(--t-18);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+.ie-surround .ie-caption .ie-gloss {
+  font-size: clamp(var(--t-18), 1.9vw, var(--t-28));
+}
+
+.ie-caption__note {
+  font-size: var(--t-16);
+}
+
+/* Title page: the view, then the commitments side by side. */
 
 .ie-titlePage__lede {
-  max-width: 30rem;
+  max-width: 32rem;
   margin: 0;
   color: var(--ink-2);
   font-size: var(--t-18);
-  line-height: 1.5;
+  line-height: var(--lh-read);
 }
 
 .ie-titlePage__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--s-3);
-  margin-top: var(--s-6);
 }
 
 .ie-titlePage__actions .ie-btn {
-  min-height: 48px;
+  min-height: 52px;
 }
 
-/* The hero's real render: a still of the mirror running an effect over the synthetic clip. */
-.ie-titlePage__media {
-  margin: 0;
-}
-
-.ie-titlePage__media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-sheet);
-  background: var(--plate);
-  object-fit: cover;
-}
-
-.ie-titlePage__media figcaption {
-  margin-top: var(--s-3);
-}
-
-/* Commitments: term on the left, the promise on the right, one hairline between rows. */
 .ie-commitments {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(var(--s-6), 6vw, var(--s-9));
-  padding-top: var(--s-7);
-  border-top: 1px solid var(--rule);
-}
-
-.ie-commitments > h2 {
-  margin: 0;
-  color: var(--ink);
+  gap: var(--s-5);
+  padding: var(--s-8) var(--gutter) var(--s-9);
 }
 
 .ie-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ie-notes > li {
-  display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  gap: var(--s-2) var(--s-5);
-  padding: var(--s-5) 0;
-}
-
-.ie-notes > li + li {
-  border-top: 1px solid var(--rule);
-}
-
-.ie-notes > li:first-child {
-  padding-top: 0;
-}
-
 .ie-notes h3 {
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--t-16);
-  font-weight: 500;
-  line-height: var(--lh-ui);
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-18);
+  font-weight: 600;
+  line-height: var(--lh-title);
 }
 
 .ie-notes p {
-  max-width: var(--measure);
+  max-width: 44ch;
   margin: 0;
   color: var(--ink-2);
-  font-size: var(--t-16);
   line-height: var(--lh-read);
 }
 
-/* Load-in: the headline, then the lede, then the actions, then the render exposes. It states the
- * reading order once; nothing loops. */
-@media (prefers-reduced-motion: no-preference) {
-  .ie-titlePage__body > * > *,
-  .ie-titlePage__media {
-    animation: ie-rise var(--d-expose) var(--ease) both;
-  }
-
-  .ie-titlePage__lede {
-    animation-delay: 80ms;
-  }
-
-  .ie-titlePage__actions {
-    animation-delay: 160ms;
-  }
-
-  .ie-titlePage__media {
-    animation-name: ie-expose;
-    animation-duration: 900ms;
-    animation-delay: 200ms;
-  }
-}
-
-@media (max-width: 960px) {
-  .ie-titlePage__body,
-  .ie-commitments {
+/* One column: the picture first, edge to edge, then the words. */
+@media (max-width: 900px) {
+  .ie-view {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ie-titlePage__body {
-    min-height: 0;
-    row-gap: var(--s-7);
-    padding-block: var(--s-7);
+  .ie-surround {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: var(--s-4) var(--gutter);
   }
 
-  .ie-commitments > h2 {
-    margin-bottom: var(--s-5);
+  /* On a phone held sideways the picture and the seam still fit below the header together. */
+  .ie-surround .ie-plate {
+    width: min(100%, max(18rem, calc((100dvh - var(--head) - 5rem) * 1.6)));
+    gap: var(--s-2);
+  }
+
+  .ie-words {
+    justify-content: flex-start;
+    padding-block: var(--s-5) var(--s-7);
+  }
+
+  .ie-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ie-commitments {
+    padding-block: var(--s-6) var(--s-8);
   }
 }
 
 @media (max-width: 560px) {
-  .ie-titlePage__running {
-    display: none;
+  :root {
+    --head: 56px;
   }
 
-  .ie-titlePage__body {
-    padding-block: var(--s-6) var(--s-7);
+  .ie-lockup {
+    height: 22px;
+  }
+
+  .ie-masthead {
+    gap: var(--s-3);
   }
 
   .ie-titlePage__lede {
@@ -258,83 +357,28 @@
   .ie-titlePage__actions .ie-btn {
     width: 100%;
   }
+}
 
-  .ie-notes > li {
-    grid-template-columns: minmax(0, 1fr);
+@media (forced-colors: active) {
+  /* Images keep their colours, so the dark lockup needs its own light ground. */
+  .ie-lockup {
+    padding: 4px;
+    background: #cacaca;
+    forced-color-adjust: none;
   }
-}
 
-/* Masthead: the running head of every working screen. */
+  .ie-surround,
+  .ie-picture {
+    border: 1px solid CanvasText;
+  }
 
-.ie-masthead {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  min-height: 64px;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5);
-  padding: calc(var(--s-2) + env(safe-area-inset-top)) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-2);
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
-}
+  .ie-seamLine {
+    background: Highlight;
+  }
 
-.ie-masthead__note {
-  padding-left: var(--s-4);
-  border-left: 1px solid var(--rule);
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
-  white-space: nowrap;
-}
-
-/* The mirror: the camera surface, the darkest object on the page. Squared like everything else. */
-
-.ie-mirror {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sheet);
-  background: var(--plate);
-  color: var(--plate-ink);
-}
-
-/* Stage readout: the truthful state line sits under the mirror, never on top of the image. */
-.ie-stageReadout {
-  margin: var(--s-2) 0 0;
-}
-
-/* The caption under the mirror: what it shows, then what it is not. */
-
-.ie-caption {
-  display: grid;
-  gap: var(--s-1);
-  margin: var(--s-3) 0 0;
-  padding: 0;
-  text-align: left;
-}
-
-.ie-caption > * {
-  margin: 0;
-}
-
-.ie-caption .ie-gloss {
-  color: var(--ink);
-  font-size: var(--t-16);
-}
-
-.ie-captionWeight {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: var(--t-14);
-  font-variant-numeric: tabular-nums;
-}
-
-.ie-caption__note {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
+  .ie-stopIcon,
+  .ie-seam input[type="range"]::-webkit-slider-runnable-track,
+  .ie-seam input[type="range"]::-webkit-slider-thumb {
+    background: ButtonText;
+  }
 }

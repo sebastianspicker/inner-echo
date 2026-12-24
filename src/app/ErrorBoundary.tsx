@@ -57,7 +57,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           {import.meta.env.DEV ? (
             <p className="ie-errorBoundaryMessage">{this.state.error.message}</p>
           ) : null}
-          <button type="button" onClick={this.handleReset} className="ie-errorBoundaryAction">
+          <button type="button" onClick={this.handleReset} className="ie-btn ie-btn--primary">
             Start fresh
           </button>
         </div>

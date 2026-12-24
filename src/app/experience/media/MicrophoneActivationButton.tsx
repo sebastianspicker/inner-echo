@@ -12,7 +12,7 @@ export function MicrophoneActivationButton({
   return (
     <button
       type="button"
-      className="ie-btn ie-btn--accent"
+      className="ie-btn ie-btn--primary"
       onClick={onEnableMic}
       aria-label="Enable microphone (optional)"
     >

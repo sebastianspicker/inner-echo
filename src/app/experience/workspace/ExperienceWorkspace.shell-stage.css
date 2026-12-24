@@ -1,18 +1,14 @@
-/* Shell, header, layout grid, and the plate (camera stage + caption). */
+/* Shell, header, setup and live layout, and the camera layers inside the picture. */
 
 .ie-app,
 .ie-shell {
   min-height: 100dvh;
 }
 
-.ie-shell {
-  background: var(--paper);
-}
-
-.ie-main {
-  width: min(100%, 1440px);
-  margin: 0 auto;
-  padding: var(--s-6) clamp(var(--s-4), 4vw, var(--s-7)) var(--s-9);
+.ie-main:focus-visible,
+.ie-rail:focus-visible,
+.ie-choiceColumn:focus-visible {
+  outline: none;
 }
 
 .ie-liveRegion {
@@ -24,37 +20,12 @@
   white-space: nowrap;
 }
 
-/* Header: the shared masthead (brand at the left; media truth and the stop path at the right). */
+/* Header: brand at the left; media truth and the stop path at the right. */
 
-.ie-brand,
-.ie-brandCopy,
 .ie-headerRight,
 .ie-actions {
   display: flex;
   align-items: center;
-}
-
-.ie-brand {
-  gap: var(--s-3);
-  min-width: 0;
-}
-
-.ie-brandCopy {
-  gap: var(--s-4);
-  min-width: 0;
-}
-
-.ie-brandMark {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-}
-
-.ie-title {
-  font-family: var(--font-display);
-  font-size: var(--t-22);
-  line-height: 1;
-  white-space: nowrap;
 }
 
 .ie-headerRight {
@@ -62,9 +33,8 @@
 }
 
 .ie-headerStatus {
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
+  font-size: var(--t-16);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -72,106 +42,97 @@
   gap: var(--s-2);
 }
 
-/* Layout: the choices at a reading measure, the panel in the outer column behind a hairline. */
+/* Setup: the choices take the width, the picture and the comfort controls stay beside them. */
 
-.ie-layout {
+.ie-layout--setup {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 26rem);
+  width: min(100%, 1680px);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
   align-items: start;
-  gap: clamp(var(--s-6), 5vw, var(--s-8));
+  gap: clamp(var(--s-5), 3vw, var(--s-7));
+  margin: 0 auto;
+  /* No padding below: the sticky picture column would be pushed under the header by it. */
+  padding: var(--s-4) var(--gutter) 0;
 }
 
-/* Live: the mirror column leads and takes the width; the choices move to the outer column. */
-.ie-layout--live {
-  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+.ie-layout--setup > .ie-rail {
+  position: sticky;
+  top: calc(var(--head) + var(--s-4));
+  display: grid;
+  max-height: calc(100dvh - var(--head) - var(--s-4));
+  gap: var(--s-6);
+  /* Room for focus outlines, which a scroll container would cut off at its edges. */
+  margin-inline: calc(-1 * var(--s-2));
+  padding: 0 var(--s-2) var(--s-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
 }
 
 .ie-choiceColumn {
   min-width: 0;
-  scroll-margin-top: 88px;
+  padding-bottom: var(--s-8);
 }
 
 .ie-workspaceIntro {
-  max-width: var(--measure);
-  margin-bottom: var(--s-5);
-}
-
-.ie-workspaceIntro h1 {
-  margin: 0 0 var(--s-4);
-  font-family: var(--font-display);
-  font-size: clamp(var(--t-36), 3.6vw, 3.5rem);
-  font-weight: 300;
-  line-height: var(--lh-tight);
-  letter-spacing: -0.02em;
+  margin-bottom: var(--s-2);
 }
 
 .ie-workspaceIntro p {
-  margin: 0;
+  max-width: var(--measure);
+  margin: var(--s-3) 0 0;
   color: var(--ink-2);
   font-size: var(--t-18);
-  line-height: var(--lh-read);
-}
-
-.ie-workspaceNav {
-  display: flex;
-  gap: var(--s-5);
-  margin-top: var(--s-4);
+  line-height: var(--lh-ui);
 }
 
 .ie-workspaceNav a {
-  padding-block: var(--s-2);
-  color: var(--accent);
+  display: inline-flex;
+  min-height: var(--target);
+  align-items: center;
+  color: var(--ink);
   font-weight: 600;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 
+/* Live: the rail dissolves into the shared view, so its picture becomes the left column and its
+ * controls start the right one, with the chooser below them. */
+
+.ie-layout--live {
+  grid-template-rows: auto 1fr;
+  scroll-margin-top: var(--head);
+}
+
+.ie-layout--live > .ie-rail {
+  display: contents;
+}
+
+.ie-layout--live .ie-surround {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+}
+
+.ie-layout--live .ie-panel,
 .ie-layout--live > .ie-choiceColumn {
-  padding-left: clamp(var(--s-5), 3vw, var(--s-7));
-  border-left: 1px solid var(--rule);
+  grid-column: 2;
+  padding-inline: var(--s-5) var(--gutter);
 }
 
-.ie-layout--live .ie-workspaceIntro h1 {
-  font-size: var(--t-28);
+.ie-layout--live .ie-panel {
+  padding-top: var(--s-4);
 }
 
-/* Section heads: plain titles; the column position already orders the setup. */
-
-.ie-sectionHead {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-3);
-  margin: 0;
-  color: var(--ink);
+.ie-layout--live > .ie-choiceColumn {
+  padding-block: var(--s-6) var(--s-8);
 }
 
-.ie-choiceColumn > .ie-sectionHead {
-  margin-top: var(--s-7);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--rule);
-}
+/* Preview: heading, picture, start action, and what the interpretation is. */
 
-/* Preview: a plate on a near-black ground in both themes, captioned underneath. */
-
-.ie-previewSection {
+.ie-layout--setup .ie-previewSection {
   display: grid;
   gap: var(--s-4);
-}
-
-.ie-previewOptional {
-  color: var(--ink-3);
-  font-family: var(--font-ui);
-  font-size: var(--t-14);
-}
-
-.ie-layout--live .ie-previewOptional {
-  display: none;
-}
-
-.ie-plate {
-  display: grid;
-  gap: var(--s-3);
-  margin: 0;
 }
 
 .ie-video,
@@ -191,52 +152,26 @@
   pointer-events: none;
 }
 
-.ie-canvas[hidden] {
-  display: none;
-}
-
-/* Idle, the mirror is a shallow slot so the start action stays in view; live, it opens up. */
-.ie-layout--setup .ie-stage:not(.ie-stage--active) {
+/* Idle, the picture is a shallow slot so the start action stays in view; live, it opens up. */
+.ie-layout--setup .ie-stage {
   aspect-ratio: 2 / 1;
 }
 
-/* The picture exposes once, gently, when the camera starts. */
+/* The picture appears once, gently, when the camera starts. */
 .ie-stage--active .ie-video,
 .ie-stage--active .ie-canvas {
-  animation: ie-expose var(--d-expose) var(--ease) both;
+  animation: ie-reveal var(--d-expose) var(--ease) both;
 }
 
-.ie-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
-  padding: var(--s-5);
-  color: var(--plate-ink-2);
-  text-align: center;
-}
-
-.ie-placeholder p {
-  max-width: 26ch;
+.ie-stageReadout {
+  /* Last in the plate: the seam stays right under the picture it moves in. */
+  order: 1;
   margin: 0;
-  color: var(--plate-ink);
-}
-
-.ie-placeholder span {
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
+  color: var(--on-surround-2);
+  font-size: var(--t-14);
 }
 
 .ie-previewStart {
   display: grid;
   gap: var(--s-2);
-}
-
-.ie-previewStart .ie-btn {
-  width: 100%;
-  min-height: 52px;
-  font-size: var(--t-18);
 }

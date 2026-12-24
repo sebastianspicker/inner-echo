@@ -33,9 +33,9 @@ serves the static application files.
 | | |
 | --- | --- |
 | ![Welcome screen](assets/screenshots/welcome.png) | ![Setup screen](assets/screenshots/setup.png) |
-| **Welcome.** What the tool is, what it is not, and what happens to your media. Nothing is requested yet. | **Setup.** Choose experience dimensions or a curated collection, then tune intensity and comfort. |
+| **Welcome.** What the tool is, what it is not, and what happens to your media. Nothing is requested yet. | **Setup.** Choose experience dimensions or a curated collection by their stills, then tune intensity and comfort. |
 | ![Live camera session](assets/screenshots/live.png) | ![Evidence drawer](assets/screenshots/evidence.png) |
-| **Live session.** Effects run over your camera feed, captioned with what they show and what they are not. Safe Mode, Reduced Motion, and Stop Everything stay within reach. | **Evidence drawer.** The sources, confidence labels, and stated limits behind each experience and motif. |
+| **Live session.** Effects run over your camera feed, captioned with what they show and what they are not. The line compares the plain camera with the effects. Safe Mode, Reduced Motion, and Stop Everything stay within reach. | **Evidence drawer.** The sources, confidence labels, and stated limits behind each experience and motif. |
 | ![Device-free demo](assets/screenshots/demo-workspace.png) | ![Mobile setup](assets/screenshots/mobile-setup.png) |
 | **Device-free demo.** A simplified mock of the interface with deterministic mock data — no camera, microphone, audio, storage, or network. It has no composer modes or volume control, and “Save mock setup” only shows a message. | **Mobile.** One scrolling column with the same controls as the desktop layout. |
 
@@ -75,6 +75,7 @@ flowchart LR
 
 - Compose an experience from dimensions, a curated collection, or a weighted blend.
 - Render it as WebGL effects over the camera, with Canvas2D and raw-preview fallbacks.
+- Compare the plain camera and the effects within one picture.
 - Keep comfort in your hands: Safe Mode, Reduced Motion, global intensity, and Stop Everything.
 - Add optional synthesized sound and optional microphone input, each switched on separately.
 - Save setups locally and share non-media setup via a `#preset=` link.

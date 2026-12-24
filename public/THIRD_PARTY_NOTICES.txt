@@ -40,15 +40,20 @@ License text: third-party-licenses/zod-4.6.7-MIT.txt
 
 Bundled fonts
 
-The following typefaces are self-hosted under src/shared/design/fonts/. They are
-the unmodified variable WOFF2 files from the geist npm package (1.7.2).
+The following typeface is self-hosted under src/shared/design/fonts/. The files are
+the unmodified variable WOFF2 files (Latin subset, roman and italic) from the
+@fontsource-variable/schibsted-grotesk npm package (5.3.1).
 
-Geist and Geist Mono (Vercel, in collaboration with basement.studio)
+Schibsted Grotesk (The Schibsted-Grotesk Project Authors)
 Font license: SIL Open Font License 1.1
-License text: third-party-licenses/geist-OFL-1.1.txt
+License text: third-party-licenses/schibsted-grotesk-OFL-1.1.txt
+
+The wordmark in assets/brand/ is drawn from the outlines of the same typeface.
 
 Bundled photograph
 
-assets/screens/mirror-render.webp is a render of the Inner Echo mirror over a
-photograph by Bertrand Zuchuat (https://unsplash.com/photos/Uax2bg5EizU),
-used under the Unsplash License (https://unsplash.com/license).
+assets/screens/picture-plain.webp shows a photograph by Bertrand Zuchuat
+(https://unsplash.com/photos/Uax2bg5EizU), used under the Unsplash License
+(https://unsplash.com/license). The other pictures in assets/screens/, the stills in
+assets/screens/stills/ and social.png are renders of the Inner Echo effects over the
+same photograph.

@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title">
   <title id="title">Inner Echo</title>
-  <rect width="64" height="64" rx="13" fill="#F2EEE5" />
-  <g fill="none" stroke="#1D5B54" stroke-linecap="round">
-    <path d="M47 10.7A24 24 0 1 0 47 53.3" stroke-width="2" />
-    <path d="M44 17.2A18 18 0 1 0 44 46.8" stroke-width="2.5" />
-    <path d="M41 23.7A12 12 0 1 0 41 40.3" stroke-width="3" />
-  </g>
-  <circle cx="32" cy="32" r="3" fill="#1D5B54" />
+  <rect width="16" height="16" rx="3" fill="#cacaca" />
+  <path fill="#111111" d="M8 1A6 6 0 0 0 8 13Z" />
+  <path fill="#2a1fd0" d="M8 3A6 6 0 0 1 8 15Z" />
 </svg>

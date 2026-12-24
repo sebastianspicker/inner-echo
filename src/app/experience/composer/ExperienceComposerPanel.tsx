@@ -29,6 +29,7 @@ interface ExperienceComposerPanelProps {
 
   /** Read for the saved/shared configuration payload; the session is its sole owner. */
   audioEnabled: boolean
+  showWeights: boolean
   /** Applies a loaded/shared payload in one call: settings.apply(...) + forcing sound off. */
   onApplyPreset: (payload: PresetPayload) => void
 
@@ -86,7 +87,6 @@ export function ExperienceComposerPanel(props: ExperienceComposerPanelProps) {
     <ComposerWorkspace
       {...props}
       dims={dims}
-      dimById={dimById}
       conditionStrength={conditionStrength}
       presetLibrary={presetLibraryProps}
     />
@@ -95,7 +95,6 @@ export function ExperienceComposerPanel(props: ExperienceComposerPanelProps) {
 
 interface ComposerWorkspaceProps extends ExperienceComposerPanelProps {
   dims: ExperienceDimensionDef[]
-  dimById: Map<string, ExperienceDimensionDef>
   conditionStrength: Record<string, string>
   presetLibrary: PresetLibraryPanelProps
 }
@@ -141,13 +140,13 @@ function ComposerWorkspace(props: ComposerWorkspaceProps) {
         <ExperienceComposerInspector
           catalog={props.catalog}
           dims={props.dims}
-          dimById={props.dimById}
           conditionStrength={props.conditionStrength}
           selection={{
             mode: settings.composerMode,
             conditionId: settings.conditionId,
             presets: settings.presets,
             dimensions: settings.dimensions,
+            showWeights: props.showWeights,
             onConditionIdChange: props.setConditionId,
             onPresetsChange: props.setPresets,
             onDimensionsChange: props.setDimensions,

@@ -1,12 +1,10 @@
-/* The welcome uses the shared title page (src/shared/design/components.css). This file only keeps
- * the quiet loading state shown while the workspace chunk or evidence loads. */
+/* The welcome uses the shared view (src/shared/design/components.css). This file only keeps the
+ * quiet loading state shown while the workspace chunk or evidence loads. */
 
 .welcome-step__note {
   margin: 0;
-  color: var(--ink-3);
-  font-family: var(--font-display);
+  color: var(--ink-2);
   font-size: var(--t-18);
-  font-style: italic;
 }
 
 main.welcome-step {

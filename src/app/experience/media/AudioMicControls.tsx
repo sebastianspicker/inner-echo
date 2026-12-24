@@ -51,7 +51,7 @@ function AudioSection(props: AudioMicControlsProps) {
       {canActivate && (
         <button
           type="button"
-          className="ie-btn ie-btn--accent"
+          className="ie-btn ie-btn--primary"
           onClick={props.onEnableAudio}
           aria-label={activationLabel}
         >

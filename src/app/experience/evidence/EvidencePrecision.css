@@ -1,5 +1,4 @@
-/* Method & Evidence: a reading room. Text at a book measure, topics as a table of contents,
- * and the safety state as a colophon in the outer column. */
+/* Method & Evidence: text on the lightest grey, topics at the left, the safety state at the right. */
 
 .evidence-dialog {
   position: fixed;
@@ -11,8 +10,7 @@
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sheet);
+  border: 0;
   background: var(--sheet);
   color: var(--ink);
 }
@@ -70,10 +68,9 @@
 .evidence-nav::before {
   display: block;
   margin-bottom: var(--s-3);
-  color: var(--ink-3);
   content: "Contents";
-  font-size: var(--t-13);
-  font-weight: 700;
+  font-size: var(--t-14);
+  font-weight: 600;
 }
 
 .evidence-navList {
@@ -90,7 +87,7 @@
   min-height: 40px;
   padding: var(--s-2) var(--s-3);
   border: 0;
-  border-left: 2px solid var(--unmarked);
+  border-left: 3px solid var(--unmarked);
   border-radius: 0;
   background: transparent;
   color: var(--ink-2);
@@ -105,14 +102,14 @@
 }
 
 .evidence-navLink:hover {
-  background: var(--paper-recessed);
+  background: var(--ground);
   color: var(--ink);
 }
 
 .evidence-navLink--active {
-  border-left-color: var(--accent);
+  border-left-color: var(--ink);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .evidence-content {
@@ -124,9 +121,7 @@
 .evidence-loading,
 .evidence-error {
   color: var(--ink-2);
-  font-family: var(--font-display);
   font-size: var(--t-18);
-  font-style: italic;
 }
 
 .evidence-error {
@@ -134,7 +129,7 @@
   justify-items: start;
   gap: var(--s-3);
   padding-left: var(--s-4);
-  border-left: 3px solid var(--stop);
+  border-left: 4px solid var(--stop);
 }
 
 .evidence-error p {
@@ -146,9 +141,8 @@
 .evidence-markdown {
   max-width: 60rem;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  line-height: 1.65;
+  font-size: var(--t-18);
+  line-height: 1.6;
 }
 
 .evidence-markdown > :first-child {
@@ -162,23 +156,20 @@
 .evidence-markdown h1 {
   margin: 0 0 var(--s-5);
   font-size: clamp(var(--t-36), 4vw, var(--t-48));
-  font-weight: 300;
+  font-weight: 600;
   line-height: var(--lh-tight);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .evidence-markdown h2 {
   margin: var(--s-7) 0 var(--s-3);
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--rule);
 }
 
 .evidence-markdown h3,
 .evidence-markdown h4 {
   margin: var(--s-6) 0 var(--s-2);
-  font-family: var(--font-ui);
-  font-size: var(--t-16);
-  font-weight: 700;
+  font-size: var(--t-18);
+  font-weight: 600;
   line-height: var(--lh-ui);
 }
 
@@ -202,22 +193,21 @@
 }
 
 .evidence-markdown strong {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .evidence-markdown blockquote {
   margin: var(--s-5) 0;
   padding-left: var(--s-4);
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--control);
   color: var(--ink-2);
-  font-style: italic;
 }
 
 .evidence-markdown code {
   padding: 0.05em 0.3em;
   border-radius: 2px;
-  background: var(--paper-recessed);
-  font-family: var(--font-mono);
+  background: var(--ground);
+  font-family: var(--font-code);
   font-size: 0.78em;
   overflow-wrap: anywhere;
 }
@@ -225,7 +215,7 @@
 .evidence-markdown pre {
   overflow-x: auto;
   padding: var(--s-4);
-  background: var(--paper-recessed);
+  background: var(--ground);
   font-size: var(--t-14);
 }
 
@@ -241,7 +231,7 @@
 }
 
 .evidence-markdown a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -258,7 +248,6 @@
   margin: var(--s-5) 0;
   overflow-x: auto;
   border-collapse: collapse;
-  font-family: var(--font-ui);
   font-size: var(--t-14);
   line-height: var(--lh-ui);
 }
@@ -273,7 +262,7 @@
 
 .evidence-markdown th {
   border-bottom-color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -287,8 +276,8 @@
 
 .evidence-safety .evidence-kicker {
   margin-bottom: var(--s-3);
-  font-family: var(--font-display);
-  font-size: var(--t-22);
+  font-size: var(--t-18);
+  font-weight: 600;
 }
 
 .evidence-safety dl {
@@ -314,7 +303,7 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--t-14);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .evidence-safety p {
@@ -328,7 +317,7 @@
   padding: var(--s-3) var(--s-6);
   border-top: 1px solid var(--rule);
   color: var(--ink-3);
-  font-size: var(--t-13);
+  font-size: var(--t-14);
 }
 
 .evidence-mobileNav {
@@ -350,8 +339,6 @@
     width: 100%;
     height: 100%;
     max-height: none;
-    border: 0;
-    border-radius: 0;
   }
 
   /* Full screen here: the page's own insets do not reach a dialog. */
@@ -374,8 +361,8 @@
     padding: var(--s-3) var(--s-4);
     border-bottom: 1px solid var(--rule);
     color: var(--ink-2);
-    font-size: var(--t-13);
-    font-weight: 700;
+    font-size: var(--t-14);
+    font-weight: 600;
   }
 
   .evidence-mobileNav select {

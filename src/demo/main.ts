@@ -3,6 +3,7 @@ import './demo.css'
 type DemoPhase = 'welcome' | 'setup' | 'active'
 
 type Profile = {
+  id: string
   name: string
 }
 
@@ -23,7 +24,7 @@ type DemoState = {
 // Profile copy lives in demo/index.html; `npm run conditions:validate` checks it against the catalog.
 const profiles: Profile[] = Array.from(
   document.querySelectorAll<HTMLButtonElement>('[data-profile]'),
-  (row) => ({ name: row.dataset.profile ?? '' }),
+  (row) => ({ id: row.dataset.profileId ?? '', name: row.dataset.profile ?? '' }),
 )
 
 const initialState = (): DemoState => ({
@@ -84,13 +85,53 @@ function renderVisibility(active: boolean) {
   setVisible('[data-action="save"]', active)
 }
 
-function renderStage(active: boolean, profile: Profile) {
-  const stage = getRequiredElement<HTMLElement>('[data-stage]')
-  stage.classList.toggle('is-active', active)
-  setReadout(
-    '[data-feed-readout]',
-    active ? 'Simulated feed · 1280×720' : 'Demo preview · no device access',
+/** A session shows the photograph and, right of the seam, the still of the selected profile. */
+function renderPicture(active: boolean, profile: Profile): boolean {
+  let isAltered = false
+  for (const picture of document.querySelectorAll<HTMLImageElement>('[data-picture]')) {
+    const id = picture.dataset.picture
+    picture.hidden = !active || (id !== '' && id !== profile.id)
+    if (id !== '' && !picture.hidden) isAltered = true
+  }
+  setVisible('[data-stage-idle]', !active)
+  setVisible('[data-seam-line]', isAltered)
+  setVisible('[data-seam-control]', isAltered)
+  return isAltered
+}
+
+/** Says which side of the seam is plain, so the profile name never captions the plain side. */
+function renderStageNote(isAltered: boolean) {
+  const plain = Number(getRequiredElement<HTMLInputElement>('#demo-seam').value)
+  const note = 'A metaphor, not a measurement. An interpretation, not a reproduction.'
+  const side =
+    plain >= 100
+      ? 'Showing only the plain photograph. '
+      : 'Left of the line, the plain photograph. '
+  getRequiredElement<HTMLElement>('[data-stage-note]').textContent =
+    isAltered && plain > 0 ? side + note : note
+}
+
+/** The seam and the slider fills are styles set from script; the CSP refuses style attributes. */
+function renderSeam(input: HTMLInputElement) {
+  const target = document.querySelector<HTMLElement>(`[data-seam-target="${input.id}"]`)
+  target?.style.setProperty('--seam', `${input.value}%`)
+  input.setAttribute(
+    'aria-valuetext',
+    `${input.value}% plain, ${100 - Number(input.value)}% with effects`,
   )
+}
+
+function feedReadout(active: boolean, isAltered: boolean): string {
+  if (!active) return 'Demo preview, no device access'
+  return isAltered
+    ? 'Simulated feed: a still from the live app at 100% intensity, Safe Mode on'
+    : 'Simulated feed: a plain photograph, no effects'
+}
+
+function renderStage(active: boolean, profile: Profile) {
+  const isAltered = renderPicture(active, profile)
+  renderStageNote(isAltered)
+  setReadout('[data-feed-readout]', feedReadout(active, isAltered))
   getRequiredElement<HTMLElement>('[data-stage-profile]').textContent = active
     ? profile.name
     : 'Ready to simulate'
@@ -135,6 +176,7 @@ function renderControls(profile: Profile, active: boolean) {
         >
       ]
     input.value = String(value)
+    input.style.setProperty('--fill', `${value}%`)
     getRequiredElement<HTMLOutputElement>(`[data-output="${input.dataset.range}"]`).value =
       input.dataset.range === 'intensity' ? `${value}%` : formatWeight(value)
   }
@@ -255,6 +297,10 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('input', (event) => {
   const input = event.target as HTMLInputElement
+  if (input.matches('[data-seam]')) {
+    renderSeam(input)
+    render()
+  }
   if (!input.matches('[data-range]')) return
 
   const key = input.dataset.range as keyof Pick<
@@ -264,4 +310,5 @@ document.addEventListener('input', (event) => {
   updateState({ [key]: Number(input.value) })
 })
 
+for (const input of document.querySelectorAll<HTMLInputElement>('[data-seam]')) renderSeam(input)
 render()

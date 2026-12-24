@@ -13,12 +13,13 @@ const CAMERA_DEVICE_DISCONNECTED_MESSAGE =
 const CAMERA_PLAYBACK_FAILED_MESSAGE =
   'The camera could not start playback. Please try clicking anywhere on the page and then restarting the camera.'
 
+/** Follows the word "Camera" in the header. */
 const STATE_LABELS: Record<CameraState, string> = {
   idle: 'Ready',
-  requesting: 'Requesting access…',
+  requesting: 'Requesting access',
   active: 'Active',
   denied: 'Permission needed',
-  error: 'Camera error',
+  error: 'Error',
 }
 
 const CAMERA_ERROR_MESSAGES: Record<string, string> = {

@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react'
+import { cssVariable } from './SeamSlider'
 import { useCommitOnRelease } from './useCommitOnRelease'
 
 function liveInputProps(value: number, onChange: (value: number) => void) {
@@ -65,6 +66,7 @@ export function LabeledSlider({
         step={step}
         aria-valuetext={valueText}
         aria-describedby={descriptionId}
+        style={cssVariable('--fill', max > min ? (shown - min) / (max - min) : 0)}
         {...controlProps}
       />
       <span className="composer__slider-val">{valueText}</span>

@@ -14,6 +14,8 @@ import { PresetLibraryPanel, type PresetLibraryPanelProps } from '../presets/Pre
 import { ExperienceDimensionList } from './ExperienceDimensionList'
 import { EvidenceButton } from './EvidenceButton'
 import { EvidenceGrade } from './EvidenceGrade'
+import { Still } from './Still'
+import { STILLS_NOTE } from './stills'
 import { filterCatalog, strengthBadge } from './selection'
 
 interface ExperienceComposerInspectorSelection {
@@ -21,6 +23,8 @@ interface ExperienceComposerInspectorSelection {
   conditionId: string
   presets: SelectedPreset[]
   dimensions: SelectedDimension[]
+  /** During a session the weights stand beside the picture, not in the list. */
+  showWeights: boolean
   onConditionIdChange: (id: string) => void
   onPresetsChange: (next: SelectedPreset[]) => void
   onDimensionsChange: (next: SelectedDimension[]) => void
@@ -38,7 +42,6 @@ interface ExperienceComposerInspectorControls {
 interface ExperienceComposerInspectorProps {
   catalog: CatalogEntry[] | null
   dims: ExperienceDimensionDef[]
-  dimById: Map<string, ExperienceDimensionDef>
   conditionStrength: Record<string, string>
   selection: ExperienceComposerInspectorSelection
   controls: ExperienceComposerInspectorControls
@@ -82,18 +85,19 @@ function FilterControl(props: FilterControlProps) {
 }
 
 interface InspectorSelectionProps
-  extends Omit<ExperienceComposerInspectorProps, 'controls' | 'presetLibrary'> {
+  extends Omit<
+    ExperienceComposerInspectorProps,
+    'catalog' | 'dims' | 'controls' | 'presetLibrary'
+  > {
   filteredCatalog: CatalogEntry[]
   filteredDims: ExperienceDimensionDef[]
-  presetIds: Set<string>
-  dimIds: Set<string>
 }
 
 function CuratedSelection(props: InspectorSelectionProps) {
   const currentConditionBadge = strengthBadge(props.conditionStrength[props.selection.conditionId])
   if (props.selection.mode !== 'preset') return null
   return (
-    <div className="composer__section">
+    <div className="composer__section composer__section--curated">
       <CuratedProfilePicker
         catalog={props.filteredCatalog}
         value={props.selection.conditionId}
@@ -106,6 +110,8 @@ function CuratedSelection(props: InspectorSelectionProps) {
           onOpen={props.onOpenEvidence}
         />
       </div>
+      <Still id={props.selection.conditionId} />
+      <p className="composer__hint">{STILLS_NOTE}</p>
     </div>
   )
 }
@@ -116,9 +122,8 @@ function DimensionSelection(props: InspectorSelectionProps) {
     <>
       <ExperienceDimensionList
         dims={props.filteredDims}
-        dimById={props.dimById}
-        dimIds={props.dimIds}
         dimensions={props.selection.dimensions}
+        showWeights={props.selection.showWeights}
         onDimensionsChange={props.selection.onDimensionsChange}
         onOpenEvidence={props.onOpenEvidence}
       />
@@ -138,8 +143,8 @@ function InspectorSelection(props: InspectorSelectionProps) {
       {props.selection.mode === 'multimorbid' && (
         <ProfileBlendList
           catalog={props.filteredCatalog}
-          presetIds={props.presetIds}
           presets={props.selection.presets}
+          showWeights={props.selection.showWeights}
           conditionStrength={props.conditionStrength}
           onPresetsChange={props.selection.onPresetsChange}
           onOpenEvidence={props.onOpenEvidence}
@@ -153,7 +158,6 @@ function InspectorSelection(props: InspectorSelectionProps) {
 export function ExperienceComposerInspector({
   catalog,
   dims,
-  dimById,
   conditionStrength,
   selection,
   controls,
@@ -167,19 +171,12 @@ export function ExperienceComposerInspector({
     [catalog, conditionQuery, selection.conditionId],
   )
   const filteredDims = useFilteredDimensions(dims, dimensionQuery)
-  const presetIds = new Set(selection.presets.map((preset) => preset.profileId))
-  const dimIds = new Set(selection.dimensions.map((dimension) => dimension.dimensionId))
   const selectionProps = {
-    catalog,
-    dims,
-    dimById,
     conditionStrength,
     selection,
     onOpenEvidence,
     filteredCatalog,
     filteredDims,
-    presetIds,
-    dimIds,
   }
 
   return (

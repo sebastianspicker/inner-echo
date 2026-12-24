@@ -4,37 +4,19 @@
   }
 }
 
-@media (max-width: 960px) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-6);
-  }
-
-  .stage {
-    position: static;
-  }
-
+@media (max-width: 900px) {
   .control-rail {
-    padding-top: var(--s-4);
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
+    padding-left: var(--gutter);
   }
 }
 
 @media (max-width: 640px) {
-  .ie-masthead__note {
+  .ie-masthead .ie-masthead__note {
     display: none;
   }
 
   .topbar {
     flex-wrap: wrap;
-    gap: var(--s-2);
-    padding-block: calc(var(--s-3) + env(safe-area-inset-top)) var(--s-3);
-  }
-
-  .brand {
-    font-size: var(--t-18);
   }
 
   .topbar-actions {
@@ -44,9 +26,5 @@
 
   .topbar-actions .ie-btn--danger {
     flex: 1 1 100%;
-  }
-
-  .stage-frame {
-    aspect-ratio: 4 / 3;
   }
 }

@@ -3,16 +3,12 @@
 .ie-errorBoundary {
   width: min(40rem, calc(100% - 32px));
   margin: max(var(--s-7), 14vh) auto var(--s-8);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--rule);
 }
 
 .ie-errorBoundaryTitle {
   margin: 0 0 var(--s-4);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(var(--t-36), 5vw, var(--t-48));
-  font-weight: 300;
+  font-size: clamp(var(--t-28), 5vw, var(--t-48));
+  font-weight: 600;
   line-height: var(--lh-tight);
 }
 
@@ -27,28 +23,9 @@
 .ie-errorBoundaryMessage {
   margin: 0 0 var(--s-6);
   padding: var(--s-3) var(--s-4);
-  border-left: 3px solid var(--rule-strong);
-  background: var(--paper-recessed);
+  background: var(--field);
   color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
+  font-family: var(--font-code);
+  font-size: var(--t-14);
   overflow-wrap: anywhere;
-}
-
-.ie-errorBoundaryAction {
-  min-width: 10rem;
-  min-height: 48px;
-  padding: 10px 20px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--accent-ink);
-  cursor: pointer;
-  font-size: var(--t-16);
-  font-weight: 600;
-}
-
-.ie-errorBoundaryAction:hover {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
 }

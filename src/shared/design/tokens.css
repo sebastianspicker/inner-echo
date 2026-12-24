@@ -1,39 +1,35 @@
 /*
- * Inner Echo design tokens: "Dark Instrument".
+ * Inner Echo design tokens: "Grey Card".
  * Shared by the live app (src/index.css) and the device-free demo (src/demo/demo.css).
- * One theme only: a graphite ground, off-white ink, the brand mint as the single accent, and
- * vermilion reserved for Stop Everything and errors.
- * Fonts are self-hosted (CSP font-src falls back to 'self'); Geist and Geist Mono are SIL OFL 1.1.
+ * The page is a neutral grey without any hue, the surround used for judging photographs, so a
+ * small shift in the picture's colour or contrast stays visible. One colour, --altered, means
+ * "chosen, or changed by the app"; --stop belongs to Stop Everything and errors.
+ * Fonts are self-hosted (CSP font-src falls back to 'self'); Schibsted Grotesk is SIL OFL 1.1.
  */
 
 @font-face {
-  font-family: "Geist";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("./fonts/geist-variable.woff2") format("woff2");
+  src: url("./fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 100 900;
+  font-family: "Schibsted Grotesk";
+  font-style: italic;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("./fonts/geist-mono-variable.woff2") format("woff2");
+  src: url("./fonts/schibsted-grotesk-latin-wght-italic.woff2") format("woff2");
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Type families: Geist carries every word; Geist Mono carries numerals, readouts, and the
-   * mirror's caption so values align and never jitter. */
-  --font-display: "Geist", "Segoe UI", system-ui, sans-serif;
-  --font-ui: "Geist", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Type scale (px). */
-  --t-12: 0.75rem;
-  --t-13: 0.8125rem;
+  /* Type scale (px). Nothing is set below 14. */
   --t-14: 0.875rem;
   --t-16: 1rem;
   --t-18: 1.125rem;
@@ -41,13 +37,11 @@
   --t-28: 1.75rem;
   --t-36: 2.25rem;
   --t-48: 3rem;
-  --lh-tight: 1.02;
-  --lh-title: 1.12;
-  --lh-ui: 1.45;
-  --lh-read: 1.6;
-  --measure: 64ch;
-  --track-display: -0.035em;
-  --track-title: -0.02em;
+  --lh-tight: 1.06;
+  --lh-title: 1.2;
+  --lh-ui: 1.4;
+  --lh-read: 1.55;
+  --measure: 62ch;
 
   /* Spacing: a 4px base that doubles through the larger steps. */
   --s-1: 4px;
@@ -59,42 +53,37 @@
   --s-7: 48px;
   --s-8: 64px;
   --s-9: 96px;
+  --gutter: clamp(var(--s-4), 3vw, 40px);
+  --head: 64px;
 
-  /* Colour roles: graphite, not black; neutral greys with no blue cast. */
-  --paper: #0f1112;
-  --paper-recessed: #171a1c;
-  --sheet: #141719;
-  --ink: #e7e9e8;
-  --ink-2: #b5bbba;
-  --ink-3: #8d9493;
-  --rule: #24292b;
-  --rule-strong: #3a4144;
-  --rule-control: #687174;
+  /* Greys: every one is hueless. Text ratios on --ground: ink 11.5, ink-2 7.7, ink-3 6.1. */
+  --ground: #cacaca;
+  --recess: #bdbdbd;
+  --field: #dedede;
+  --sheet: #e6e6e6;
+  --ink: #111111;
+  --ink-2: #333333;
+  --ink-3: #424242;
+  --rule: #a3a3a3;
+  --control: #666666;
+  --on-ink: #ffffff;
   /* The marker line of an option that is not selected. */
   --unmarked: transparent;
-  --accent: #8cc7ba;
-  --accent-hover: #a9d8cd;
-  --accent-ink: #0b1a17;
-  --accent-wash: #15231f;
-  --stop: #e5684f;
-  --stop-hover: #ee8570;
-  --stop-ink: #1c0905;
-  --stop-wash: #2a1612;
-  /* Caution washes are paper, not a second hue: one palette, one accent. */
-  --caution-wash: var(--paper-recessed);
-  --plate: #08090a;
-  --plate-ink: #e7e9e8;
-  --plate-ink-2: #b5bbba;
-  --backdrop: rgb(5 6 7 / 0.78);
-  --selection: #24403a;
 
-  /* Shape: one rule. Everything is 4px; switch tracks alone stay round, by convention. */
-  --radius-control: 4px;
-  --radius-check: 3px;
-  --radius-sheet: 4px;
-  --radius-switch: 999px;
+  /* The surround of the picture: white text only (6.9), no coloured controls. */
+  --surround: #5a5a5a;
+  --on-surround: #ffffff;
+  --on-surround-2: #e6e6e6;
 
-  /* Motion: small, slow, and only on opacity/transform. */
+  --altered: #2a1fd0;
+  --stop: #a81c0c;
+  --stop-hover: #861507;
+  --backdrop: rgb(17 17 17 / 0.6);
+
+  /* Shape: pictures are square, controls are 6px, switches and beads are round. */
+  --radius: 6px;
+  --round: 999px;
+
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --d-fast: 140ms;
   --d-base: 220ms;

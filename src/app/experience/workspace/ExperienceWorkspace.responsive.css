@@ -1,5 +1,5 @@
-/* Tablet keeps two columns with a narrower panel; below 900px the page becomes one reading column
- * with its own order and a stop bar that never scrolls away. */
+/* Below 900px the page is one column. In setup the start action is a bar that never scrolls away;
+ * live, the header carries Evidence and Stop and the picture comes first. */
 
 @media (min-width: 901px) {
   .ie-workspaceNav {
@@ -11,109 +11,77 @@
   .ie-headerStatus {
     display: none;
   }
-
-  .ie-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 22rem);
-    gap: var(--s-6);
-  }
-
-  .ie-layout--live {
-    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  }
 }
 
 @media (max-width: 900px) {
-  .ie-main {
-    padding-top: var(--s-5);
+  /* The start bar covers the page's lower edge; a control reached by keyboard must clear it. */
+  html:has(.ie-layout--setup) {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
-  .ie-layout,
-  .ie-layout--live {
+  .ie-layout--setup {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    padding-bottom: 128px;
   }
 
-  .ie-panel {
+  .ie-layout--setup > .ie-rail {
     position: static;
     max-height: none;
-    margin-top: var(--s-7);
-    padding-top: var(--s-4);
-    padding-left: 0;
+    margin-inline: 0;
+    padding-inline: 0;
     overflow: visible;
+  }
+
+  .ie-layout--setup .ie-previewStart {
+    position: fixed;
+    z-index: 15;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: var(--s-3) calc(var(--gutter) + env(safe-area-inset-right))
+      calc(var(--s-3) + env(safe-area-inset-bottom)) calc(var(--gutter) + env(safe-area-inset-left));
+    background: var(--ground);
     border-top: 1px solid var(--rule);
-    border-left: 0;
   }
 
-  .ie-layout--live > .ie-panel {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .ie-layout--live > .ie-choiceColumn {
-    margin-top: var(--s-5);
-    padding-top: var(--s-5);
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .ie-subtitle {
+  .ie-layout--setup .ie-previewStart .ie-hint {
     display: none;
   }
 
-  .ie-stage {
-    max-height: 60vh;
+  .ie-layout--live .ie-surround,
+  .ie-layout--live .ie-panel,
+  .ie-layout--live > .ie-choiceColumn {
+    grid-row: auto;
+    grid-column: 1;
+    padding-inline: var(--gutter);
   }
 }
 
 @media (max-width: 560px) {
-  .ie-header {
-    min-height: 56px;
-    gap: var(--s-3);
-  }
-
-  .ie-brandMark {
-    width: 22px;
-    height: 22px;
-  }
-
-  .ie-title {
-    font-size: var(--t-18);
-  }
-
-  .ie-headerRight {
-    margin-left: auto;
+  .ie-masthead .ie-masthead__note {
+    display: none;
   }
 
   .ie-actions .ie-btn {
     padding-inline: var(--s-3);
-    font-size: var(--t-14);
   }
 
-  /* While media runs, the header becomes a stop bar: Evidence and Stop split the width. */
-  .ie-header:has(.ie-btn--danger) .ie-brandCopy {
+  /* While media runs, the header becomes a stop bar: Evidence and Stop share the width. */
+  .ie-header:has(.ie-btn--danger) .ie-masthead__brand {
     display: none;
   }
 
   .ie-header:has(.ie-btn--danger) .ie-headerRight,
-  .ie-header:has(.ie-btn--danger) .ie-actions {
+  .ie-header:has(.ie-btn--danger) .ie-actions,
+  .ie-header:has(.ie-btn--danger) .ie-btn--danger {
     flex: 1;
-  }
-
-  .ie-header:has(.ie-btn--danger) .ie-actions .ie-btn--danger {
-    flex: 1;
-  }
-
-  .ie-workspaceIntro h1 {
-    font-size: var(--t-36);
   }
 
   .ie-workspaceIntro p {
     font-size: var(--t-16);
   }
 
-  .ie-stage {
+  .ie-layout--live .ie-stage {
     aspect-ratio: 4 / 3;
   }
 }

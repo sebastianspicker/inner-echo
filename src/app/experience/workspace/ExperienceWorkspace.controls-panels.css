@@ -1,83 +1,50 @@
-/* The outer column: comfort, preview, sound, and profile controls, separated by rules, not boxes. */
+/* Comfort, sound, and profile controls, plus the notices. Space separates them, not boxes. */
 
 .ie-panel {
-  position: sticky;
-  top: 88px;
   display: flex;
   min-width: 0;
-  max-height: calc(100dvh - 104px);
   flex-direction: column;
-  gap: 0;
-  padding-left: clamp(var(--s-5), 3vw, var(--s-7));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border-left: 1px solid var(--rule);
-  scroll-margin-top: 88px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
-}
-
-.ie-layout--live > .ie-panel {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.ie-panel > * {
-  padding-block: var(--s-5);
-}
-
-.ie-panel > * + * {
-  border-top: 1px solid var(--rule);
-}
-
-.ie-layout--setup .ie-panel > * {
-  padding-block: 20px;
-}
-
-.ie-panel > :first-child {
-  padding-top: 0;
+  gap: var(--s-5);
 }
 
 .ie-panelSection,
-.ie-safety {
+.ie-safety,
+.ie-selected {
+  min-width: 0;
   margin: 0;
-  border-radius: 0;
-  background: transparent;
 }
 
 fieldset.ie-panelSection {
-  border-inline: 0;
-  border-bottom: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Disclosures follow each other as one list. */
+details.ie-panelSection {
+  border-top: 1px solid var(--rule);
+}
+
+details.ie-panelSection + details.ie-panelSection {
+  margin-top: calc(-1 * var(--s-5));
 }
 
 .ie-panelBody {
-  padding-top: var(--s-3);
-  animation: ie-reveal var(--d-base) var(--ease) both;
+  padding-block: var(--s-2) var(--s-5);
 }
 
-/* Comfort ------------------------------------------------------------------------------------- */
-
-.ie-safety {
-  display: flex;
-  flex-direction: column;
+.ie-safety,
+.ie-selected {
+  display: grid;
   gap: var(--s-4);
 }
 
-/* Live: the plate leads the column; it holds no controls, so focus order is unaffected. */
-.ie-layout--live .ie-previewSection {
-  order: -1;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.ie-layout--live .ie-safety {
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--rule);
+.ie-selected {
+  gap: var(--s-3);
 }
 
 .ie-safety__heading {
   display: grid;
-  gap: var(--s-2);
+  gap: var(--s-1);
 }
 
 .ie-safety__heading p {
@@ -91,10 +58,6 @@ fieldset.ie-panelSection {
 .ie-controlSubgroup {
   display: flex;
   flex-direction: column;
-}
-
-.ie-safety__controls,
-.ie-controlGroup {
   gap: var(--s-4);
 }
 
@@ -105,7 +68,6 @@ fieldset.ie-panelSection {
 }
 
 .ie-controlSubgroup {
-  gap: var(--s-4);
   margin: 0;
   padding: var(--s-5) 0 0;
   border: 0;
@@ -118,7 +80,7 @@ fieldset.ie-panelSection {
 .composer__slider {
   display: grid;
   align-items: center;
-  gap: var(--s-2) var(--s-3);
+  gap: var(--s-1) var(--s-3);
 }
 
 .ie-control--range,
@@ -136,20 +98,14 @@ fieldset.ie-panelSection {
 
 .ie-control--toggle {
   min-height: var(--target);
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
   gap: var(--s-3);
   cursor: pointer;
 }
 
-.ie-control--toggle > input {
-  margin-top: 1px;
-}
-
-.ie-controlLabel,
 .ie-control > span:first-of-type,
 .composer__slider > span:first-child {
-  color: var(--ink);
   font-size: var(--t-16);
   font-weight: 600;
   line-height: 1.35;
@@ -167,18 +123,16 @@ fieldset.ie-panelSection {
 
 .composer__slider-val {
   min-width: 4ch;
-  color: var(--ink-2);
-  font-family: var(--font-display);
+  align-self: start;
   font-size: var(--t-18);
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: right;
 }
 
 .ie-controlStatus {
   margin: 0;
   color: var(--ink-2);
-  font-size: var(--t-14);
   font-weight: 600;
 }
 
@@ -198,57 +152,54 @@ fieldset.ie-panelSection {
 
 .ie-controlOptions .ie-control--toggle {
   display: inline-flex;
-  min-height: 40px;
   align-items: center;
   gap: var(--s-2);
   padding: 0 var(--s-4) 0 var(--s-3);
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-control);
-  font-size: var(--t-14);
+  border: 1.5px solid var(--control);
+  border-radius: var(--radius);
 }
 
 .ie-controlOptions .ie-control--toggle:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+  border-color: var(--ink);
+  background: var(--field);
 }
 
-.ie-controlGroup > .ie-btn {
-  align-self: flex-start;
-}
-
-.ie-controlGroup > .ie-btn--accent,
-.ie-controlSubgroup > .ie-btn--accent {
-  align-self: stretch;
-}
-
-.ie-controlSubgroup > .ie-btn {
+.ie-controlGroup > .ie-btn:not(.ie-btn--primary),
+.ie-controlSubgroup > .ie-btn:not(.ie-btn--primary) {
   align-self: flex-start;
 }
 
 .ie-inlineError {
   margin: 0;
   padding: var(--s-3) var(--s-4);
-  border-left: 3px solid var(--stop);
-  background: var(--stop-wash);
-  color: var(--ink);
-  font-size: var(--t-14);
+  border-left: 4px solid var(--stop);
+  background: var(--field);
+  font-size: var(--t-16);
 }
 
-/* Notices: a ruled box on the recessed ground. Only errors carry a colour, the stop vermilion. */
+.ie-noteList {
+  margin: 0;
+  padding: 0 0 var(--s-4) var(--s-5);
+  color: var(--ink-2);
+  line-height: var(--lh-read);
+}
+
+/* Notices: a lighter field. Only errors carry a colour, as a bar at the edge. */
+
+.ie-notices {
+  padding-inline: var(--gutter);
+}
 
 .ie-callout {
-  position: relative;
   width: 100%;
   margin: 0 0 var(--s-4);
   padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sheet);
-  background: var(--paper-recessed);
+  border-left: 4px solid var(--control);
+  background: var(--field);
 }
 
 .ie-callout--error {
-  border-color: var(--stop);
-  background: var(--stop-wash);
+  border-left-color: var(--stop);
 }
 
 /* For notices whose place in the page may be scrolled away. Not modal: Stop stays reachable. */
@@ -262,53 +213,29 @@ fieldset.ie-panelSection {
   margin: 0 auto;
 }
 
-.ie-callout--warn {
-  border-color: var(--rule-strong);
-  background: var(--caution-wash);
-}
-
-.ie-callout--safety > .ie-summary {
-  min-height: 32px;
-  color: var(--ink);
-}
-
 .ie-calloutTitle {
   margin-bottom: 2px;
-  color: var(--ink);
   font-size: var(--t-16);
-  font-weight: 500;
-}
-
-.ie-calloutBody,
-.ie-calloutList {
-  max-width: 80ch;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: var(--t-14);
-  line-height: var(--lh-read);
-}
-
-.ie-calloutBody .ie-inlineAction {
   font-weight: 600;
 }
 
-.ie-calloutList {
-  padding: var(--s-2) 0 var(--s-1) var(--s-5);
+.ie-calloutBody {
+  max-width: 80ch;
+  color: var(--ink-2);
+  line-height: var(--lh-ui);
 }
 
 .ie-subsectionTitle {
   margin: var(--s-3) 0 var(--s-2);
-  color: var(--ink-2);
-  font-size: var(--t-13);
-  font-weight: 700;
+  font-size: var(--t-14);
+  font-weight: 600;
 }
 
 .ie-codeList {
   margin: 0;
   padding-left: var(--s-5);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--t-12);
+  font-family: var(--font-code);
+  font-size: var(--t-14);
 }
 
 .ie-toggle {

@@ -1,12 +1,6 @@
-/* Demo-only pieces of the welcome. The title page itself is the shared one
- * (src/shared/design/components.css), so the demo and the live app open identically. */
-
-body [hidden] {
-  display: none;
-}
+/* Demo-only text actions. The welcome itself is the shared view (src/shared/design/components.css). */
 
 .text-button {
   min-height: 32px;
   font-size: var(--t-14);
-  font-weight: 600;
 }

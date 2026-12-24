@@ -1,22 +1,16 @@
-/* The pattern list is set like an index: an entry, its gloss, and an evidence grade. */
+/* The chooser is a contact sheet: each effect as a still, its name, and how well it is sourced. */
 
-.composer,
 .composer__workspace,
 .composer__inspector,
 .composer__section,
-.composer__list,
 .composer__advanced-body {
   display: flex;
   flex-direction: column;
 }
 
-.composer {
-  gap: var(--s-4);
-}
-
 .composer__workspace,
 .composer__inspector {
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .composer__section {
@@ -27,31 +21,28 @@
   gap: var(--s-3);
 }
 
+.composer__section--curated {
+  max-width: 34rem;
+}
+
 .composer__list {
-  gap: 0;
-  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: var(--s-5) var(--s-4);
 }
 
 .composer__advanced-body {
   gap: var(--s-4);
+  max-width: 34rem;
   padding: var(--s-2) 0 var(--s-5);
-  animation: ie-reveal var(--d-base) var(--ease) both;
 }
 
-.composer__hint {
+.composer__advanced-body .composer__hint,
+.composer__section--curated .composer__hint {
   max-width: var(--measure);
-  line-height: var(--lh-read);
 }
 
-.composer__title {
-  margin: 0;
-  padding: 0;
-  color: var(--ink-2);
-  font-size: var(--t-14);
-  font-weight: 700;
-}
-
-/* Mode: three typeset tabs on a rule. */
+/* Mode: three words on a line, the current one underlined in ink. */
 
 .composer__mode {
   display: flex;
@@ -60,7 +51,6 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--rule);
 }
 
 .composer__mode .composer__toggle {
@@ -68,15 +58,11 @@
   display: flex;
   min-height: var(--target);
   align-items: center;
-  margin-bottom: -1px;
-  border-bottom: 2px solid var(--unmarked);
+  border-bottom: 3px solid var(--unmarked);
   color: var(--ink-3);
   cursor: pointer;
-  font-size: var(--t-16);
+  font-size: var(--t-18);
   font-weight: 600;
-  transition:
-    color var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease);
 }
 
 .composer__modeInput {
@@ -96,7 +82,7 @@
 }
 
 .composer__mode .composer__toggle:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -111,7 +97,7 @@
 .composer__filter input {
   width: 100%;
   min-width: 0;
-  max-width: 28rem;
+  max-width: 24rem;
 }
 
 .composer__filterCount {
@@ -121,134 +107,117 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Rows. */
+/* Tiles. */
 
 .composer__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
   gap: var(--s-2);
-  padding: var(--s-4) 0 var(--s-4) var(--s-4);
-  border-bottom: 1px solid var(--rule);
-  border-left: 2px solid var(--unmarked);
-  transition:
-    background-color var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease);
-}
-
-.composer__row:hover {
-  background: var(--paper-recessed);
-}
-
-.composer__row:has(.composer__row-main input:checked) {
-  border-left-color: var(--accent);
-  background: var(--sheet);
 }
 
 .composer__row-main {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: var(--s-1) var(--s-4);
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--s-1) var(--s-2);
   align-items: start;
   cursor: pointer;
 }
 
-.composer__row-main input[type="checkbox"] {
-  margin-top: 6px;
+.composer__still {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--s-1);
+  overflow: hidden;
+  background: var(--surround);
+  color: var(--on-surround);
+}
+
+.composer__still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The same line as the live seam, where the plain half ends. */
+.composer__still:not(.composer__still--motion)::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--on-surround);
+  content: "";
+}
+
+.composer__still--motion {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s-3);
+  font-size: var(--t-14);
+  line-height: var(--lh-ui);
+}
+
+.composer__row-main:hover .composer__still {
+  outline: 2px solid var(--ink);
+}
+
+.composer__row-main:has(input:checked) .composer__still {
+  outline: 4px solid var(--altered);
 }
 
 .composer__row-title {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--t-22);
+  font-size: var(--t-18);
+  font-weight: 600;
   line-height: 1.25;
 }
 
-.composer__row-main:has(input:checked) .composer__row-title {
-  color: var(--accent);
-}
-
 .composer__row-sub {
-  grid-column: 2;
-  max-width: 52ch;
+  grid-column: 1 / -1;
   color: var(--ink-2);
-  font-size: var(--t-16);
+  font-size: var(--t-14);
   line-height: var(--lh-ui);
+  overflow-wrap: anywhere;
 }
 
 .composer__row-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--s-1) var(--s-4);
-  padding-left: calc(20px + var(--s-4));
+  gap: var(--s-1) var(--s-3);
+  font-size: var(--t-14);
 }
 
-.composer__section > .composer__row-meta {
-  padding-left: 0;
-}
-
-.composer__row .composer__slider {
-  max-width: 28rem;
-  margin: var(--s-2) 0 0 calc(20px + var(--s-4));
-}
-
-/* Evidence grade: a labelled word in mono, never a tally and never colour alone. */
+/* Evidence grade: always a word, never a colour. */
 
 .composer__badge {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--s-2);
   color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--t-13);
 }
 
 .composer__badge::before {
-  color: var(--ink-3);
-  content: "Grade" / "";
+  content: "Grade " / "";
 }
 
 .composer__evidenceBtn {
   min-height: 24px;
-  font-size: var(--t-14);
-  font-weight: 600;
 }
 
 .composer__empty {
-  margin: 0;
-  padding: var(--s-6) 0;
-  color: var(--ink-3);
+  padding: var(--s-4) 0;
 }
 
-.composer__summary {
-  padding-top: var(--s-2);
-  color: var(--ink-2);
-  font-size: var(--t-14);
-}
-
-.composer__summary ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-1) var(--s-5);
-  margin: var(--s-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.composer__summary strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Disclosures in the composer. */
+/* Disclosures below the chooser. */
 
 .composer__advanced {
   border-top: 1px solid var(--rule);
 }
 
 .composer__advanced + .composer__advanced {
-  margin-top: calc(-1 * var(--s-5));
+  margin-top: calc(-1 * var(--s-4));
 }
 
 .composer__quick-buttons {
@@ -257,76 +226,30 @@
   gap: var(--s-2);
 }
 
-/* Framing above the list: the loaded description, then the standing caveat. */
+/* What the current interpretation is, and the standing caveat. */
 
 .ie-experienceFraming {
   display: grid;
   gap: var(--s-2);
   max-width: var(--measure);
-  margin: 0;
-}
-
-.ie-experienceFraming > .ie-gloss {
-  margin: 0;
-  color: var(--ink);
 }
 
 .ie-experienceFraming .composer__advanced {
   border-top: 0;
 }
 
-.ie-experienceFraming .composer__advanced > summary {
-  justify-content: flex-start;
-  min-height: 40px;
-  color: var(--accent);
-  font-size: var(--t-14);
+.ie-layout--live .ie-experienceFraming {
+  margin-top: var(--s-5);
 }
 
-.ie-experienceFraming .composer__advanced > summary::after {
-  color: var(--accent);
-}
-
-.ie-experienceFraming .composer__advanced > .composer__hint {
-  padding-bottom: var(--s-2);
-}
-
-/* Wide screens: title, gloss, and grade in three columns, like an index with notes. */
-
-@media (min-width: 1200px) {
-  .ie-layout--setup .composer__row {
-    grid-template-columns: minmax(0, 1fr) 7.5rem;
-    column-gap: var(--s-5);
-  }
-
-  .ie-layout--setup .composer__row-main {
-    grid-template-columns: 20px minmax(9rem, 0.75fr) minmax(0, 1.25fr);
-  }
-
-  .ie-layout--setup .composer__row-sub {
-    grid-column: 3;
-    padding-top: 4px;
-  }
-
-  .ie-layout--setup .composer__row-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-1);
-    padding: 6px 0 0;
-  }
-
-  .composer__row .composer__slider {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Narrow columns (live outer column, phones): three equal cells whose labels may take two lines. */
+/* Narrow columns: three equal cells whose labels may take two lines. */
 .ie-layout--live .composer__mode {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 var(--s-3);
 }
 
-.ie-layout--live .composer__mode .composer__toggle {
+.ie-layout--live .composer__toggle {
   padding-block: var(--s-2);
   font-size: var(--t-14);
   line-height: 1.25;
@@ -334,26 +257,33 @@
 
 @media (max-width: 560px) {
   .composer__mode {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 var(--s-3);
+    gap: 0 var(--s-4);
   }
 
   .composer__mode .composer__toggle {
-    padding-block: var(--s-2);
+    max-width: 6.5rem;
+    padding-block: var(--s-1);
     font-size: var(--t-14);
     line-height: 1.25;
   }
 
-  .composer__row {
-    padding-left: var(--s-3);
+  .composer__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-3);
   }
 
   .composer__row-title {
-    font-size: var(--t-18);
+    font-size: var(--t-16);
+    overflow-wrap: break-word;
+  }
+}
+
+@media (forced-colors: active) {
+  .composer__still--motion {
+    border: 1px solid CanvasText;
   }
 
-  .composer__row-sub {
-    font-size: var(--t-14);
+  .composer__row-main:has(input:checked) .composer__still {
+    outline-color: Highlight;
   }
 }

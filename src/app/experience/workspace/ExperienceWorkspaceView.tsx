@@ -2,17 +2,18 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { AudioMicControls } from '../media/AudioMicControls'
 import { CameraHeader } from '../media/CameraHeader'
-import { CameraStage } from '../media/CameraStage'
 import { ComposerReport } from '../composer/ComposerReport'
 import { DebugPanel } from '../debug/DebugPanel'
 import { EffectControls } from '../media/EffectControls'
 import { ExperienceComposerPanel } from '../composer/ExperienceComposerPanel'
 import { ExperienceFraming } from '../composer/ExperienceFraming'
 import { EvidenceLayer } from '../evidence/EvidenceLayer'
-import { PlateCaption } from '../media/PlateCaption'
+import { captionEntries } from '../media/PlateCaption'
 import { SafetyControls } from '../media/SafetyControls'
+import { SelectedWeights } from '../composer/SelectedWeights'
 import { useFocusFallback } from '../ui/useFocusFallback'
 import type { ExperienceWorkspaceModel } from './useExperienceWorkspace'
+import { WorkspacePreview } from './WorkspacePreview'
 import { DEBUG_UI_ENABLED, DEFAULT_PICKER_OPTIONS, showsPlainCamera } from './presentation'
 
 type ModelProps = { model: ExperienceWorkspaceModel }
@@ -33,10 +34,20 @@ function WorkspaceHeader({ model }: ModelProps) {
 function WorkspaceNotices({ model }: ModelProps) {
   const { errorMessage } = model.camera
   const { profileLoadStatus, profileLoadError, retryProfileLoad } = model.profileLoad
+  const cameraNoticeRef = useRef<HTMLDivElement>(null)
+  // Start can be pressed from anywhere in the list; its failure must not stay out of sight above.
+  useEffect(() => {
+    if (errorMessage) cameraNoticeRef.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [errorMessage])
   return (
-    <>
+    <div className="ie-notices">
       {errorMessage && (
-        <div className="ie-callout ie-callout--error" role="alert" aria-label="Camera notice">
+        <div
+          ref={cameraNoticeRef}
+          className="ie-callout ie-callout--error"
+          role="alert"
+          aria-label="Camera notice"
+        >
           <div className="ie-calloutTitle">Camera problem</div>
           <div className="ie-calloutBody">{errorMessage}</div>
         </div>
@@ -71,17 +82,7 @@ function WorkspaceNotices({ model }: ModelProps) {
           </div>
         </div>
       )}
-      {model.presentation.warnings.length > 0 && (
-        <details className="ie-callout ie-callout--warn ie-callout--safety">
-          <summary className="ie-summary">Comfort notes</summary>
-          <ul className="ie-calloutList">
-            {model.presentation.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </>
+    </div>
   )
 }
 
@@ -104,6 +105,7 @@ function ComposerControls({ model }: ModelProps) {
         setMaxFeedback={model.setMaxFeedback}
         setInteractionAmount={model.setInteractionAmount}
         audioEnabled={model.audio.audioEnabled}
+        showWeights={!model.cameraController.isActive}
         onApplyPreset={model.onApplyPreset}
         onOpenEvidence={model.openEvidence}
       />
@@ -114,6 +116,21 @@ function ComposerControls({ model }: ModelProps) {
           </p>
         )}
     </section>
+  )
+}
+
+function ComfortNotes({ model }: ModelProps) {
+  const { warnings } = model.presentation
+  if (warnings.length === 0) return null
+  return (
+    <details className="ie-panelSection">
+      <summary className="ie-summary">Comfort notes</summary>
+      <ul className="ie-noteList">
+        {warnings.map((warning) => (
+          <li key={warning}>{warning}</li>
+        ))}
+      </ul>
+    </details>
   )
 }
 
@@ -207,70 +224,33 @@ function WorkspaceDebugSection({ model }: ModelProps) {
   )
 }
 
-function WorkspacePreview({ model }: ModelProps) {
-  const { cameraController } = model
-  return (
-    <section className="ie-previewSection" aria-labelledby="preview-title">
-      <h2 id="preview-title" className="ie-sectionHead">
-        Preview <span className="ie-previewOptional">(camera optional)</span>
-      </h2>
-      <figure className="ie-plate">
-        <CameraStage
-          containerRef={model.refs.containerRef}
-          videoRef={model.refs.videoRef}
-          webglCanvasRef={model.refs.canvasRef}
-          fallbackCanvasRef={model.refs.fallbackCanvasRef}
-          isActive={cameraController.isActive}
-          cameraState={model.camera.cameraState}
-          rendererMode={model.camera.overlayState.rendererMode}
-          effectsActive={model.camera.overlayState.effectsActive}
-        />
-        <PlateCaption
-          selection={model.settings}
-          catalog={model.catalogLoad.catalog ?? DEFAULT_PICKER_OPTIONS}
-          profileStatus={
-            showsPlainCamera(model.camera) ? 'error' : model.profileLoad.profileLoadStatus
-          }
-        />
-      </figure>
-      {!cameraController.isActive && (
-        <div className="ie-previewStart">
-          <button
-            type="button"
-            className="ie-btn ie-btn--accent"
-            onClick={cameraController.start}
-            disabled={cameraController.isRequesting}
-            aria-busy={cameraController.isRequesting}
-          >
-            {cameraController.isRequesting ? 'Requesting camera…' : 'Start camera'}
-          </button>
-          <p className="ie-hint">Camera access does not enable sound or microphone.</p>
-        </div>
-      )}
-    </section>
-  )
-}
-
 function WorkspaceChoices({ model }: ModelProps) {
+  const isLive = model.cameraController.isActive
+  const catalog = model.catalogLoad.catalog ?? DEFAULT_PICKER_OPTIONS
   return (
     <div className="ie-choiceColumn" id="experience-choices" tabIndex={-1}>
       <div className="ie-workspaceIntro">
-        <h1>Choose what the mirror shows.</h1>
-        <p>
-          Pick experience dimensions or a curated collection and set your comfort limits. The camera
-          starts only when you ask; sound is separate.
-        </p>
-        <nav className="ie-workspaceNav" aria-label="Workspace sections">
-          <a href="#experience-choices">Pattern</a>
-          <a href="#comfort-preview">Comfort &amp; preview</a>
-        </nav>
+        <h1 className={isLive ? 'ie-sectionHead' : 'ie-display'}>Choose what the mirror shows.</h1>
+        {!isLive && (
+          <p>
+            Pick experience dimensions or a curated collection and set your comfort limits. The
+            camera starts only when you ask; sound is separate.
+          </p>
+        )}
+        {!isLive && (
+          <nav className="ie-workspaceNav" aria-label="Workspace sections">
+            <a href="#comfort-preview">Comfort &amp; preview</a>
+          </nav>
+        )}
       </div>
-      <ExperienceFraming
-        profile={model.profileLoad.profile}
-        isLoading={model.profileLoad.isProfileLoading}
-      />
-      <h2 className="ie-sectionHead">Pattern</h2>
       <ComposerControls model={model} />
+      {isLive && (
+        <ExperienceFraming
+          profile={model.profileLoad.profile}
+          isLoading={model.profileLoad.isProfileLoading}
+          isEmpty={captionEntries(model.settings, catalog).length === 0}
+        />
+      )}
       <ComposerReport model={model} />
     </div>
   )
@@ -278,46 +258,65 @@ function WorkspaceChoices({ model }: ModelProps) {
 
 function WorkspacePanel({ model }: ModelProps) {
   const panelRef = useRef<HTMLElement>(null)
-  const cameraActive = model.cameraController.isActive
-
-  useLayoutEffect(() => {
-    if (cameraActive && panelRef.current) panelRef.current.scrollTop = 0
-  }, [cameraActive])
+  const { isActive, canStop } = model.cameraController
 
   // Start camera and Stop Everything unmount once pressed.
-  useFocusFallback(panelRef, `${cameraActive}:${model.cameraController.canStop}`)
+  useFocusFallback(panelRef, `${isActive}:${canStop}`)
 
   return (
-    <aside
-      ref={panelRef}
-      className="ie-panel"
-      aria-label="Controls panel"
-      id="comfort-preview"
-      tabIndex={-1}
-    >
+    <aside ref={panelRef} className="ie-panel" aria-label="Controls panel" tabIndex={-1}>
       <WorkspaceComfort model={model} />
-      <WorkspacePreview model={model} />
+      {isActive && (
+        <SelectedWeights
+          settings={model.settings}
+          catalog={model.catalogLoad.catalog ?? DEFAULT_PICKER_OPTIONS}
+          onDimensionsChange={model.setDimensions}
+          onPresetsChange={model.setPresets}
+        />
+      )}
+      <ComfortNotes model={model} />
       <MediaControls model={model} />
       <WorkspaceDebugSection model={model} />
     </aside>
   )
 }
 
+/** The picture and its controls. One element in both states, so the video never remounts. */
+function WorkspaceRail({ model }: ModelProps) {
+  const railRef = useRef<HTMLDivElement>(null)
+  const { isActive } = model.cameraController
+
+  // Start may be pressed far down the list; picture and comfort must be in view when they appear.
+  // The section scrolls, not the picture: a sticky element already counts as being in view.
+  useLayoutEffect(() => {
+    if (!isActive || !railRef.current) return
+    railRef.current.scrollTop = 0
+    railRef.current.parentElement?.scrollIntoView?.({ block: 'start' })
+  }, [isActive])
+
+  return (
+    <div ref={railRef} className="ie-rail" id="comfort-preview" tabIndex={-1}>
+      <WorkspacePreview model={model} />
+      <WorkspacePanel model={model} />
+    </div>
+  )
+}
+
 /**
- * Setup reads choices first; live leads with the mirror. The order changes in the DOM, not just
+ * Setup reads choices first; live leads with the picture. The order changes in the DOM, not just
  * visually, so focus order matches what is on screen. The children are keyed so React moves the
- * choice column and never remounts the panel that holds the video and canvases.
+ * choice column and never remounts the rail that holds the video and canvases.
  */
 function WorkspaceLayout({ model }: ModelProps) {
   const live = model.cameraController.isActive
   const choices = <WorkspaceChoices key="choices" model={model} />
-  const panel = <WorkspacePanel key="panel" model={model} />
+  const rail = <WorkspaceRail key="rail" model={model} />
   return (
     <section
-      className={`ie-layout ie-layout--${live ? 'live' : 'setup'}`}
+      className={live ? 'ie-layout--live ie-view' : 'ie-layout--setup'}
       aria-label="Experience workspace"
     >
-      {live ? [panel, choices] : [choices, panel]}
+      {live ? [rail, choices] : [choices, rail]}
     </section>
   )
 }

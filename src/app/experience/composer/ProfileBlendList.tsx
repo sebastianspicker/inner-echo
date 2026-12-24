@@ -1,100 +1,55 @@
 import type { CatalogEntry } from '../../../domain/experience/schema'
 import type { SelectedPreset } from '../../../domain/experience/composition/types'
 import type { EvidenceDocPath } from '../../../content/evidence'
-import { useCommitOnRelease } from '../ui/useCommitOnRelease'
-import { EvidenceButton } from './EvidenceButton'
-import { EvidenceGrade } from './EvidenceGrade'
-import { MIN_WEIGHT, strengthBadge, upsertPreset } from './selection'
+import { ChoiceTile } from './ChoiceTile'
+import { strengthBadge, upsertPreset } from './selection'
+import { STILLS_NOTE } from './stills'
 
 interface ProfileBlendListProps {
   catalog: CatalogEntry[]
-  presetIds: Set<string>
   presets: SelectedPreset[]
   conditionStrength: Record<string, string>
+  showWeights: boolean
   onPresetsChange: (presets: SelectedPreset[]) => void
   onOpenEvidence: (docPath: EvidenceDocPath) => void
 }
 
 export function ProfileBlendList({
   catalog,
-  presetIds,
   presets,
   conditionStrength,
+  showWeights,
   onPresetsChange,
   onOpenEvidence,
 }: ProfileBlendListProps) {
   return (
     <fieldset className="composer__section">
-      <legend className="composer__title">Selected collections</legend>
+      <legend className="sr-only">Selected collections</legend>
       <p className="composer__hint">
         Combine curated collections and adjust their relative contribution. Safe Mode limits the
-        resulting profile.
+        resulting profile. {STILLS_NOTE}
       </p>
       <div className="composer__list">
-        {catalog.map((entry: CatalogEntry) => (
-          <ProfileBlendRow
-            key={entry.id}
-            entry={entry}
-            enabled={presetIds.has(entry.id)}
-            presets={presets}
-            strength={conditionStrength[entry.id]}
-            onPresetsChange={onPresetsChange}
-            onOpenEvidence={onOpenEvidence}
-          />
-        ))}
+        {catalog.map((entry) => {
+          const selected = presets.find((preset) => preset.profileId === entry.id)
+          const weight = selected?.weight ?? 0.5
+          return (
+            <ChoiceTile
+              key={entry.id}
+              id={entry.id}
+              title={entry.label}
+              description={entry.description ?? ''}
+              checked={selected !== undefined}
+              weight={showWeights ? weight : null}
+              badge={strengthBadge(conditionStrength[entry.id])}
+              evidenceDoc={`docs/references/conditions/${entry.id}.md`}
+              onToggle={(on) => onPresetsChange(upsertPreset(presets, entry.id, weight, on))}
+              onWeight={(next) => onPresetsChange(upsertPreset(presets, entry.id, next, true))}
+              onOpenEvidence={onOpenEvidence}
+            />
+          )
+        })}
       </div>
     </fieldset>
-  )
-}
-
-interface ProfileBlendRowProps {
-  entry: CatalogEntry
-  enabled: boolean
-  presets: SelectedPreset[]
-  strength: string
-  onPresetsChange: (next: SelectedPreset[]) => void
-  onOpenEvidence: (docPath: EvidenceDocPath) => void
-}
-
-function ProfileBlendRow(props: ProfileBlendRowProps) {
-  const { entry, enabled, presets, onPresetsChange, onOpenEvidence } = props
-  const weight = presets.find((preset) => preset.profileId === entry.id)?.weight ?? 0.5
-  const badge = strengthBadge(props.strength)
-  const { draft, inputProps } = useCommitOnRelease(weight, (nextWeight) =>
-    onPresetsChange(upsertPreset(presets, entry.id, nextWeight, true)),
-  )
-
-  return (
-    <div className="composer__row">
-      <label className="composer__row-main">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) =>
-            onPresetsChange(upsertPreset(presets, entry.id, weight, event.target.checked))
-          }
-        />
-        <span className="composer__row-title">{entry.label}</span>
-        <span className="composer__row-sub">{entry.description ?? ''}</span>
-      </label>
-      <div className="composer__row-meta">
-        <EvidenceGrade badge={badge} />
-        <EvidenceButton doc={`docs/references/conditions/${entry.id}.md`} onOpen={onOpenEvidence} />
-      </div>
-      {enabled && (
-        <label className="composer__slider">
-          <span>Weight</span>
-          <input
-            type="range"
-            min={MIN_WEIGHT}
-            max={1}
-            step={0.01}
-            aria-label={`Weight for ${entry.label}`}
-            {...inputProps}
-          />
-          <span className="composer__slider-val">{Math.round(draft * 100)}%</span>
-        </label>
-      )}
-    </div>
   )
 }

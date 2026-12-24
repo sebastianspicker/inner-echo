@@ -1,8 +1,6 @@
 /* Controls: buttons, fields, checks, switches, ranges, and disclosures. Shared by app and demo. */
 
-/* Buttons --------------------------------------------------------------------------------------
- * Squared at 4px like every other surface. Secondary is an outline; primary is the brand mint;
- * danger is vermilion and belongs to Stop Everything alone. */
+/* Buttons: secondary is an outline, primary is solid ink, danger belongs to Stop Everything. */
 
 .ie-btn {
   display: inline-flex;
@@ -10,9 +8,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--s-2);
-  padding: 10px 22px;
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-control);
+  padding: 10px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -20,15 +18,12 @@
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  transition:
-    background-color var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease),
-    color var(--d-fast) var(--ease);
+  text-decoration: none;
+  transition: background-color var(--d-fast) var(--ease);
 }
 
 .ie-btn:hover:not(:disabled) {
-  border-color: var(--ink);
-  background: var(--paper-recessed);
+  background: var(--recess);
 }
 
 .ie-btn:active:not(:disabled) {
@@ -36,7 +31,9 @@
 }
 
 .ie-btn:disabled {
+  border-color: var(--control);
   border-style: dashed;
+  background: transparent;
   color: var(--ink-3);
   cursor: not-allowed;
 }
@@ -45,33 +42,24 @@
   cursor: progress;
 }
 
-.ie-btn--accent {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+.ie-btn--primary:not(:disabled) {
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
-.ie-btn--accent:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
-  color: var(--accent-ink);
-}
-
-.ie-btn--accent:disabled {
-  border-color: var(--rule-control);
-  background: transparent;
+.ie-btn--primary:hover:not(:disabled) {
+  background: var(--ink-2);
 }
 
 .ie-btn--danger {
   border-color: var(--stop);
   background: var(--stop);
-  color: var(--stop-ink);
+  color: var(--on-ink);
 }
 
 .ie-btn--danger:hover:not(:disabled) {
   border-color: var(--stop-hover);
   background: var(--stop-hover);
-  color: var(--stop-ink);
 }
 
 .ie-btn--small {
@@ -80,11 +68,16 @@
   font-size: var(--t-14);
 }
 
+.ie-btn--wide {
+  width: 100%;
+  min-height: 52px;
+  font-size: var(--t-18);
+}
+
 .ie-stopIcon {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   flex: 0 0 auto;
-  border-radius: 1px;
   background: currentColor;
 }
 
@@ -93,27 +86,28 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: inherit;
   cursor: pointer;
   font: inherit;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.2em;
 }
 
 .ie-inlineAction:hover {
   text-decoration-thickness: 2px;
 }
 
-/* Form controls ---------------------------------------------------------------------------- */
+/* Fields. */
 
 input[type="text"],
 select {
   min-height: var(--target);
   padding: 0 var(--s-3);
-  border: 1px solid var(--rule-control);
-  border-radius: var(--radius-control);
-  background: var(--paper-recessed);
+  border: 1.5px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--field);
   color: var(--ink);
   font-size: var(--t-16);
 }
@@ -129,59 +123,56 @@ input[type="text"]::placeholder {
 
 input[type="text"]:hover,
 select:hover {
-  border-color: var(--ink-2);
+  border-color: var(--ink);
 }
 
-/* Square check, used for choosing dimensions and collections. */
+/* Check: choosing a dimension or collection, so a ticked one takes the altered colour. */
 input[type="checkbox"] {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   margin: 0;
   flex: 0 0 auto;
   appearance: none;
-  border: 1.5px solid var(--rule-control);
-  border-radius: var(--radius-check);
-  background: var(--sheet);
+  border: 1.5px solid var(--control);
+  border-radius: 4px;
+  background: var(--field);
   cursor: pointer;
-  transition:
-    background-color var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease);
 }
 
 input[type="checkbox"]::after {
   position: absolute;
   top: 2px;
   left: 6px;
-  width: 5px;
-  height: 10px;
-  border-right: 2px solid var(--accent-ink);
-  border-bottom: 2px solid var(--accent-ink);
+  width: 6px;
+  height: 11px;
+  border-right: 2.5px solid var(--on-ink);
+  border-bottom: 2.5px solid var(--on-ink);
   content: "";
   opacity: 0;
   transform: rotate(45deg);
 }
 
 input[type="checkbox"]:checked {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--altered);
+  background: var(--altered);
 }
 
 input[type="checkbox"]:checked::after {
   opacity: 1;
 }
 
-/* Switch: a checkbox inside a toggle control, or the demo's role="switch" button, reads as on/off. */
+/* Switch: a checkbox inside a toggle control, or the demo's role="switch" button. */
 .ie-control--toggle input[type="checkbox"],
 .ie-switch {
   position: relative;
-  width: 40px;
-  height: 24px;
+  width: 44px;
+  height: 26px;
   flex: 0 0 auto;
   padding: 0;
-  border: 1.5px solid var(--rule-control);
-  border-radius: var(--radius-switch);
-  background: var(--paper-recessed);
+  border: 1.5px solid var(--control);
+  border-radius: var(--round);
+  background: var(--field);
 }
 
 .ie-control--toggle input[type="checkbox"]::after,
@@ -189,41 +180,38 @@ input[type="checkbox"]:checked::after {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   border: 0;
   border-radius: 50%;
-  background: var(--ink-3);
+  background: var(--control);
   opacity: 1;
   transform: none;
-  transition:
-    transform var(--d-fast) var(--ease),
-    background-color var(--d-fast) var(--ease);
+  transition: transform var(--d-fast) var(--ease);
 }
 
 .ie-control--toggle input[type="checkbox"]:checked,
 .ie-switch[aria-checked="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .ie-control--toggle input[type="checkbox"]:checked::after,
 .ie-switch[aria-checked="true"] > span {
-  background: var(--accent-ink);
-  transform: translateX(16px);
+  background: var(--on-ink);
+  transform: translateX(18px);
 }
 
-/* Radio used as an option pill (audio input mode). */
 input[type="radio"] {
   width: 18px;
   height: 18px;
   margin: 0;
   flex: 0 0 auto;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
   cursor: pointer;
 }
 
-/* Range: a hairline with a solid ink bead. */
+/* Range. --fill (0% to 100%) paints the set part of the track; Firefox draws its own. */
 input[type="range"] {
   width: 100%;
   height: 28px;
@@ -234,46 +222,46 @@ input[type="range"] {
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 2px;
-  background: var(--rule-control);
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--altered) var(--fill, 0%),
+    var(--control) var(--fill, 0%)
+  );
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  margin-top: -8px;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
   appearance: none;
-  border: 3px solid var(--paper);
+  border: 3px solid var(--ground);
   border-radius: 50%;
   background: var(--ink);
-  box-shadow: 0 0 0 1px var(--ink);
-  transition: transform var(--d-fast) var(--ease);
-}
-
-input[type="range"]:hover::-webkit-slider-thumb {
-  transform: scale(1.12);
 }
 
 input[type="range"]::-moz-range-track {
-  height: 2px;
-  background: var(--rule-control);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--control);
 }
 
 input[type="range"]::-moz-range-progress {
-  height: 2px;
-  background: var(--ink);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--altered);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--paper);
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ground);
   border-radius: 50%;
   background: var(--ink);
-  box-shadow: 0 0 0 1px var(--ink);
 }
 
-/* Disclosure: a ruled line with a typeset plus/minus instead of a chevron. */
+/* Disclosure: a full-width line with a plus or minus at its end. */
 .ie-summary,
 .composer__advanced > summary {
   display: flex;
@@ -297,11 +285,9 @@ input[type="range"]::-moz-range-thumb {
 .composer__advanced > summary::after {
   flex: 0 0 auto;
   width: 1.5ch;
-  color: var(--ink-3);
   content: "+" / "";
-  font-family: var(--font-display);
   font-size: var(--t-22);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   text-align: center;
 }
@@ -309,11 +295,6 @@ input[type="range"]::-moz-range-thumb {
 details[open] > .ie-summary::after,
 .composer__advanced[open] > summary::after {
   content: "\2212" / "";
-}
-
-.ie-summary:hover::after,
-.composer__advanced > summary:hover::after {
-  color: var(--ink);
 }
 
 /* Forced colours (Windows High Contrast) replace every author colour, and with it each state that
